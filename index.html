@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><base target="_top">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16211d;--g:#0b5d46;--line:#c9d3ce;--bg:#f3f6f4}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 'Hind Siliguri',sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--g);color:#fff;padding:10px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+header h1{font-size:18px;margin:0 auto 0 0}select,input,textarea,button{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff}
+button{cursor:pointer;background:var(--g);color:#fff;border:0}button.s{background:#fff;color:var(--g);border:1px solid var(--g)}
+nav{display:flex;justify-content:center;border-bottom:2px solid var(--line);background:#fff}nav button{background:none;color:var(--ink);border-radius:0;padding:10px 16px}nav button.on{border-bottom:3px solid var(--g);font-weight:700}
+main{padding:12px;max-width:1100px;margin:auto}.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;font-size:14px}th{background:#e4ece8}
+.tw{overflow:auto}.cc{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);padding:8px;margin:6px 0;border-radius:8px}
+.ph{width:52px;height:52px;object-fit:cover;border-radius:6px;background:#dde}
+#pa{display:none}
+.slips{display:grid;grid-template-columns:1fr 1fr;gap:3mm}.slip{border:1px solid #000;padding:2.5mm;font-size:10.5px;line-height:1.35;break-inside:avoid;height:88mm;overflow:hidden}
+.slip h4{margin:0 0 2px;font-size:11.5px;text-align:center;border-bottom:1px solid #000}.slip b{font-weight:700}
+.cg{display:flex;flex-wrap:wrap;gap:2px 4px;margin-top:2px}.cg div{display:flex;gap:3px;align-items:center;width:48%;font-size:9.5px;line-height:1.15}.cg img{width:26px;height:26px;object-fit:cover}
+.grp{break-inside:avoid;margin-bottom:8px}.grp h3{margin:8px 0 3px;font-size:14px}
+@media print{@page{size:A4;margin:8mm}body{background:#fff}header,nav,main{display:none}#pa{display:block}}
+td button{padding:3px 8px;font-size:13px}.pn{border:1px solid var(--line);background:#fff;padding:10px;border-radius:8px;margin-bottom:10px}dialog{border:1px solid var(--line);border-radius:10px;max-width:420px;width:92%}dialog input{width:100%;margin:3px 0}[hidden]{display:none!important}.ac{white-space:nowrap}dialog label{display:block;margin:6px 0}dialog select{width:100%}dialog.wide{max-width:920px;width:96%}@media print{dialog{display:none!important}}</style><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js"></script></head><body>
+<header><h1>ভোটার তালিকা ও স্লিপ</h1><select id="ws"></select></header>
+<nav><button class="on" data-t="v">ভোটার</button><button data-t="u">ইউনিয়ন</button><button data-t="c">প্রার্থী</button><button data-t="i">ভোটার আমদানি</button></nav>
+<main>
+<section id="v"><div class="bar"><input id="q" placeholder="নাম / ভোটার নং / ঠিকানা দিয়ে খুঁজুন" size="34"><button onclick="op()">প্রিন্ট</button></div><div id="cnt"></div><div class="tw"><table id="vt"></table></div></section>
+<section id="u" hidden><div class="bar"><button onclick="tg('uf')">ফরম</button></div>
+<div class="pn" id="uf" hidden><div class="bar"><input id="fu" list="un" placeholder="ইউনিয়নের নাম"><textarea id="fw" rows="3" placeholder="ওয়ার্ডের নাম (প্রতি লাইনে একটি, বা কমা দিয়ে)"></textarea><button onclick="su()">সংরক্ষণ</button></div></div>
+<div class="tw"><table id="ut"></table></div></section>
+<section id="c" hidden><div class="bar"><button onclick="tg('cpn')">ফরম</button></div>
+<div class="pn" id="cpn" hidden><p>উপরে বাছাই করা ওয়ার্ডের প্রার্থী। চেয়ারম্যান প্রার্থী পুরো ইউনিয়নের স্লিপে আসবে।</p><div class="bar"><select id="cp"><option>চেয়ারম্যান</option><option>মেম্বার</option></select><input id="cn" placeholder="প্রতীক ক্রম" size="8"><input id="cm" placeholder="প্রার্থীর নাম"><input id="cs" placeholder="প্রতীক"><input id="cf" type="file" accept="image/*"><button onclick="sc()">সংরক্ষণ</button></div></div>
+<div class="tw"><table id="ct"></table></div></section>
+<section id="i" hidden><div class="bar"><button onclick="tg('ipn')">ফরম</button></div>
+<div class="pn" id="ipn" hidden><h3>ভোটার তালিকার PDF আপলোড</h3><p>PDF থেকে ছবি পড়ে (OCR) ভোটার তথ্য সংরক্ষণ হবে। শেষ না হওয়া পর্যন্ত পাতা খোলা রাখুন। একই ওয়ার্ড আবার দিলে আগেরটি বদলে যাবে।</p>
+<div class="bar"><input id="pu" list="un" placeholder="ইউনিয়ন"><input id="pw" list="wn" placeholder="ওয়ার্ড"><input id="pf" type="file" accept=".pdf"><button onclick="pi()">PDF থেকে আমদানি</button><button class="s" onclick="stop=1">থামান</button></div><div id="pst"></div><hr>
+<h3>CSV আমদানি</h3><p>কলাম: ক্রমিক, নাম, ভোটার নং, পিতা, মাতা, পেশা, জন্ম তারিখ, ঠিকানা</p>
+<div class="bar"><input id="iu" list="un" placeholder="ইউনিয়ন"><input id="iw" list="wn" placeholder="ওয়ার্ড"><input id="ifl" type="file" accept=".csv,.txt"><button onclick="im()">আমদানি</button></div><div id="ims"></div></div>
+<div class="tw"><table id="it"></table></div></section>
+</main><datalist id="un"></datalist><datalist id="wn"></datalist>
+<dialog id="vd"><div id="vf"></div><div class="bar"><button onclick="svd()">সংরক্ষণ</button><button class="s" onclick="$('vd').close()">বাতিল</button></div></dialog><dialog id="pd"><h3>প্রিন্ট</h3><label>কী প্রিন্ট করবেন<select id="pk"><option value="s">ভোটার স্লিপ</option><option value="l">ভোটার তালিকা</option></select></label>
+<label>ধরণ<select id="pt"><option value="h">বাড়ি ভিত্তিক (ইউনিয়ন ও ওয়ার্ড)</option><option value="w">ওয়ার্ড ভিত্তিক (ইউনিয়ন)</option></select></label>
+<label>ইউনিয়ন<select id="pu2"></select></label><label id="l1">ওয়ার্ড<select id="pw2"></select></label><label id="l2">বাড়ি<select id="ph2"></select></label>
+<div class="bar"><button onclick="pvw()">প্রিভিউ</button><button class="s" onclick="$('pd').close()">বন্ধ</button></div></dialog>
+<dialog id="pv" class="wide"><div class="bar"><button onclick="doPrint()">প্রিন্ট</button><button class="s" onclick="$('pv').close()">বন্ধ</button></div><div id="pvb"></div></dialog><div id="pa"></div>
+<script>
+let V=[],C=[],W=[],WI=[],U=[],UL=[],FL=[],cur=null,photo='',eU=null,eC='',eV=null,stop=0;const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const API='https://script.google.com/macros/s/AKfycbyN3DvnryB-_7tNcIUl3zg5YV7Q1UBEhQdLTX_yzIUsUQaqYulsH90O1GI1h6W7OBw/exec',TOKEN='';
+const run=(f,...a)=>fetch(API,{method:'POST',body:JSON.stringify({f,a,t:TOKEN})}).then(r=>r.json()).then(j=>{if(j.error)throw new Error(j.error);return j.data}).catch(e=>{alert('ত্রুটি: '+e.message);throw e});
+const PN=['uf','cpn','ipn'];function closeAll(){PN.forEach(p=>$(p).hidden=true);eU=null;eC='';photo='';['fu','fw','cn','cm','cs','cf'].forEach(i=>$(i).value='')}
+function tg(p){const o=$(p).hidden;closeAll();$(p).hidden=!o}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{closeAll();document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b));['v','u','c','i'].forEach(t=>$(t).hidden=t!=b.dataset.t)});
+const AB=(a,b)=>`<td><button onclick="${a}">এডিট</button> <button class="s" onclick="${b}">ডিলেট</button>`;
+async function init(){W=await run('getWards');const us=[...new Set(W.map(x=>x.u))];
+$('ws').innerHTML=us.map(u=>`<option value="${E(u)}|">${E(u)} - সব ওয়ার্ড</option>`+W.filter(x=>x.u==u).map(x=>`<option value="${E(x.u)}|${E(x.w)}">${E(x.u)} - ওয়ার্ড ${E(x.w)} (${x.n})</option>`).join('')).join('')||'<option value="">ডেটা নেই</option>';
+WI=W.filter(x=>x.n>0);$('it').innerHTML='<tr><th>ক্রম<th>ইউনিয়ন<th>ওয়ার্ড<th>ভোটার<th></tr>'+(WI.map((x,i)=>`<tr><td>${i+1}<td>${E(x.u)}<td>${E(x.w)}<td>${x.n}${AB('ew('+i+')','dwr('+i+')')}</tr>`).join('')||'<tr><td colspan="5">কোনো ভোটার ডেটা নেই।</tr>');load()}
+async function ew(i){const x=WI[i],nu=prompt('ইউনিয়ন',x.u),nw=prompt('ওয়ার্ড',x.w);if(nu&&nw){await run('renameWard',x.u,x.w,nu.trim(),nw.trim());await lu();init()}}
+async function dwr(i){const x=WI[i];if(confirm(x.u+' - ওয়ার্ড '+x.w+' এর সব ভোটার ও মেম্বার প্রার্থী মুছে যাবে। নিশ্চিত?')){await run('delWard',x.u,x.w);init()}}
+async function load(){const k=$('ws').value.split('|');if(!k[0]){V=[];C=[];draw();return}cur={u:k[0],w:k[1]};[V,C]=await Promise.all([run('getVoters',cur.u,cur.w),run('getCands',cur.u,cur.w)]);draw()}
+$('ws').onchange=load;$('q').oninput=draw;$('pt').onchange=()=>{pf();pfill(0)};$('pu2').onchange=()=>pfill(0);$('pw2').onchange=()=>pfill(1);
+const LC=[['ক্রমিক',2],['নাম',3],['ভোটার নং',4],['পিতা',5],['মাতা',6],['পেশা',7],['জন্ম তারিখ',8],['ঠিকানা',9]];
+const th=()=>'<tr>'+LC.map(c=>`<th>${c[0]}`).join('')+'</tr>',tr=r=>'<tr>'+LC.map(c=>`<td>${E(r[c[1]])}`).join('')+'</tr>';
+const F=()=>{const q=$('q').value.trim();return q?V.filter(r=>r.slice(2,10).join(' ').includes(q)):V};
+function draw(){const f=F();FL=f.slice(0,300);$('cnt').textContent=f.length+' জন ভোটার'+(f.length>300?' (প্রথম ৩০০ জন দেখানো হচ্ছে, খুঁজে সীমিত করুন)':'');
+$('vt').innerHTML='<tr>'+LC.map(c=>`<th>${c[0]}`).join('')+'<th>ওয়ার্ড<th></tr>'+FL.map((r,j)=>'<tr>'+LC.map(c=>`<td>${E(r[c[1]])}`).join('')+`<td>${E(r[1])}<td class="ac"><button onclick="ev(${j})">এডিট</button> <button class="s" onclick="dvr(${j})">ডিলেট</button> <button onclick="rs(${j})">প্রিন্ট</button> <button class="s" onclick="shr(${j})">শেয়ার</button></tr>`).join('');
+$('ct').innerHTML='<tr><th>ছবি<th>পদ<th>ওয়ার্ড<th>ক্রম<th>নাম<th>প্রতীক<th></tr>'+(C.map((r,i)=>`<tr><td><img class="ph" src="${E(r[7])}"><td>${E(r[3])}<td>${r[3]=='চেয়ারম্যান'?'সব':E(r[2])}<td>${E(r[4])}<td>${E(r[5])}<td>${E(r[6])}${AB('ec('+i+')','dc('+i+')')}</tr>`).join('')||'<tr><td colspan="7">কোনো প্রার্থী নেই।</tr>')}
+const VF=[['ser','ক্রমিক',2],['name','নাম',3],['vn','ভোটার নং',4],['father','পিতা',5],['mother','মাতা',6],['job','পেশা',7],['dob','জন্ম তারিখ',8],['addr','ঠিকানা',9]];
+function ev(j){eV=FL[j];$('vf').innerHTML=VF.map(f=>`<label>${f[1]}<input id="vf_${f[0]}" value="${E(eV[f[2]])}"></label>`).join('');$('vd').showModal()}
+async function svd(){const o={};VF.forEach(f=>o[f[0]]=$('vf_'+f[0]).value.trim());await run('updateVoter',eV[0],eV[1],eV[4],o);$('vd').close();load()}
+async function dvr(j){const r=FL[j];if(confirm(r[3]+' কে মুছবেন?')){await run('delVoter',r[0],r[1],r[4]);load()}}
+$('cf').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');const s=Math.min(1,160/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.7)};im.src=URL.createObjectURL(f)};
+function ec(i){const r=C[i];closeAll();eC=r[0];$('cp').value=r[3];$('cn').value=r[4];$('cm').value=r[5];$('cs').value=r[6];photo=r[7];$('cpn').hidden=false}
+async function sc(){if(!cur||!cur.w||!$('cm').value)return alert('উপরে একটি নির্দিষ্ট ওয়ার্ড বাছুন ও নাম দিন');await run('saveCand',{id:eC,u:cur.u,w:cur.w,post:$('cp').value,no:$('cn').value,name:$('cm').value,symbol:$('cs').value,photo});closeAll();load()}
+async function dc(i){if(confirm(C[i][5]+' কে মুছবেন?')){await run('delCand',C[i][0]);load()}}
+async function lu(){U=await run('getUnions');UL=[...new Set(U.map(r=>r[0]))];
+$('un').innerHTML=UL.map(x=>`<option value="${E(x)}">`).join('');$('wn').innerHTML=[...new Set(U.map(r=>r[1]))].map(x=>`<option value="${E(x)}">`).join('');
+$('ut').innerHTML='<tr><th>ক্রম<th>ইউনিয়ন<th>ওয়ার্ড<th></tr>'+(U.map((r,j)=>`<tr><td>${j+1}<td>${E(r[0])}<td>${E(r[1])}${AB('eu('+j+')','du('+j+')')}</tr>`).join('')||'<tr><td colspan="4">কোনো ইউনিয়ন নেই। ফরম বাটনে চেপে যোগ করুন।</tr>')}
+function eu(j){closeAll();eU=j;$('fu').value=U[j][0];$('fw').value=U[j][1];$('uf').hidden=false}
+async function su(){const u=$('fu').value.trim(),w=$('fw').value.split(/[\n,،]+/).map(x=>x.trim()).filter(Boolean);if(!u||!w.length)return alert('ইউনিয়ন ও ওয়ার্ড লিখুন');
+if(eU!=null)await run('renameWard',U[eU][0],U[eU][1],u,w[0]);else await run('addUnion',u,w);closeAll();await lu();init()}
+async function du(j){if(confirm(U[j][0]+' - '+U[j][1]+' মুছবেন? (ভোটার ডেটা থাকবে)')){await run('delUnionWard',U[j][0],U[j][1]);await lu();init()}}
+function csv(t){const o=[];let r=[],c='',q=0;for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x=='"'){if(t[i+1]=='"'){c+='"';i++}else q=0}else c+=x}else if(x=='"')q=1;else if(x==','){r.push(c);c=''}else if(x=='\n'){r.push(c);o.push(r);r=[];c=''}else if(x!='\r')c+=x}if(c||r.length){r.push(c);o.push(r)}return o}
+async function im(){const f=$('ifl').files[0],u=$('iu').value.trim(),w=$('iw').value.trim();if(!f||!u||!w)return alert('ইউনিয়ন, ওয়ার্ড ও ফাইল দিন');const t=csv((await f.text()).replace(/^\uFEFF/,'')).slice(1).filter(r=>r.length>=8);
+const l=t.map(r=>({ser:r[0],name:r[1],vn:r[2],father:r[3],mother:r[4],job:r[5],dob:r[6],addr:r[7]}));$('ims').textContent='আমদানি হচ্ছে…';const n=await run('importVoters',u,w,l);$('ims').textContent=n+' জন ভোটার যোগ হয়েছে';init()}
+
+
+function cg(cs,w,p){return `<div class="cg">`+cs.filter((r,i,a)=>r[3]==p&&(p=='চেয়ারম্যান'||r[2]==w)&&a.findIndex(x=>x[3]==r[3]&&x[5]==r[5])==i).sort((a,b)=>a[4]-b[4]).map(r=>`<div><img src="${E(r[7])}"><span>${E(r[4])}. <b>${E(r[5])}</b><br>${E(r[6])}</span></div>`).join('')+`</div>`}
+const slip=(r,cs)=>`<div class="slip"><h4>ভোটার স্লিপ - ${E(r[0])}, ওয়ার্ড ${E(r[1])}</h4><b>ক্রমিক ${E(r[2])}</b> নাম: <b>${E(r[3])}</b><br>ভোটার নং: ${E(r[4])}<br>পিতা: ${E(r[5])}, মাতা: ${E(r[6])}<br>ঠিকানা: ${E(r[9])}<br><b>চেয়ারম্যান প্রার্থী</b>${cg(cs,r[1],'চেয়ারম্যান')}<b>মেম্বার প্রার্থী</b>${cg(cs,r[1],'মেম্বার')}</div>`;
+const slips=(v,cs)=>`<div class="slips">${v.map(r=>slip(r,cs)).join('')}</div>`;
+const grp=(v,i,lab)=>{const g={};v.forEach(r=>(g[r[i]||'—']=g[r[i]||'—']||[]).push(r));return Object.keys(g).sort().map(k=>`<div class="grp"><h3>${lab}: ${E(k)} (${g[k].length} জন)</h3><table>${th()}${g[k].map(tr).join('')}</table></div>`).join('')};
+function rs(j){$('pvb').innerHTML=slips([FL[j]],C);$('pv').showModal()}
+async function shr(j){const r=FL[j],nm=p=>C.filter(x=>x[3]==p&&(p=='চেয়ারম্যান'||x[2]==r[1])).map(x=>x[4]+'. '+x[5]+(x[6]?' ('+x[6]+')':'')).join(', ');
+const t=`ভোটার স্লিপ\nনাম: ${r[3]}\nক্রমিক: ${r[2]}\nভোটার নং: ${r[4]}\nপিতা: ${r[5]}\nমাতা: ${r[6]}\nঠিকানা: ${r[9]}\n${r[0]}, ওয়ার্ড ${r[1]}\nচেয়ারম্যান: ${nm('চেয়ারম্যান')}\nমেম্বার: ${nm('মেম্বার')}`;
+try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);alert('তথ্য কপি হয়েছে, কোথাও পেস্ট করে পাঠান')}}catch(e){}}
+function pf(){const h=$('pt').value=='h';$('l1').hidden=$('l2').hidden=!h}
+async function pfill(l){const u=$('pu2').value;if(l<1)$('pw2').innerHTML=W.filter(x=>x.u==u&&x.n>0).map(x=>`<option>${E(x.w)}</option>`).join('');const w=$('pw2').value;
+if($('pt').value=='h'&&w){const v=await run('getVoters',u,w);$('ph2').innerHTML='<option value="">সব বাড়ি</option>'+[...new Set(v.map(r=>r[10]).filter(Boolean))].sort().map(x=>`<option>${E(x)}</option>`).join('')}}
+function op(){$('pu2').innerHTML=[...new Set(W.map(x=>x.u))].map(u=>`<option>${E(u)}</option>`).join('');if(cur)$('pu2').value=cur.u;pf();$('pd').showModal();pfill(0)}
+async function pvw(){const u=$('pu2').value,h=$('pt').value=='h',w=h?$('pw2').value:'';if(!u||(h&&!w))return alert('ইউনিয়ন ও ওয়ার্ড বাছুন');
+const [vs,cs]=await Promise.all([run('getVoters',u,w),run('getCands',u,w)]);let v=vs;if(h&&$('ph2').value)v=v.filter(r=>r[10]==$('ph2').value);if(!v.length)return alert('কোনো ভোটার নেই');
+const t=u+(h?' - ওয়ার্ড '+w:'')+' ('+v.length+' জন)';$('pvb').innerHTML=$('pk').value=='s'?slips(v,cs):`<h2>${E(t)}</h2>`+grp(v,h?10:1,h?'বাড়ি':'ওয়ার্ড');$('pd').close();$('pv').showModal()}
+const doPrint=()=>{$('pa').innerHTML=$('pvb').innerHTML;window.print()};
+
+const K=200/72,XS=[190,846,1504];
+function parse(o,t){const L=o.split('\n').map(x=>x.trim()).filter(Boolean),v=i=>(L[i]||'').replace(/^[^:：]*[:：]\s*/,''),m=(a,b)=>((a.match(b)||[])[0]||'');
+const ser=(t.match(/^\s*([০-৯]{4})\./)||[])[1]||m(L[0]||'',/^[০-৯]{3,4}/);
+return{ser,name:v(0),vn:m(t,/[০-৯]{12}/)||m(L[1]||'',/[০-৯]{12}/),father:v(2),mother:v(3),job:((L[4]||'').match(/[:：](.*?)[,，]\s*জন্ম/)||[])[1]||'',dob:m(t,/[০-৯]{2}\/[০-৯]{2}\/[০-৯]{4}/)||m(L[4]||'',/[০-৯]{2}\/[০-৯]{2}\/[০-৯]{4}/),addr:L.slice(5).join(' ').replace(/^[^:：]*[:：]\s*/,'')}}
+async function pi(){const f=$('pf').files[0],u=$('pu').value.trim(),w=$('pw').value.trim(),st=$('pst'),say=t=>st.textContent=t;if(!f||!u||!w)return alert('ইউনিয়ন, ওয়ার্ড ও PDF দিন');stop=0;let sc;
+try{say('প্রস্তুত হচ্ছে (প্রথমবার বাংলা ফন্ট ডাউনলোড হবে)…');
+pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(await (await fetch('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js')).blob());
+const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;sc=Tesseract.createScheduler();
+for(let i=0;i<Math.min(4,navigator.hardwareConcurrency||2);i++)sc.addWorker(await Tesseract.createWorker('ben'));
+const out=[];
+for(let p=1;p<=pdf.numPages&&!stop;p++){const pg=await pdf.getPage(p),vp=pg.getViewport({scale:K}),cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+const cx=cv.getContext('2d',{willReadFrequently:true});await pg.render({canvasContext:cx,viewport:vp}).promise;
+const dark=y=>{const d=cx.getImageData(200,y-3,630,7).data;for(let r=0;r<7;r++){let c=0;for(let i=0;i<630;i++)if(d[(r*630+i)*4]<120)c++;if(c>570)return 1}return 0};
+const Y=dark(90)?[90,6]:dark(317)?[316,5]:null;if(!Y)continue;
+const W=(await pg.getTextContent()).items.map(t=>({s:t.str,x:t.transform[4]*K,y:vp.height-t.transform[5]*K})),jobs=[];
+for(let r=0;r<Y[1];r++)for(let c=0;c<3;c++){const x0=XS[c],y0=Y[0]+225*r;
+const t=W.filter(a=>a.x>=x0&&a.x<x0+646&&a.y>=y0&&a.y<y0+225).sort((a,b)=>Math.round(a.y/4)-Math.round(b.y/4)||a.x-b.x).map(a=>a.s).join(' ');if(t.length<30)continue;
+const cc=document.createElement('canvas');cc.width=644;cc.height=222;cc.getContext('2d').drawImage(cv,x0+2,y0,644,222,0,0,644,222);
+jobs.push(sc.addJob('recognize',cc).then(R=>parse(R.data.text,t)))}
+out.push(...await Promise.all(jobs));say('পাতা '+p+'/'+pdf.numPages+' — '+out.length+' জন পড়া হয়েছে')}
+await sc.terminate();if(stop)return say('থামানো হয়েছে, কিছু সংরক্ষণ হয়নি।');
+say('সংরক্ষণ হচ্ছে…');await run('importVoters',u,w,out);say('শেষ: '+out.length+' জন ভোটার সংরক্ষিত।');init()}
+catch(e){say('ত্রুটি: '+(e.message||e));if(sc)sc.terminate()}}
+
+lu();
+init();
+</script></body></html>
