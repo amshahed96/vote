@@ -23,7 +23,7 @@ td button{padding:3px 8px;font-size:13px}.pn{border:1px solid var(--line);backgr
 <main>
 <section id="v"><div class="bar"><input id="q" placeholder="নাম / ভোটার নং / ঠিকানা দিয়ে খুঁজুন" size="34"><button onclick="op()">প্রিন্ট</button></div><div id="cnt"></div><div class="tw"><table id="vt"></table></div></section>
 <section id="u" hidden><div class="bar"><button onclick="tg('uf')">ফরম</button></div>
-<div class="pn" id="uf" hidden><div class="bar"><input id="fu" list="un" placeholder="ইউনিয়নের নাম"><textarea id="fw" rows="3" placeholder="ওয়ার্ডের নাম (প্রতি লাইনে একটি, বা কমা দিয়ে)"></textarea><button onclick="su()">সংরক্ষণ</button></div></div>
+<div class="pn" id="uf" hidden><div class="bar"><input id="fu" list="un" placeholder="ইউনিয়নের নাম"><input id="fn" type="number" min="1" max="60" placeholder="ওয়ার্ড সংখ্যা" oninput="gw()" style="width:130px"><button onclick="su()">সংরক্ষণ</button></div><div class="bar" id="fwf"></div></div>
 <div class="tw"><table id="ut"></table></div></section>
 <section id="c" hidden><div class="bar"><button onclick="tg('cpn')">ফরম</button></div>
 <div class="pn" id="cpn" hidden><p>উপরে বাছাই করা ওয়ার্ডের প্রার্থী। চেয়ারম্যান প্রার্থী পুরো ইউনিয়নের স্লিপে আসবে।</p><div class="bar"><select id="cp"><option>চেয়ারম্যান</option><option>মেম্বার</option></select><input id="cn" placeholder="প্রতীক ক্রম" size="8"><input id="cm" placeholder="প্রার্থীর নাম"><input id="cs" placeholder="প্রতীক"><input id="cf" type="file" accept="image/*"><button onclick="sc()">সংরক্ষণ</button></div></div>
@@ -44,7 +44,7 @@ td button{padding:3px 8px;font-size:13px}.pn{border:1px solid var(--line);backgr
 let V=[],C=[],W=[],WI=[],U=[],UL=[],FL=[],cur=null,photo='',eU=null,eC='',eV=null,stop=0;const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const API='https://script.google.com/macros/s/AKfycbyN3DvnryB-_7tNcIUl3zg5YV7Q1UBEhQdLTX_yzIUsUQaqYulsH90O1GI1h6W7OBw/exec',TOKEN='';
 const run=(f,...a)=>fetch(API,{method:'POST',body:JSON.stringify({f,a,t:TOKEN})}).then(r=>r.json()).then(j=>{if(j.error)throw new Error(j.error);return j.data}).catch(e=>{alert('ত্রুটি: '+e.message);throw e});
-const PN=['uf','cpn','ipn'];function closeAll(){PN.forEach(p=>$(p).hidden=true);eU=null;eC='';photo='';['fu','fw','cn','cm','cs','cf'].forEach(i=>$(i).value='')}
+const PN=['uf','cpn','ipn'];function closeAll(){PN.forEach(p=>$(p).hidden=true);eU=null;eC='';photo='';['fu','fn','cn','cm','cs','cf'].forEach(i=>$(i).value='');$('fwf').innerHTML=''}
 function tg(p){const o=$(p).hidden;closeAll();$(p).hidden=!o}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{closeAll();document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b));['v','u','c','i'].forEach(t=>$(t).hidden=t!=b.dataset.t)});
 const AB=(a,b)=>`<td><button onclick="${a}">এডিট</button> <button class="s" onclick="${b}">ডিলেট</button>`;
@@ -71,11 +71,15 @@ async function sc(){if(!cur||!cur.w||!$('cm').value)return alert('উপরে �
 async function dc(i){if(confirm(C[i][5]+' কে মুছবেন?')){await run('delCand',C[i][0]);load()}}
 async function lu(){U=await run('getUnions');UL=[...new Set(U.map(r=>r[0]))];
 $('un').innerHTML=UL.map(x=>`<option value="${E(x)}">`).join('');$('wn').innerHTML=[...new Set(U.map(r=>r[1]))].map(x=>`<option value="${E(x)}">`).join('');
-$('ut').innerHTML='<tr><th>ক্রম<th>ইউনিয়ন<th>ওয়ার্ড<th></tr>'+(U.map((r,j)=>`<tr><td>${j+1}<td>${E(r[0])}<td>${E(r[1])}${AB('eu('+j+')','du('+j+')')}</tr>`).join('')||'<tr><td colspan="4">কোনো ইউনিয়ন নেই। ফরম বাটনে চেপে যোগ করুন।</tr>')}
-function eu(j){closeAll();eU=j;$('fu').value=U[j][0];$('fw').value=U[j][1];$('uf').hidden=false}
-async function su(){const u=$('fu').value.trim(),w=$('fw').value.split(/[\n,،]+/).map(x=>x.trim()).filter(Boolean);if(!u||!w.length)return alert('ইউনিয়ন ও ওয়ার্ড লিখুন');
-if(eU!=null)await run('renameWard',U[eU][0],U[eU][1],u,w[0]);else await run('addUnion',u,w);closeAll();await lu();init()}
-async function du(j){if(confirm(U[j][0]+' - '+U[j][1]+' মুছবেন? (ভোটার ডেটা থাকবে)')){await run('delUnionWard',U[j][0],U[j][1]);await lu();init()}}
+const g=UL.map(k=>U.filter(r=>r[0]==k).map(r=>r[1])),mx=Math.max(0,...g.map(x=>x.length));
+$('ut').innerHTML='<tr><th>ক্রম<th>ইউনিয়ন'+Array.from({length:mx},(_,i)=>`<th>ওয়ার্ড ${(i+1).toLocaleString('bn-BD')}`).join('')+'<th></tr>'+(UL.map((k,i)=>`<tr><td>${i+1}<td>${E(k)}`+Array.from({length:mx},(_,j)=>`<td>${E(g[i][j]||'')}`).join('')+AB('eu('+i+')','du('+i+')')+'</tr>').join('')||'<tr><td colspan="4">কোনো ইউনিয়ন নেই। ফরম বাটনে চেপে যোগ করুন।</tr>')}
+function gw(v){const n=Math.max(0,Math.min(60,+$('fn').value||0)),o=[...document.querySelectorAll('.wf')].map(x=>x.value);
+$('fwf').innerHTML=Array.from({length:n},(_,i)=>`<input class="wf" placeholder="ওয়ার্ড ${(i+1).toLocaleString('bn-BD')} এর নাম" value="${E((v||o)[i]||'')}">`).join('')}
+function eu(i){closeAll();eU=UL[i];const w=U.filter(r=>r[0]==eU).map(r=>r[1]);$('fu').value=eU;$('fn').value=w.length;gw(w);$('uf').hidden=false}
+async function su(){const u=$('fu').value.trim(),w=[...document.querySelectorAll('.wf')].map(x=>x.value.trim());
+if(!u||!w.length||w.some(x=>!x))return alert('ইউনিয়নের নাম, ওয়ার্ড সংখ্যা ও প্রতিটি ওয়ার্ডের নাম লিখুন');if(new Set(w).size<w.length)return alert('একই ওয়ার্ডের নাম দুইবার দেওয়া যাবে না');
+await run('saveUnion',eU||'',u,w);closeAll();await lu();init()}
+async function du(i){if(confirm(UL[i]+' ইউনিয়নের সব ওয়ার্ডের নাম মুছবেন? (ভোটার ডেটা থাকবে)')){await run('delUnionWard',UL[i],'');await lu();init()}}
 function csv(t){const o=[];let r=[],c='',q=0;for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x=='"'){if(t[i+1]=='"'){c+='"';i++}else q=0}else c+=x}else if(x=='"')q=1;else if(x==','){r.push(c);c=''}else if(x=='\n'){r.push(c);o.push(r);r=[];c=''}else if(x!='\r')c+=x}if(c||r.length){r.push(c);o.push(r)}return o}
 async function im(){const f=$('ifl').files[0],u=$('iu').value.trim(),w=$('iw').value.trim();if(!f||!u||!w)return alert('ইউনিয়ন, ওয়ার্ড ও ফাইল দিন');const t=csv((await f.text()).replace(/^\uFEFF/,'')).slice(1).filter(r=>r.length>=8);
 const l=t.map(r=>({ser:r[0],name:r[1],vn:r[2],father:r[3],mother:r[4],job:r[5],dob:r[6],addr:r[7]}));$('ims').textContent='আমদানি হচ্ছে…';const n=await run('importVoters',u,w,l);$('ims').textContent=n+' জন ভোটার যোগ হয়েছে';init()}

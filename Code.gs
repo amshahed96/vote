@@ -1,7 +1,7 @@
 const TOKEN=''; // ঐচ্ছিক: এখানে একটি গোপন শব্দ দিলে index.html-এর TOKEN-এও একই দিতে হবে
 function doGet(){return ContentService.createTextOutput('OK');}
 function doPost(e){let o;try{const q=JSON.parse(e.postData.contents);if(TOKEN&&q.t!==TOKEN)throw new Error('অনুমতি নেই');
-  const F={getWards,getVoters,importVoters,getCands,saveCand,delCand,delWard,getUnions,addUnion,delUnionWard,renameWard,updateVoter,delVoter};
+  const F={getWards,getVoters,importVoters,getCands,saveCand,delCand,delWard,getUnions,addUnion,delUnionWard,saveUnion,renameWard,updateVoter,delVoter};
   if(!F[q.f])throw new Error('অজানা অনুরোধ');o={data:F[q.f].apply(null,q.a)};}catch(err){o={error:String(err.message||err)};}
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);}
 const VH=['ইউনিয়ন','ওয়ার্ড','ক্রমিক','নাম','ভোটার নং','পিতা','মাতা','পেশা','জন্ম তারিখ','ঠিকানা','বাড়ি','এলাকা'];
@@ -38,3 +38,9 @@ function updateVoter(u,w,vn,o){const s=sh('Voters',VH),v=s.getDataRange().getVal
     s.getRange(i+1,1,1,12).setNumberFormat('@').setValues([[u,w,o.ser,o.name,o.vn,o.father,o.mother,o.job,o.dob,o.addr,p[0]||'',p.slice(1,-3).join(', ')]]);return true;}return false;}
 function delVoter(u,w,vn){const s=sh('Voters',VH),v=s.getDataRange().getValues();
   for(let i=v.length-1;i>0;i--)if(v[i][0]==u&&v[i][1]==w&&v[i][4]==vn){s.deleteRow(i+1);return true;}return false;}
+function saveUnion(old,nu,ws){if(!old){addUnion(nu,ws);return true;}
+  const olds=getUnions().filter(r=>r[0]==old).map(r=>r[1]),m=Math.min(olds.length,ws.length),ch=i=>olds[i]!=ws[i]||old!=nu;
+  for(let i=0;i<m;i++)if(ch(i))renameWard(old,olds[i],nu,'§'+i);
+  for(let i=0;i<m;i++)if(ch(i))renameWard(nu,'§'+i,nu,ws[i]);
+  for(let i=m;i<olds.length;i++)delUnionWard(old,olds[i]);
+  if(ws.length>m)addUnion(nu,ws.slice(m));return true;}
