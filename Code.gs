@@ -1,9 +1,24 @@
 const TOKEN=''; // ঐচ্ছিক: এখানে একটি গোপন শব্দ দিলে index.html-এর TOKEN-এও একই দিতে হবে
 function doGet(){return ContentService.createTextOutput('OK');}
+const ADMIN_USER='admin'; // এডমিনের ইউজার নাম
+const ADMIN_PASS=''; // এখানে এডমিনের পাসওয়ার্ড দিন (খালি থাকলে এডমিন লগইন বন্ধ থাকবে)
 function doPost(e){let o;try{const q=JSON.parse(e.postData.contents);if(TOKEN&&q.t!==TOKEN)throw new Error('অনুমতি নেই');
-  const F={getWards,getVoters,importVoters,getCands,saveCand,delCand,delWard,getUnions,addUnion,delUnionWard,saveUnion,renameWard,updateVoter,delVoter,addVoter};
-  if(!F[q.f])throw new Error('অজানা অনুরোধ');o={data:F[q.f].apply(null,q.a)};}catch(err){o={error:String(err.message||err)};}
+  const P={searchVoters,getCands,login};
+  const A={getWards,getVoters,importVoters,saveCand,delCand,delWard,getUnions,addUnion,delUnionWard,saveUnion,renameWard,updateVoter,delVoter,addVoter};
+  let fn=P[q.f];
+  if(!fn){fn=A[q.f];if(!fn)throw new Error('অজানা অনুরোধ');if(!q.s||!CacheService.getScriptCache().get('S_'+q.s))throw new Error('সেশন শেষ, আবার লগইন করুন');}
+  o={data:fn.apply(null,q.a)};}catch(err){o={error:String(err.message||err)};}
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);}
+function login(u,p){if(!ADMIN_PASS)throw new Error('Code.gs-এ ADMIN_PASS সেট করুন');
+  if(String(u)!==ADMIN_USER||String(p)!==ADMIN_PASS){Utilities.sleep(1000);throw new Error('ইউজার বা পাসওয়ার্ড ভুল');}
+  const t=Utilities.getUuid()+Utilities.getUuid();CacheService.getScriptCache().put('S_'+t,'1',21600);return t;}
+const BD='০১২৩৪৫৬৭৮৯';
+function bnd(s){return String(s).replace(/[0-9]/g,d=>BD[d]);}
+function searchVoters(q){q=String(q||'').normalize('NFC').trim();if(q.length<2)return [];
+  const ks=q.split(/\s+/).filter(Boolean).map(bnd),out=[];
+  for(const r of rows(sh('Voters',VH))){const h=bnd([r[3],r[4],r[5],r[6],r[9]].join(' ').normalize('NFC'));
+    if(ks.every(k=>h.indexOf(k)>=0)){out.push(r);if(out.length>=21)break;}}
+  return out;}
 const VH=['ইউনিয়ন','ওয়ার্ড','ক্রমিক','নাম','ভোটার নং','পিতা','মাতা','পেশা','জন্ম তারিখ','ঠিকানা','বাড়ি','এলাকা'];
 const CH=['id','ইউনিয়ন','ওয়ার্ড','পদ','ক্রমিক','নাম','প্রতীক','ছবি'];
 function sh(n,h){const ss=SpreadsheetApp.getActiveSpreadsheet();let s=ss.getSheetByName(n);if(!s){s=ss.insertSheet(n);s.getRange(1,1,1,h.length).setValues([h]);}return s;}
