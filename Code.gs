@@ -20,7 +20,7 @@ function searchVoters(q){q=String(q||'').normalize('NFC').trim();if(q.length<2)r
     if(ks.every(k=>h.indexOf(k)>=0)){out.push(r);if(out.length>=21)break;}}
   return out;}
 const VH=['ইউনিয়ন','ওয়ার্ড','ক্রমিক','নাম','ভোটার নং','পিতা','মাতা','পেশা','জন্ম তারিখ','ঠিকানা','বাড়ি','এলাকা'];
-const CH=['id','ইউনিয়ন','ওয়ার্ড','পদ','ক্রমিক','নাম','প্রতীক','ছবি'];
+const CH=['id','ইউনিয়ন','ওয়ার্ড','পদ','ক্রমিক','নাম','প্রতীক','ছবি','প্রতীক ছবি'];
 function sh(n,h){const ss=SpreadsheetApp.getActiveSpreadsheet();let s=ss.getSheetByName(n);if(!s){s=ss.insertSheet(n);s.getRange(1,1,1,h.length).setValues([h]);}return s;}
 function rows(s){const v=s.getDataRange().getValues();return v.slice(1).map(r=>r.map(String));}
 function getWards(){const m={};rows(sh('Voters',VH)).forEach(r=>{const k=r[0]+'|'+r[1];m[k]=(m[k]||0)+1;});
@@ -34,7 +34,8 @@ function importVoters(u,w,list){const s=sh('Voters',VH);
   const all=keep.concat(add);s.clearContents();s.getRange(1,1,1,VH.length).setValues([VH]);
   if(all.length)s.getRange(2,1,all.length,VH.length).setNumberFormat('@').setValues(all);return add.length;}
 function getCands(u,w){return rows(sh('Candidates',CH)).filter(r=>r[1]==u&&(w===''||r[3]=='চেয়ারম্যান'||r[2]==w));}
-function saveCand(o){const s=sh('Candidates',CH);const row=[o.id||Utilities.getUuid(),o.u,o.w,o.post,o.no,o.name,o.symbol,o.photo||''];
+function saveCand(o){const s=sh('Candidates',CH);if(s.getLastColumn()<CH.length)s.getRange(1,1,1,CH.length).setValues([CH]);
+  const row=[o.id||Utilities.getUuid(),o.u,o.w,o.post,o.no,o.name,o.symbol,o.photo||'',o.symImg||''];
   const v=s.getDataRange().getValues();const i=v.findIndex((r,k)=>k>0&&r[0]==o.id);
   if(i>0)s.getRange(i+1,1,1,CH.length).setValues([row]);else s.appendRow(row);return row[0];}
 function delCand(id){const s=sh('Candidates',CH);const v=s.getDataRange().getValues();const i=v.findIndex((r,k)=>k>0&&r[0]==id);if(i>0)s.deleteRow(i+1);}
