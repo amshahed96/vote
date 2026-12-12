@@ -1,17 +1,34 @@
 const TOKEN=''; // ঐচ্ছিক: এখানে একটি গোপন শব্দ দিলে index.html-এর TOKEN-এও একই দিতে হবে
 function doGet(){return ContentService.createTextOutput('OK');}
 const ADMIN_USER='admin'; // এডমিনের ইউজার নাম
-const ADMIN_PASS=''; // এখানে এডমিনের পাসওয়ার্ড দিন (খালি থাকলে এডমিন লগইন বন্ধ থাকবে)
+const ADMIN_PASS='12345'; // এখানে এডমিনের পাসওয়ার্ড দিন (খালি থাকলে এডমিন লগইন বন্ধ থাকবে)
 function doPost(e){let o;try{const q=JSON.parse(e.postData.contents);if(TOKEN&&q.t!==TOKEN)throw new Error('অনুমতি নেই');
-  const P={searchVoters,getCands,login};
-  const A={getWards,getVoters,importVoters,saveCand,delCand,delWard,getUnions,addUnion,delUnionWard,saveUnion,renameWard,updateVoter,delVoter,addVoter};
+  const P={searchVoters,getCands,login,getSettings};
+  const A={saveSettings,changePassword,getWards,getVoters,importVoters,saveCand,delCand,delWard,getUnions,addUnion,delUnionWard,saveUnion,renameWard,updateVoter,delVoter,addVoter};
   let fn=P[q.f];
   if(!fn){fn=A[q.f];if(!fn)throw new Error('অজানা অনুরোধ');if(!q.s||!CacheService.getScriptCache().get('S_'+q.s))throw new Error('সেশন শেষ, আবার লগইন করুন');}
   o={data:fn.apply(null,q.a)};}catch(err){o={error:String(err.message||err)};}
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);}
-function login(u,p){if(!ADMIN_PASS)throw new Error('Code.gs-এ ADMIN_PASS সেট করুন');
-  if(String(u)!==ADMIN_USER||String(p)!==ADMIN_PASS){Utilities.sleep(1000);throw new Error('ইউজার বা পাসওয়ার্ড ভুল');}
+const SETH=['key','value'];
+function hashPw(p){return Utilities.base64Encode(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,'vs:'+p));}
+function kvAll(){const m={};rows(sh('Settings',SETH)).forEach(r=>{m[r[0]]=r[1];});return m;}
+function checkPw(p,m){m=m||kvAll();if(m.pw)return hashPw(p)===m.pw;return !!ADMIN_PASS&&String(p)===ADMIN_PASS;}
+function login(u,p){const m=kvAll();if(!m.pw&&!ADMIN_PASS)throw new Error('Code.gs-এ ADMIN_PASS সেট করুন');
+  if(String(u)!==ADMIN_USER||!checkPw(String(p),m)){Utilities.sleep(1000);throw new Error('ইউজার বা পাসওয়ার্ড ভুল');}
   const t=Utilities.getUuid()+Utilities.getUuid();CacheService.getScriptCache().put('S_'+t,'1',21600);return t;}
+function getSettings(){const m=kvAll();let bg='';for(let i=0;m['bg_'+i]!==undefined;i++)bg+=m['bg_'+i];return {bg:bg,mobile:m.mobile||'',voteDate:m.voteDate||''};}
+function putKV(m,del){const s=sh('Settings',SETH);const keep=rows(s).filter(r=>!del(r[0]));const add=Object.keys(m).map(k=>[k,m[k]]);const all=keep.concat(add);
+  s.clearContents();s.getRange(1,1,1,2).setValues([SETH]);if(all.length)s.getRange(2,1,all.length,2).setNumberFormat('@').setValues(all);}
+function saveSettings(o){const lock=LockService.getScriptLock();lock.waitLock(20000);
+  try{const m={},del=k=>false;let dk=[];
+    if(o.mobile!==undefined&&o.mobile!==null){m.mobile=String(o.mobile);dk.push('mobile');}
+    if(o.voteDate!==undefined&&o.voteDate!==null){m.voteDate=String(o.voteDate);dk.push('voteDate');}
+    if(o.bg!==undefined&&o.bg!==null){dk.push('BG');const b=String(o.bg);for(let i=0;i*45000<b.length;i++)m['bg_'+i]=b.slice(i*45000,(i+1)*45000);}
+    putKV(m,k=>dk.indexOf(k)>=0||(dk.indexOf('BG')>=0&&/^bg_\d+$/.test(k)));return true;}
+  finally{lock.releaseLock();}}
+function changePassword(oldP,newP){oldP=String(oldP||'');newP=String(newP||'');if(!checkPw(oldP))throw new Error('বর্তমান পাসওয়ার্ড ভুল');
+  if(newP.length<6)throw new Error('নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন');
+  const lock=LockService.getScriptLock();lock.waitLock(20000);try{putKV({pw:hashPw(newP)},k=>k=='pw');}finally{lock.releaseLock();}return true;}
 const BD='০১২৩৪৫৬৭৮৯';
 function bnd(s){return String(s).replace(/[0-9]/g,d=>BD[d]);}
 function searchVoters(q){q=String(q||'').normalize('NFC').trim();if(q.length<2)return [];
@@ -27,9 +44,10 @@ function getWards(){const m={};rows(sh('Voters',VH)).forEach(r=>{const k=r[0]+'|
   rows(sh('Unions',UH)).forEach(r=>{const k=r[0]+'|'+r[1];if(!(k in m))m[k]=0;});
   return Object.keys(m).sort().map(k=>{const p=k.split('|');return {u:p[0],w:p[1],n:m[k]};});}
 function getVoters(u,w){return rows(sh('Voters',VH)).filter(r=>r[0]==u&&(w===''||r[1]==w));}
-function importVoters(u,w,list){const s=sh('Voters',VH);
-  const keep=rows(s).filter(r=>!(r[0]==u&&r[1]==w));
-  const add=list.map(x=>{const p=String(x.addr||'').split(',').map(t=>t.trim());
+function importVoters(u,w,list,mode){const s=sh('Voters',VH),all0=rows(s),keepOld=mode=='keep';
+  const seen={};if(keepOld)all0.forEach(r=>{if(r[0]==u&&r[1]==w&&r[4])seen[r[4]]=1;});
+  const keep=all0.filter(r=>keepOld||!(r[0]==u&&r[1]==w));
+  const add=list.filter(x=>{const k=String(x.vn||'');if(!k)return true;if(seen[k])return false;seen[k]=1;return true;}).map(x=>{const p=String(x.addr||'').split(',').map(t=>t.trim());
     return [u,w,x.ser,x.name,x.vn,x.father,x.mother,x.job,x.dob,x.addr,p[0]||'',p.slice(1,-3).join(', ')];});
   const all=keep.concat(add);s.clearContents();s.getRange(1,1,1,VH.length).setValues([VH]);
   if(all.length)s.getRange(2,1,all.length,VH.length).setNumberFormat('@').setValues(all);return add.length;}
