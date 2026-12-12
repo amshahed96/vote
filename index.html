@@ -15,28 +15,31 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid
 .ph{width:52px;height:52px;object-fit:cover;border-radius:6px;background:#dde}
 #pa{display:none}
 .slips{display:grid;grid-template-columns:4.06in 4.06in;gap:0;justify-content:center}
-.slip{box-sizing:border-box;margin:.03in;width:4in;height:3in;border:1px solid #000;background:#fff;display:flex;flex-direction:column;overflow:hidden;break-inside:avoid;line-height:1.25;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slip{box-sizing:border-box;margin:.03in;width:4in;height:2.5in;border:2.5px solid #000;padding:1.5px;background:#fff;overflow:hidden;break-inside:avoid;line-height:1.25;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .slip *{box-sizing:border-box}
-.sl-h,.sl-f{flex:none;background:#111;color:#fff;font-weight:700;text-align:center;padding:1.2mm 2mm;display:flex;align-items:center;justify-content:center;line-height:1.25}
-.sl-h{min-height:.34in;white-space:nowrap;overflow:hidden}.sl-f{min-height:.26in}
-.sl-b{flex:none;font-weight:700;text-align:center;padding:.8mm 2mm;border-bottom:1px solid #000;display:flex;align-items:center;justify-content:center;min-height:.36in;line-height:1.3;white-space:nowrap;overflow:hidden}
-.sl-g{flex:1;min-height:0;display:grid;grid-template-columns:27.5% 45% 27.5%;border-bottom:1px solid #000;overflow:hidden}
+.sl-in{height:100%;border:1px solid #000;display:flex;flex-direction:column;overflow:hidden}
+.sl-h{flex:none;background:#fff;color:#000;border-bottom:1px solid #000;font-weight:700;text-align:center;padding:.6mm 2mm;display:flex;align-items:center;justify-content:center;min-height:.26in;white-space:nowrap;overflow:hidden}
+.sl-b,.sl-f{flex:none;background:#262626;color:#fff;font-weight:700;text-align:center;padding:.5mm 2mm;display:flex;align-items:center;justify-content:center;min-height:.24in;white-space:nowrap;overflow:hidden;line-height:1.25;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sl-g{flex:1;min-height:0;display:grid;grid-template-columns:27.5% 45% 27.5%;overflow:hidden}
 .sl-c{min-width:0;padding:.6mm 1mm;text-align:center;display:flex;flex-direction:column;align-items:stretch;overflow:hidden}
 .sl-c+.sl-v,.sl-v+.sl-c{border-left:1px solid #000}
-.sl-t{font-weight:700;font-size:9.5px;margin-bottom:.4mm}
-.sl-ph{flex:none;height:.84in;display:flex;align-items:center;justify-content:center}
-.sl-sy{flex:none;height:.52in;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:9px;line-height:1.2}
+.sl-t{font-weight:700;font-size:9px;margin-bottom:.3mm;white-space:nowrap}
+.sl-ph{flex:none;height:.62in;display:flex;align-items:center;justify-content:center}
+.sl-sy{flex:none;height:.42in;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:9px;line-height:1.2}
 .sl-ph img,.sl-sy img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;filter:grayscale(1)}
-.sl-ph img{max-width:.68in}.sl-sy img{max-width:.92in}
-.sl-nr{flex:none;display:flex;align-items:center;gap:1mm;margin:1mm 0 1.2mm}
-.sl-nm{flex:1;min-width:0;min-height:.2in;background:#111 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'><polygon points='0,0 93,0 100,20 0,20' fill='%23111'/></svg>") no-repeat;background-size:100% 100%;background-color:transparent;color:#fff;font-weight:700;padding:.6mm 3mm .6mm 1.5mm;display:flex;align-items:center;justify-content:center;line-height:1.2;overflow-wrap:anywhere;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.sl-ke{flex:none;font-size:8.5px;font-weight:600}
-.sl-cap{flex:none;font-weight:700;font-size:7.5px;margin-top:auto;padding-top:.6mm}
-.sl-v{min-width:0;padding:1mm 1.5mm;overflow:hidden;display:flex;flex-direction:column}
-.sl-vh{flex:none;background:#111;color:#fff;font-weight:700;font-size:10.5px;text-align:center;border-radius:5px;padding:.7mm 2mm;margin:0 .8mm 1.4mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.sl-dv{flex:none;border-top:1px solid #000;margin:auto 0 1mm}
-.sl-r{display:grid;grid-template-columns:5.9em .6em minmax(0,1fr);font-size:9.5px;text-align:left;line-height:1.25;margin-bottom:.3mm}
-.sl-r>span:first-child{font-weight:700;font-size:10px}.sl-r>span:last-child{min-width:0;overflow-wrap:anywhere}
+.sl-ph img{max-width:.5in}.sl-sy img{max-width:.85in}
+.sl-nr{flex:none;display:flex;align-items:center;gap:1mm;margin:.8mm 0 1mm}
+.sl-nm{flex:1;min-width:0;min-height:.19in;background:#262626 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'><polygon points='0,0 93,0 100,20 0,20' fill='%23262626'/></svg>") no-repeat;background-size:100% 100%;background-color:transparent;color:#fff;font-weight:700;padding:.6mm 3mm .6mm 1.5mm;display:flex;align-items:center;justify-content:center;line-height:1.2;overflow-wrap:anywhere;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sl-ke{flex:none;font-size:8.5px;font-weight:400}
+.sl-cap{flex:none;font-weight:700;margin-top:auto;padding-top:.5mm;white-space:nowrap;overflow:hidden;text-align:center}
+.sl-v{min-width:0;padding:.6mm 1.5mm 0;overflow:hidden;display:flex;flex-direction:column}
+.sl-vh{flex:none;background:#262626;color:#fff;font-weight:700;font-size:10px;text-align:center;border-radius:5px;padding:.5mm 2mm;margin:0 .8mm 1mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sl-r{display:grid;grid-template-columns:5.9em .6em minmax(0,1fr);font-size:8.6px;text-align:left;line-height:1.2;margin-bottom:.2mm}
+.sl-r>span:first-child{font-weight:700;font-size:9px}.sl-r>span:last-child{min-width:0;overflow-wrap:anywhere}.sl-r.j>span:last-child{text-align:justify}
+.sl-dv{flex:none;border-top:1px solid #000;margin:auto -1.5mm .5mm}
+.sl-vd{flex:none;text-align:center;line-height:1.25;padding-bottom:.4mm}
+.sl-vl{display:inline-block;background:#262626;color:#fff;font-weight:700;font-size:10px;border-radius:5px;padding:.2mm 3.5mm;margin-bottom:.3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sl-vt{font-weight:400;white-space:nowrap}
 .grp{break-inside:avoid;margin-bottom:8px}.grp h3{margin:8px 0 3px;font-size:14px}
 @media print{@page{size:A4;margin:1mm}.slips{-webkit-print-color-adjust:exact}body{background:#fff}header,nav,main,dialog{display:none!important}#pa{display:block}}
 td button{padding:3px 8px;font-size:13px}.pn{border:1px solid var(--line);background:#fff;padding:10px;border-radius:8px;margin-bottom:10px}dialog{border:1px solid var(--line);border-radius:10px;max-width:420px;width:92%}dialog input{width:100%;margin:3px 0}[hidden]{display:none!important}.ac{white-space:nowrap}dialog label{display:block;margin:6px 0}dialog select{width:100%}dialog.wide{max-width:920px;width:96%}@media print{dialog{display:none!important}}@media screen and (max-width:700px){
@@ -167,16 +170,18 @@ const fitW=(t,w,mx,mn)=>{_cx.font='700 100px '+(getComputedStyle(document.body).
 const fit=(t,w,mx,mn,k)=>Math.max(mn,Math.min(mx,Math.floor(w/(String(t).length*(k||.62))*10)/10));
 function cg(cs,w,p){return cs.filter(r=>r[3]==p&&(p=='চেয়ারম্যান'||r[2]==w)).sort((a,b)=>a[4]-b[4])[0]||null}
 const WD=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
-const vdInfo=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');if(!m)return null;const t=new Date(+m[1],+m[2]-1,+m[3]);return{dt:(m[3]+'/'+m[2]+'/'+m[1]).replace(/[0-9]/g,x=>'০১২৩৪৫৬৭৮৯'[x]),day:WD[t.getDay()]}};
-const vdRows=()=>{const v=vdInfo(VD);return v?`<div class="sl-dv"></div><div class="sl-r"><span>ভোটের তারিখ</span><span>:</span><span>${E(v.dt)}</span></div><div class="sl-r"><span>ভোটের বার</span><span>:</span><span>${E(v.day)}</span></div>`:''};
+const MN=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'],bdn=n=>String(n).replace(/[0-9]/g,x=>'০১২৩৪৫৬৭৮৯'[x]),
+ord=n=>bdn(n)+(n==1?'লা':n==2||n==3?'রা':n==4?'ঠা':n<=18?'ই':'শে');
+const vdInfo=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');if(!m)return null;const t=new Date(+m[1],+m[2]-1,+m[3]);return{dt:ord(+m[3])+' '+MN[+m[2]-1]+'-'+bdn(m[1]),day:WD[t.getDay()]}};
+const vdRows=()=>{const v=vdInfo(VD);if(!v)return'';const t=v.dt+' ('+v.day+')';return `<div class="sl-dv"></div><div class="sl-vd"><span class="sl-vl">ভোটের তারিখ</span><div class="sl-vt" style="font-size:${fitW(t,158,10.5,6,400)}px">${E(t)}</div></div>`};
 const slip=(r,cs)=>{const ch=cg(cs,r[1],'চেয়ারম্যান'),mb=cg(cs,r[1],'মেম্বার'),u=/ইউনিয়ন/.test(r[0])?r[0]:r[0]+' ইউনিয়ন',
 sy=[ch&&ch[6],mb&&mb[6]].filter(Boolean).join(' ও '),
 h='আসন্ন স্থানীয় সরকার নির্বাচন-২০২৭ এ '+u+' ও ওয়ার্ড '+r[1],
-b='বাংলাদেশ জামায়াতে ইসলামী মনোনীত ন্যায় ও ইনসাফ প্রতিষ্ঠায় “'+(sy||'প্রতীক')+'” মার্কায় ভোট দিন।',
+b='দুর্নীতিমুক্ত, ন্যায় ও ইনসাফ প্রতিষ্ঠায় “'+(sy||'প্রতীক')+'” মার্কায় ভোট দিন।',
 f='“'+(sy||'প্রতীক')+'” মার্কায় ভোট দিয়ে নির্বাচিত করুন',
-col=(c,t)=>`<div class="sl-c"><div class="sl-t">${t} প্রার্থী</div><div class="sl-ph">${c&&c[7]?`<img src="${E(c[7])}">`:''}</div><div class="sl-nr"><div class="sl-nm" style="font-size:${fit(c?c[5]:'',70,9,6.5)}px">${c?E(c[5]):''}</div><span class="sl-ke">কে</span></div><div class="sl-sy">${c?(c[8]?`<img src="${E(c[8])}">`:E(c[6])):''}</div><div class="sl-cap">মার্কায় ভোট দিয়ে নির্বাচিত করুন।</div></div>`,
-rw=(a,v)=>`<div class="sl-r"><span>${a}</span><span>:</span><span>${E(v)}</span></div>`;
-return `<div class="slip" style="${bgcss()}"><div class="sl-h" style="font-size:${fitW(h,364,15,4.5)}px">${E(h)}</div><div class="sl-b" style="font-size:${fitW(b,364,11.5,4.5)}px">${E(b)}</div><div class="sl-g">${col(ch,'চেয়ারম্যান')}<div class="sl-v"><div class="sl-vh">ভোটার তথ্য</div>${rw(E(r[2])+'. নাম',r[3])}${rw('ভোটার নং',r[4])}${rw('পিতা',r[5])}${rw('মাতা',r[6])}${rw('পেশা',r[7])}${rw('জন্ম তারিখ',r[8])}${rw('ঠিকানা',r[9])}${vdRows()}</div>${col(mb,'মেম্বার')}</div><div class="sl-f" style="font-size:${fitW(f,364,10,4.5)}px">${E(f)}</div></div>`};
+col=(c,t)=>`<div class="sl-c"><div class="sl-t">${t} প্রার্থী</div><div class="sl-ph">${c&&c[7]?`<img src="${E(c[7])}">`:''}</div><div class="sl-nr"><div class="sl-nm" style="font-size:${fit(c?c[5]:'',70,9,6.5)}px">${c?E(c[5]):''}</div><span class="sl-ke">কে</span></div><div class="sl-sy">${c?(c[8]?`<img src="${E(c[8])}">`:E(c[6])):''}</div><div class="sl-cap" style="font-size:${fitW('মার্কায় ভোট দিয়ে নির্বাচিত করুন।',92,8,5)}px">মার্কায় ভোট দিয়ে নির্বাচিত করুন।</div></div>`,
+rw=(a,v,k,st)=>`<div class="sl-r${k?' '+k:''}"><span>${a}</span><span>:</span><span${st?` style="${st}"`:''}>${E(v)}</span></div>`;
+return `<div class="slip" style="${bgcss()}"><div class="sl-in"><div class="sl-h" style="font-size:${fitW(h,356,16,5)}px">${E(h)}</div><div class="sl-b" style="font-size:${fitW(b,356,11.5,5)}px">${E(b)}</div><div class="sl-g">${col(ch,'চেয়ারম্যান')}<div class="sl-v"><div class="sl-vh">ভোটার তথ্য</div>${rw(E(r[2])+'. নাম',r[3],'','font-size:'+(String(r[3]).length<=24?8.6:7.4)+'px')}${rw('ভোটার নং',r[4])}${rw('পিতা',r[5])}${rw('মাতা',r[6])}${rw('পেশা',r[7])}${rw('জন্মতারিখ',r[8])}${rw('ঠিকানা',r[9],'j','font-size:'+(String(r[9]).length<=55?8.6:String(r[9]).length<=85?7.6:6.6)+'px')}${vdRows()}</div>${col(mb,'মেম্বার')}</div><div class="sl-f" style="font-size:${fitW(f,356,11,5)}px">${E(f)}</div></div></div>`};
 const slips=(v,cs)=>`<div class="slips">${v.map(r=>slip(r,cs)).join('')}</div>`;
 const norm=x=>String(x||'').normalize('NFC').replace(/[\u200b-\u200d\ufeff]/g,'').replace(/\s+/g,' ').replace(/[,،।.:;]+$/,'').trim();
 const grp=(v,i,lab)=>{const g={};v.forEach(r=>{const k=norm(r[i])||'—';(g[k]=g[k]||[]).push(r)});return Object.keys(g).sort().map(k=>`<div class="grp"><h3>${lab}: ${E(k)} (${g[k].length} জন)</h3><table>${th()}${g[k].map(tr).join('')}</table></div>`).join('')};
@@ -207,16 +212,23 @@ const doPrint=()=>{$('pa').innerHTML=$('pvb').innerHTML;window.print()};
 const D='[০-৯0-9]',SEP='\\s*[:：ঃ;ঃ\\-]+\\s*';
 const bd=s=>String(s||'').replace(/[0-9]/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const NAME=new RegExp('^[^\\u0985-\\u09B9০-৯0-9]*(?:('+D+'{1,5})\\s*[.।,)]?\\s*)?নাম'+SEP+'(.*)$');
+// ঠিকানা: OCR বা PDF ফন্টের কারণে লেবেল বিকৃত হতে পারে (ঠকানা, টিকানা, Μঠকানা…), তাই আলগা মিল ধরা হয়;
+// লেবেল একেবারেই না পাওয়া গেলে জন্ম তারিখের (না থাকলে পেশার) পরের লাইনগুলোকে ঠিকানা ধরা হয়
+function addrOf(ls){const LB=/[ঠটডঢ][^\s:：ঃ;\-\d]{0,2}[কফ]ান/,cl=x=>x.replace(/\s+/g,' ').trim();
+const k=ls.findIndex(l=>{const m=l.search(LB);return m>=0&&m<=4});
+if(k>=0){const l=ls[k],sl=l.slice(l.search(LB));let first=sl.replace(/^[^:：ঃ;\-\n]{0,12}?[:：ঃ;\-]+\s*/,'');if(first===sl)first=sl.replace(/^\S{0,10}\s*/,'');return cl([first,...ls.slice(k+1)].join(' '))}
+let f=ls.findIndex(l=>/[০-৯0-9]{2}\s*[\/\-.]\s*[০-৯0-9]{2}\s*[\/\-.]\s*[০-৯0-9]{4}/.test(l));
+if(f<0)f=ls.findIndex(l=>/পেশা/.test(l));
+return f<0?'':cl(ls.slice(f+1).join(' '))}
 function parse(text){const L=text.normalize('NFC').split('\n').map(x=>x.trim()).filter(Boolean),R=[];let c=null;
 for(const l of L){const m=l.match(NAME);if(m){c={ser:m[1]||'',name:m[2],lines:[]};R.push(c)}else if(c)c.lines.push(l)}
 return R.map(r=>{const t=r.lines.join('\n'),g=re=>((t.match(re)||[])[1]||'').trim();
-const ai=t.search(/ঠিকানা/);
 return{ser:bd(r.ser),name:r.name.trim(),
 vn:bd(g(new RegExp('[ভতড]?[োো]?টার\\s*(?:নং|নম্বর|ন[^:：ঃ\\n]{0,3})'+SEP+'('+D+'[০-৯0-9 ]{8,20})')).replace(/ /g,'')),
 father:g(new RegExp('পিতা'+SEP+'(.*)')),mother:g(new RegExp('মাতা'+SEP+'(.*)')),
 job:g(new RegExp('পেশা'+SEP+'(.*?)\\s*(?:[,，;]|জন্ম|\\n|$)')),
 dob:bd(g(new RegExp('('+D+'{2}\\s*[/\\-.]\\s*'+D+'{2}\\s*[/\\-.]\\s*'+D+'{4})')).replace(/\s/g,'')),
-addr:ai<0?'':t.slice(ai).replace(/^ঠিকানা\s*[:：ঃ;\-]*\s*/,'').replace(/\n/g,' ').trim()}}).filter(x=>x.name&&(x.vn||x.father||x.mother))}
+addr:addrOf(r.lines)}}).filter(x=>x.name&&(x.vn||x.father||x.mother))}
 // পাতার ছবিতে বর্ডার দেওয়া ভোটার ঘর খুঁজে বের করা (যেকোনো মাপের পাতা)
 function boxes(cv){const W=cv.width,H=cv.height,d=cv.getContext('2d').getImageData(0,0,W,H).data,dk=(x,y)=>d[(y*W+x)*4]<160,runs=[];
 for(let y=0;y<H;y++){let s=-1,gap=0;for(let x=0;x<=W;x++){if(x<W&&dk(x,y)){if(s<0)s=x;gap=0}else if(s>=0&&(++gap>2||x==W)){const e=x-gap;if(e-s>W*.18)runs.push({y,a:s,b:e});s=-1;gap=0}}}
@@ -253,8 +265,8 @@ if(!got.length)got=await read(columns(cv),0);
 out.push(...got)}}
 await sc.terminate();sc=null;if(stop)return say('থামানো হয়েছে, কিছু সংরক্ষণ হয়নি।');
 if(!out.length){$('praw').hidden=false;$('praw').textContent=raw||'(কোনো লেখা পড়া যায়নি)';return say('কোনো ভোটার পাওয়া যায়নি, তাই কিছু সংরক্ষণ বা মোছা হয়নি। নিচে OCR যা পড়েছে তা দেখানো হলো।')}
-const miss=out.filter(x=>!x.vn||!x.ser).length;
-const md=await choose(out.length+' জন ভোটার পড়া হয়েছে'+(miss?' ('+miss+' জনের ক্রমিক বা ভোটার নং অসম্পূর্ণ)':'')+'।');if(!md)return say('সংরক্ষণ করা হয়নি।');
+const miss=out.filter(x=>!x.vn||!x.ser).length,noA=out.filter(x=>!x.addr).length;
+const md=await choose(out.length+' জন ভোটার পড়া হয়েছে'+(miss?' ('+miss+' জনের ক্রমিক বা ভোটার নং অসম্পূর্ণ)':'')+(noA?' ('+noA+' জনের ঠিকানা পাওয়া যায়নি)':'')+'।');if(!md)return say('সংরক্ষণ করা হয়নি।');
 say('সংরক্ষণ হচ্ছে…');const n=await run('importVoters',u,w,out,md);say('শেষ: '+n+' জন নতুন ভোটার সংরক্ষিত'+(md=='keep'?' (আগের তালিকা রাখা হয়েছে, একই ভোটার নং থাকলে বাদ দেওয়া হয়েছে)':' (আগের তালিকা মুছে ফেলা হয়েছে)')+'।'+(miss?' '+miss+' জনের তথ্য যাচাই করে নিন।':''));init()}
 catch(e){say('ত্রুটি: '+(e.message||e));if(sc)sc.terminate()}}
 
@@ -275,7 +287,7 @@ let BG='',MOB='',VD='',mbgv;
 const bgcss=()=>BG?`background-image:url(${BG});background-size:100% 100%;background-repeat:no-repeat;`:'';
 function applyMob(){$('hcon').textContent=MOB?'যোগাযোগ: '+MOB:''}
 async function ls(){try{const o=await run('getSettings');BG=o.bg||'';MOB=o.mobile||'';VD=o.voteDate||'';applyMob()}catch(e){}}
-function mvdw(){const v=vdInfo($('mvd').value);$('mvdd').textContent=v?v.dt+', '+v.day:''}
+function mvdw(){const v=vdInfo($('mvd').value);$('mvdd').textContent=v?v.dt+' ('+v.day+')':''}
 function mfill(){mbgv=undefined;$('mmo').value=MOB;$('mvd').value=VD;mvdw();$('mst').textContent='';$('mps').textContent='';$('mbg').value='';mprev(BG)}
 function mprev(d){$('mbgi').hidden=!d;if(d)$('mbgi').src=d;else $('mbgi').removeAttribute('src')}
 $('mbg').onchange=e=>{const f=e.target.files[0];if(f)imgFit(f,900,260000,d=>{mbgv=d;mprev(d);$('mst').textContent='ছবি বাছাই হয়েছে, সংরক্ষণ চাপুন।'})};
