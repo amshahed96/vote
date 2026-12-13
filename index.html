@@ -142,8 +142,9 @@ catch(e){$('avs').textContent='সংরক্ষণ হয়নি।'}finally
 function ev(j){eV=FL[j];$('vf').innerHTML=VF.map(f=>`<label>${f[1]}${vfi('vf_'+f[0],f,eV[f[2]]||'')}</label>`).join('');$('vd').showModal()}
 async function svd(){const o={};VF.forEach(f=>o[f[0]]=$('vf_'+f[0]).value.trim());await run('updateVoter',eV[0],eV[1],eV[4],o);$('vd').close();load()}
 async function dvr(j){const r=FL[j];if(confirm(r[3]+' কে মুছবেন?')){await run('delVoter',r[0],r[1],r[4]);load()}}
-const imgFit=(f,max,lim,cb)=>{const im=new Image();im.onload=()=>{let m=max,q=.9,d;const c=document.createElement('canvas'),x=c.getContext('2d');
-for(;;){const k=Math.min(1,m/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);d=c.toDataURL('image/jpeg',q);if(d.length<=lim||m<=120)break;if(q>.66)q-=.06;else m-=30}
+const imgFit=(f,max,lim,cb)=>{const im=new Image();im.onload=()=>{let m=max,q=.9,d,tp=0;const c=document.createElement('canvas'),x=c.getContext('2d');
+try{const t=document.createElement('canvas'),tx=t.getContext('2d'),kk=Math.min(1,400/Math.max(im.width,im.height));t.width=Math.max(1,Math.round(im.width*kk));t.height=Math.max(1,Math.round(im.height*kk));tx.drawImage(im,0,0,t.width,t.height);const a=tx.getImageData(0,0,t.width,t.height).data;for(let i=3;i<a.length;i+=4)if(a[i]<250){tp=1;break}}catch(e){}
+for(;;){const k=Math.min(1,m/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';if(tp){x.clearRect(0,0,c.width,c.height)}else{x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height)}x.drawImage(im,0,0,c.width,c.height);d=tp?c.toDataURL('image/png'):c.toDataURL('image/jpeg',q);if(d.length<=lim||m<=120)break;if(tp)m=Math.round(m*.85);else if(q>.66)q-=.06;else m-=30}
 cb(d)};im.src=URL.createObjectURL(f)};
 $('cf').onchange=e=>{const f=e.target.files[0];if(f)imgFit(f,420,46000,d=>{photo=d;pvc()})};
 $('sf').onchange=e=>{const f=e.target.files[0];if(f)imgFit(f,300,46000,d=>{symImg=d;pvc()})};
@@ -202,7 +203,7 @@ const hk=x=>bd(norm(x)).toLowerCase().replace(/[ীি]/g,'ি').replace(/[ু�
 const grp=(v,i,lab)=>{const g={};v.forEach(r=>{const k=norm(r[i])||'—';(g[k]=g[k]||[]).push(r)});return Object.keys(g).sort().map(k=>`<div class="grp"><h3>${lab}: ${E(k)} (${g[k].length} জন)</h3><table>${th()}${g[k].map(tr).join('')}</table></div>`).join('')};
 function rs(j){PR=null;CUR={r:FL[j],c:C};$('pvs').hidden=false;$('pvb').innerHTML=slips([FL[j]],C);$('pv').showModal()}
 let CUR=null;
-const gray=src=>new Promise(r=>{const i=new Image();i.onload=()=>{try{const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const x=c.getContext('2d');x.drawImage(i,0,0);const d=x.getImageData(0,0,c.width,c.height),a=d.data;for(let k=0;k<a.length;k+=4){const g=.299*a[k]+.587*a[k+1]+.114*a[k+2];a[k]=a[k+1]=a[k+2]=g}x.putImageData(d,0,0);r(c.toDataURL('image/jpeg',.92))}catch(e){r(src)}};i.onerror=()=>r(src);i.src=src});
+const gray=src=>new Promise(r=>{const i=new Image();i.onload=()=>{try{const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const x=c.getContext('2d');x.drawImage(i,0,0);const d=x.getImageData(0,0,c.width,c.height),a=d.data;let ta=0;for(let k=0;k<a.length;k+=4){const g=.299*a[k]+.587*a[k+1]+.114*a[k+2];a[k]=a[k+1]=a[k+2]=g;if(a[k+3]<250)ta=1}x.putImageData(d,0,0);r(ta?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.92))}catch(e){r(src)}};i.onerror=()=>r(src);i.src=src});
 const stxt=(r,cs)=>{const nm=p=>cs.filter(x=>x[3]==p&&(p=='চেয়ারম্যান'||x[2]==r[1])).map(x=>x[4]+'. '+x[5]+(x[6]?' ('+x[6]+')':'')).join(', ');
 return `ভোটার স্লিপ\nনাম: ${r[3]}\nক্রমিক: ${r[2]}\nভোটার নং: ${r[4]}\nপিতা: ${r[5]}\nমাতা: ${r[6]}\nঠিকানা: ${r[9]}\n${r[0]}, ওয়ার্ড ${r[1]}\nচেয়ারম্যান: ${nm('চেয়ারম্যান')}\nমেম্বার: ${nm('মেম্বার')}`};
 async function shareRow(r,cs){const t=stxt(r,cs);
