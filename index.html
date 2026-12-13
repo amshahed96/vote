@@ -42,7 +42,7 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid
 .sl-vl{display:inline-block;background:#262626;color:#fff;font-weight:700;font-size:8.4px;border-radius:4px;padding:.25mm 2.8mm;margin-bottom:.3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sl-vt{font-weight:400;white-space:nowrap}
 .grp{break-inside:avoid;margin-bottom:8px}.grp h3{margin:8px 0 3px;font-size:14px}
-@media print{@page{margin:1mm}.slips{-webkit-print-color-adjust:exact;grid-template-columns:repeat(auto-fill,4in)}body{background:#fff}header,nav,main,dialog{display:none!important}#pa{display:block}}
+@media print{@page{margin:.2in 1mm 1mm}.slips{-webkit-print-color-adjust:exact;grid-template-columns:repeat(auto-fill,4in)}body{background:#fff}header,nav,main,dialog{display:none!important}#pa{display:block}}
 td button{padding:3px 8px;font-size:13px}.pn{border:1px solid var(--line);background:#fff;padding:10px;border-radius:8px;margin-bottom:10px}dialog{border:1px solid var(--line);border-radius:10px;max-width:420px;width:92%}dialog input{width:100%;margin:3px 0}[hidden]{display:none!important}.ac{white-space:nowrap}dialog label{display:block;margin:6px 0}dialog select{width:100%}dialog.wide{max-width:920px;width:96%}@media print{dialog{display:none!important}}@media screen and (max-width:700px){
 header{padding:8px 10px;gap:6px}header h1{font-size:16px;flex:1 1 100%}header select{flex:1 1 100%;width:100%}
 nav button{padding:9px 10px;font-size:14px}main{padding:8px}
@@ -199,7 +199,7 @@ rw=(a,v,k,st)=>`<div class="sl-r${k?' '+k:''}"><span>${a}</span><span>:</span><s
 return `<div class="slip">${bgimg()}<div class="sl-in"><div class="sl-h" style="font-size:${fitW(h,362,13.6,4.2)}px">${E(h)}</div><div class="sl-b" style="font-size:${fitW(b,362,10,4.2,600)}px">${E(b)}</div><div class="sl-g">${col(ch,'চেয়ারম্যান')}<div class="sl-v"><div class="sl-vh">ভোটার তথ্য</div>${rw(E(r[2])+'. নাম',r[3],'','font-size:'+(String(r[3]).length<=26?8.4:7.4)+'px')}${rw('ভোটার নং',r[4])}${rw('পিতা',r[5])}${rw('মাতা',r[6])}${rw('পেশা',r[7])}${rw('জন্মতারিখ',r[8])}${rw('ঠিকানা',r[9],'j','font-size:'+(String(r[9]).length<=70?8.4:String(r[9]).length<=110?7.6:6.6)+'px')}${vdRows()}</div>${col(mb,'মেম্বার')}</div><div class="sl-f" style="font-size:${fitW(f,362,10,4.2,600)}px">${E(f)}</div></div></div>`};
 const slips=(v,cs)=>`<div class="slips">${v.map(r=>slip(r,cs)).join('')}</div>`;
 const norm=x=>String(x||'').normalize('NFC').replace(/[\u200b-\u200d\ufeff]/g,'').replace(/\s+/g,' ').replace(/[,،।.:;]+$/,'').trim();
-const hk=x=>bd(norm(x)).toLowerCase().replace(/[ীি]/g,'ি').replace(/[ুূ]/g,'ু').replace(/[\s\-–—.,]/g,'');
+const hk=x=>{let k=bd(String(x||'').normalize('NFC')).toLowerCase().replace(/[\u200b-\u200d\ufeff]/g,'').replace(/[ীি]/g,'ি').replace(/[ুূ]/g,'ু').replace(/[\s\-–—.,:;'"()]/g,'');const k2=k.replace(/বাড়ি|বাড়/g,'');return k2||k};
 const grp=(v,i,lab)=>{const g={};v.forEach(r=>{const k=norm(r[i])||'—';(g[k]=g[k]||[]).push(r)});return Object.keys(g).sort().map(k=>`<div class="grp"><h3>${lab}: ${E(k)} (${g[k].length} জন)</h3><table>${th()}${g[k].map(tr).join('')}</table></div>`).join('')};
 function rs(j){PR=null;CUR={r:FL[j],c:C};$('pvs').hidden=false;$('pvb').innerHTML=slips([FL[j]],C);$('pv').showModal()}
 let CUR=null;
@@ -208,7 +208,7 @@ const stxt=(r,cs)=>{const nm=p=>cs.filter(x=>x[3]==p&&(p=='চেয়ারম
 return `ভোটার স্লিপ\nনাম: ${r[3]}\nক্রমিক: ${r[2]}\nভোটার নং: ${r[4]}\nপিতা: ${r[5]}\nমাতা: ${r[6]}\nঠিকানা: ${r[9]}\n${r[0]}, ওয়ার্ড ${r[1]}\nচেয়ারম্যান: ${nm('চেয়ারম্যান')}\nমেম্বার: ${nm('মেম্বার')}`};
 async function shareRow(r,cs){const t=stxt(r,cs);
 try{const h=document.createElement('div');h.style.cssText='position:fixed;left:-9999px;top:0;background:#fff;padding:10px';h.innerHTML=slips([r],cs);document.body.appendChild(h);
-await Promise.all([...h.querySelectorAll('img:not(.sl-bg)')].map(async im=>{im.src=await gray(im.src)}));const el=h.querySelector('.slip');el.style.margin='0';let cv;try{cv=await html2canvas(el,{scale:5,backgroundColor:'#fff',useCORS:true})}finally{h.remove()}
+await Promise.all([...h.querySelectorAll('img:not(.sl-bg)')].map(async im=>{im.src=await gray(im.src)}));const el=h.querySelector('.slip');el.style.margin='0';let cv;try{cv=await html2canvas(el,{scale:4,backgroundColor:'#fff',useCORS:true})}finally{h.remove()}
 const b=await new Promise(z=>cv.toBlob(z,'image/png')),f=new File([b],'voter-slip-'+r[4]+'.png',{type:'image/png'});
 if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t});return}
 const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();return}
@@ -296,8 +296,10 @@ const hq=$('hq');hq.oninput=()=>{clearTimeout(ht);ht=setTimeout(hs,450)};hq.onke
 async function hs(){const q=hq.value.trim(),id=++hseq;if(q.length<2){HR=[];$('hres').innerHTML='';$('hmsg').textContent=q?'কমপক্ষে ২টি অক্ষর লিখুন':'';return}
 $('hmsg').textContent='খোঁজা হচ্ছে…';let r;try{r=await run('searchVoters',q)}catch(e){$('hmsg').textContent='';return}if(id!=hseq)return;
 HR=r.slice(0,20);$('hmsg').textContent=!HR.length?'কোনো ভোটার পাওয়া যায়নি':r.length>20?'আরও নির্দিষ্ট করে লিখুন (প্রথম ২০ জন দেখানো হচ্ছে)':HR.length+' জন পাওয়া গেছে';
-$('hres').innerHTML=HR.map((r,j)=>`<div class="rc"><div class="rt"><b>${E(r[3])}</b><span>ক্রমিক ${E(r[2])}</span></div><div>ভোটার নং: ${E(r[4])}</div><div>পিতা: ${E(r[5])}</div><div>মাতা: ${E(r[6])}</div><div>ঠিকানা: ${E(r[9])}</div><div>${E(r[0])}, ওয়ার্ড ${E(r[1])}</div><div class="bar"><button onclick="hv(${j})">স্লিপ দেখুন</button><button class="s" onclick="hp(${j})">প্রিন্ট</button><button class="s" onclick="hsh(${j})">শেয়ার</button></div></div>`).join('')}
-const hc=async r=>{const k=r[0]+'|'+r[1];return HC[k]||(HC[k]=await run('getCands',r[0],r[1]))};
+$('hres').innerHTML=HR.map((r,j)=>`<div class="rc"><div class="rt"><b>${E(r[3])}</b><span>ক্রমিক ${E(r[2])}</span></div><div>ভোটার নং: ${E(r[4])}</div><div>পিতা: ${E(r[5])}</div><div>মাতা: ${E(r[6])}</div><div>ঠিকানা: ${E(r[9])}</div><div>${E(r[0])}, ওয়ার্ড ${E(r[1])}</div><div class="bar"><button onclick="bz(this,()=>hv(${j}))">স্লিপ দেখুন</button><button class="s" onclick="bz(this,()=>hp(${j}))">প্রিন্ট</button><button class="s" onclick="bz(this,()=>hsh(${j}))">শেয়ার</button></div></div>`).join('');
+HR.forEach(r=>{hc(r).catch(()=>{})})}
+const hc=r=>{const k=r[0]+'|'+r[1];return HC[k]||(HC[k]=run('getCands',r[0],r[1]).catch(e=>{delete HC[k];throw e}))};
+async function bz(b,f){const t=b.textContent;b.disabled=true;b.textContent='অপেক্ষা করুন…';try{await f()}finally{b.disabled=false;b.textContent=t}}
 async function hv(j){const r=HR[j],cs=await hc(r);PR=null;CUR={r,c:cs};$('pvs').hidden=false;$('pvb').innerHTML=slips([r],cs);$('pv').showModal()}
 async function hp(j){const r=HR[j],cs=await hc(r);$('pa').innerHTML=slips([r],cs);await imgsReady($('pa'));window.print()}
 async function hsh(j){const r=HR[j];shareRow(r,await hc(r))}
