@@ -46,7 +46,7 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid
 td button{padding:3px 8px;font-size:13px}.pn{border:1px solid var(--line);background:#fff;padding:10px;border-radius:8px;margin-bottom:10px}dialog{border:1px solid var(--line);border-radius:10px;max-width:420px;width:92%}dialog input{width:100%;margin:3px 0}[hidden]{display:none!important}.ac{white-space:nowrap}dialog label{display:block;margin:6px 0}dialog select{width:100%}dialog.wide{max-width:920px;width:96%}@media print{dialog{display:none!important}}@media screen and (max-width:700px){
 header{padding:8px 10px;gap:6px}header h1{font-size:16px;flex:1 1 100%}header select{flex:1 1 100%;width:100%}
 nav button{padding:9px 10px;font-size:14px}main{padding:8px}
-.bar>input,.bar>select,.bar>textarea{flex:1 1 100%;width:100%;min-width:0}.bar>button{flex:1 1 auto;padding:9px 12px}
+.bar>input,.bar>select,.bar>textarea{flex:1 1 100%;width:100%;min-width:0}.bar>.sx{flex:1 1 100%;min-width:0}.bar>.sx>input{width:100%}.bar>button{flex:1 1 auto;padding:9px 12px}
 #vt,#vt tbody{display:block}#vt tr:first-child{display:none}
 #vt tr{display:block;background:#fff;border:1px solid var(--line);border-radius:8px;margin:0 0 10px;padding:6px 10px}
 #vt td{display:flex;gap:8px;border:0;padding:3px 0;font-size:14.5px}
@@ -56,16 +56,17 @@ nav button{padding:9px 10px;font-size:14px}main{padding:8px}
 dialog.wide{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border-radius:0}#pvb{overflow:auto}
 }
 
-.hm{max-width:640px;margin:18px auto}.hm h2{margin:0 0 10px;font-size:19px;text-align:center}.hm>input{width:100%;font-size:17px;padding:11px 13px;border:2px solid var(--g);border-radius:10px}.hm>select{width:100%;font-size:16px;padding:10px 12px;border:2px solid var(--g);border-radius:10px;margin-bottom:8px;background:#fff}
+.hm{max-width:640px;margin:18px auto}.hm h2{margin:0 0 10px;font-size:19px;text-align:center}.hm>.sx>input{width:100%;font-size:17px;padding:11px 13px;border:2px solid var(--g);border-radius:10px}.hm>select{width:100%;font-size:16px;padding:10px 12px;border:2px solid var(--g);border-radius:10px;margin-bottom:8px;background:#fff}
 #hmsg{text-align:center;color:#5b6b65;margin:10px 0}.rc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;line-height:1.45}.rc .rt{display:flex;justify-content:space-between;gap:8px;font-size:16px}.rc .bar{margin:8px 0 0}
 @media(max-width:600px){
 body{font-size:14px}header{padding:8px 10px;gap:6px}header h1{font-size:16px;flex:1;min-width:0}header button{padding:5px 10px;font-size:13px}header select{flex:1 1 100%}
 nav{justify-content:flex-start;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}nav button{flex:none}
-.hm{margin:10px auto;padding:0 10px}.hm h2{font-size:17px;margin-bottom:8px}.hm>input{font-size:16px;padding:9px 11px;border-width:1.5px}
+.hm{margin:10px auto;padding:0 10px}.hm h2{font-size:17px;margin-bottom:8px}.hm>.sx>input{font-size:16px;padding:9px 11px;border-width:1.5px}
 .rc{padding:8px 10px;font-size:13.5px;margin:8px 0}.rc .rt{font-size:15px}.rc .bar{gap:6px}.rc .bar button{flex:1;padding:6px 8px;font-size:13px}
 #hmsg{font-size:13px;margin:8px 0}
 dialog{width:96vw;max-width:96vw;padding:10px}
 }
+.sx{position:relative;display:block}.sx>input{padding-right:34px!important}.sxb{display:none;position:absolute;right:6px;top:50%;transform:translateY(-50%);width:24px;height:24px;padding:0;border:0;border-radius:50%;background:#d9e2de;color:#33423c;font-size:13px;line-height:24px;text-align:center;cursor:pointer}.sx.has:hover .sxb,.sx.has:focus-within .sxb{display:block}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js"></script></head><body>
 <header><h1>ভোটার তালিকা ও স্লিপ</h1><select id="ws" hidden></select><button id="adm" class="s" onclick="adm()">লগইন</button></header>
 <nav><button class="on" data-t="h">হোম</button><button class="ad" data-t="v" hidden>ভোটার</button><button class="ad" data-t="u" hidden>ইউনিয়ন</button><button class="ad" data-t="c" hidden>প্রার্থী</button><button class="ad" data-t="i" hidden>ভোটার যুক্ত</button><button class="ad" data-t="m" hidden>ব্যবস্থাপনা</button></nav>
@@ -299,7 +300,11 @@ new MutationObserver(pvz).observe($('pvb'),{childList:true});addEventListener('r
 // ---------- হোম: সার্চ ----------
 let HR=[],HC={},hseq=0,ht;
 $('hw').onchange=()=>{clearTimeout(ht);hs()};run('getWardNames').then(a=>{$('hw').innerHTML='<option value="">সব ওয়ার্ড</option>'+a.map(w=>`<option value="${E(w)}">ওয়ার্ড ${E(w)}</option>`).join('')}).catch(()=>{});
+function addX(inp){const w=document.createElement('span');w.className='sx';inp.parentNode.insertBefore(w,inp);w.appendChild(inp);const b=document.createElement('button');b.type='button';b.className='sxb';b.textContent='✕';b.title='মুছুন';w.appendChild(b);
+const up=()=>w.classList.toggle('has',!!inp.value);inp.addEventListener('input',up);b.onmousedown=e=>e.preventDefault();b.onclick=()=>{inp.value='';up();inp.dispatchEvent(new Event('input'));inp.focus()};up()}
+function clrH(){clearTimeout(ht);hseq++;hq.value='';HR=[];$('hres').innerHTML='';$('hmsg').textContent='';hq.dispatchEvent(new Event('input'))}
 const hq=$('hq');hq.oninput=()=>{clearTimeout(ht);ht=setTimeout(hs,450)};hq.onkeydown=e=>{if(e.key=='Enter'){clearTimeout(ht);hs()}};
+[hq,$('q')].forEach(addX);
 async function hs(){const q=hq.value.trim(),id=++hseq;if(q.length<2){HR=[];$('hres').innerHTML='';$('hmsg').textContent=q?'কমপক্ষে ২টি অক্ষর লিখুন':'';return}
 $('hmsg').textContent='খোঁজা হচ্ছে…';let r;try{r=await run('searchVoters',q,$('hw').value)}catch(e){$('hmsg').textContent='';return}if(id!=hseq)return;
 HR=r.slice(0,20);$('hmsg').textContent=!HR.length?'কোনো ভোটার পাওয়া যায়নি':r.length>20?'আরও নির্দিষ্ট করে লিখুন (প্রথম ২০ জন দেখানো হচ্ছে)':HR.length+' জন পাওয়া গেছে';
@@ -331,7 +336,7 @@ try{await run('setUserPassword',c?'':p)}catch(e){return}$('mu1').value='';$('mus
 function setAdmin(on){if(!on){S='';R='';sessionStorage.removeItem('S');sessionStorage.removeItem('R');V=[];C=[]}
 document.querySelectorAll('nav .ad').forEach(b=>b.hidden=!(on=='admin'||(on=='user'&&b.dataset.t=='v')));$('adm').textContent=on?'লগআউট':'লগইন';$('ws').hidden=true;
 if(!on){closeAll();document.querySelector('nav button[data-t=h]').click()}}
-function adm(){if(S)setAdmin(0);else{$('lgu').value=$('lgp').value='';$('ld').showModal()}}
+function adm(){if(S)setAdmin(0);else{clrH();$('lgu').value=$('lgp').value='';$('ld').showModal()}}
 async function dl(){const u=$('lgu').value.trim(),p=$('lgp').value;if(!u||!p)return alert('ইউজার ও পাসওয়ার্ড দিন');
 try{const x=await run('login',u,p);S=x.t;R=x.r}catch(e){S='';R='';return}sessionStorage.setItem('S',S);sessionStorage.setItem('R',R);$('ld').close();setAdmin(R);if(R=='admin')await lu();await init();document.querySelector('nav button[data-t=v]').click()}
 ls();
