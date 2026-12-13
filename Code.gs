@@ -4,7 +4,7 @@ const ADMIN_USER='admin'; // এডমিনের ইউজার নাম
 const USER_NAME='user'; // সাধারণ ইউজারের ইউজার নাম (পাসওয়ার্ড ব্যবস্থাপনা ফরম থেকে সেট হয়)
 const ADMIN_PASS='12345'; // এখানে এডমিনের পাসওয়ার্ড দিন (খালি থাকলে এডমিন লগইন বন্ধ থাকবে)
 function doPost(e){let o;try{const q=JSON.parse(e.postData.contents);if(TOKEN&&q.t!==TOKEN)throw new Error('অনুমতি নেই');
-  const P={searchVoters,getCands,login,getSettings};
+  const P={searchVoters,getCands,login,getSettings,getWardNames};
   const UA={getWards,getVoters};
   const A={saveSettings,changePassword,setUserPassword,importVoters,saveCand,delCand,delWard,getUnions,addUnion,delUnionWard,saveUnion,renameWard,updateVoter,delVoter,addVoter};
   let fn=P[q.f];
@@ -38,9 +38,14 @@ function changePassword(oldP,newP){oldP=String(oldP||'');newP=String(newP||'');i
   const lock=LockService.getScriptLock();lock.waitLock(20000);try{putKV({pw:hashPw(newP)},k=>k=='pw');}finally{lock.releaseLock();}return true;}
 const BD='০১২৩৪৫৬৭৮৯';
 function bnd(s){return String(s).replace(/[0-9]/g,d=>BD[d]);}
-function searchVoters(q){q=String(q||'').normalize('NFC').trim();if(q.length<2)return [];
+function getWardNames(){const m={};
+  rows(sh('Unions',UH)).forEach(r=>{if(r[1])m[r[1]]=1;});
+  const num=s=>parseFloat(String(s).replace(/[০-৯]/g,d=>BD.indexOf(d)));
+  const a=Object.keys(m).sort((x,y)=>{const p=num(x),q=num(y);return (isNaN(p)||isNaN(q))?String(x).localeCompare(String(y)):p-q;});
+  return a;}
+function searchVoters(q,w){q=String(q||'').normalize('NFC').trim();w=String(w||'');if(q.length<2)return [];
   const ks=q.split(/\s+/).filter(Boolean).map(bnd),out=[];
-  for(const r of vrows()){const h=bnd([r[3],r[4],r[5],r[6],r[9]].join(' ').normalize('NFC'));
+  for(const r of vrows()){if(w&&r[1]!=w)continue;const h=bnd([r[3],r[4],r[5],r[6],r[9]].join(' ').normalize('NFC'));
     if(ks.every(k=>h.indexOf(k)>=0)){out.push(r);if(out.length>=21)break;}}
   return out;}
 const VH=['ইউনিয়ন','ওয়ার্ড','ক্রমিক','নাম','ভোটার নং','পিতা','মাতা','পেশা','জন্ম তারিখ','ঠিকানা','বাড়ি','এলাকা','লিঙ্গ'];

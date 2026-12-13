@@ -24,7 +24,7 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid
 .sl-g{flex:1;min-height:0;display:grid;grid-template-columns:27.5% 45% 27.5%;overflow:hidden}
 .sl-c{min-width:0;padding:.5mm .8mm;text-align:center;display:flex;flex-direction:column;align-items:stretch;overflow:hidden}
 .sl-c+.sl-v,.sl-v+.sl-c{border-left:1px solid #000}
-.sl-t{font-weight:700;font-size:8px;margin-bottom:.3mm;white-space:nowrap}
+.sl-t{font-weight:700;font-size:8px;margin-top:.7mm;margin-bottom:.3mm;white-space:nowrap}
 .sl-ph{flex:none;height:.72in;display:flex;align-items:center;justify-content:center}
 .sl-sy{flex:none;height:.46in;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:7.2px;line-height:1.2}
 .sl-ph img,.sl-sy img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;filter:grayscale(1)}
@@ -34,7 +34,7 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid
 .sl-ke{flex:none;font-size:7.6px;font-weight:400}
 .sl-cap{flex:none;font-weight:700;margin-top:auto;padding-top:.5mm;white-space:nowrap;overflow:hidden;text-align:center}
 .sl-v{min-width:0;padding:.5mm 1.2mm 0;overflow:hidden;display:flex;flex-direction:column}
-.sl-vh{flex:none;background:#262626;color:#fff;font-weight:700;font-size:9px;text-align:center;border-radius:4px;padding:.5mm 1.6mm;margin:0 .6mm 1.1mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sl-vh{flex:none;background:#262626;color:#fff;font-weight:700;font-size:9px;text-align:center;border-radius:4px;padding:.5mm 1.6mm;margin:.7mm .6mm 1.1mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sl-r{display:grid;grid-template-columns:5.9em .55em minmax(0,1fr);font-size:8.4px;text-align:left;line-height:1.25;margin-bottom:.3mm}
 .sl-r>span:first-child{font-weight:700;font-size:8.6px}.sl-r>span:last-child{min-width:0;overflow-wrap:anywhere}.sl-r.j>span:last-child{text-align:justify}
 .sl-dv{flex:none;border-top:1px solid #000;margin:auto -1.2mm .4mm}
@@ -56,7 +56,7 @@ nav button{padding:9px 10px;font-size:14px}main{padding:8px}
 dialog.wide{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border-radius:0}#pvb{overflow:auto}
 }
 
-.hm{max-width:640px;margin:18px auto}.hm h2{margin:0 0 10px;font-size:19px;text-align:center}.hm>input{width:100%;font-size:17px;padding:11px 13px;border:2px solid var(--g);border-radius:10px}
+.hm{max-width:640px;margin:18px auto}.hm h2{margin:0 0 10px;font-size:19px;text-align:center}.hm>input{width:100%;font-size:17px;padding:11px 13px;border:2px solid var(--g);border-radius:10px}.hm>select{width:100%;font-size:16px;padding:10px 12px;border:2px solid var(--g);border-radius:10px;margin-bottom:8px;background:#fff}
 #hmsg{text-align:center;color:#5b6b65;margin:10px 0}.rc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;line-height:1.45}.rc .rt{display:flex;justify-content:space-between;gap:8px;font-size:16px}.rc .bar{margin:8px 0 0}
 @media(max-width:600px){
 body{font-size:14px}header{padding:8px 10px;gap:6px}header h1{font-size:16px;flex:1;min-width:0}header button{padding:5px 10px;font-size:13px}header select{flex:1 1 100%}
@@ -70,7 +70,7 @@ dialog{width:96vw;max-width:96vw;padding:10px}
 <header><h1>ভোটার তালিকা ও স্লিপ</h1><select id="ws" hidden></select><button id="adm" class="s" onclick="adm()">লগইন</button></header>
 <nav><button class="on" data-t="h">হোম</button><button class="ad" data-t="v" hidden>ভোটার</button><button class="ad" data-t="u" hidden>ইউনিয়ন</button><button class="ad" data-t="c" hidden>প্রার্থী</button><button class="ad" data-t="i" hidden>ভোটার যুক্ত</button><button class="ad" data-t="m" hidden>ব্যবস্থাপনা</button></nav>
 <main>
-<section id="h"><div class="hm"><h2>ভোটার খুঁজুন</h2><input id="hq" placeholder="নাম / ভোটার নং / পিতার নাম দিয়ে খুঁজুন" autocomplete="off"><div id="hmsg"></div><div id="hres"></div><div id="hcon" style="text-align:center;color:#5b6b65;margin-top:14px"></div></div></section>
+<section id="h"><div class="hm"><h2>ভোটার খুঁজুন</h2><select id="hw"><option value="">সব ওয়ার্ড</option></select><input id="hq" placeholder="নাম / ভোটার নং / পিতার নাম দিয়ে খুঁজুন" autocomplete="off"><div id="hmsg"></div><div id="hres"></div><div id="hcon" style="text-align:center;color:#5b6b65;margin-top:14px"></div></div></section>
 <section id="v" hidden><div class="bar"><input id="q" placeholder="নাম / ভোটার নং / ঠিকানা দিয়ে খুঁজুন" size="34"><button onclick="op()">প্রিন্ট</button></div><div id="cnt"></div><div class="tw"><table id="vt"></table></div></section>
 <section id="u" hidden><div class="bar"><button onclick="tg('uf')">ফরম</button></div>
 <div class="pn" id="uf" hidden><div class="bar"><input id="fu" list="un" placeholder="ইউনিয়নের নাম"></div><div class="bar" id="fwf"></div><div class="bar"><button class="s" onclick="addW()">+ ওয়ার্ড বাড়ান</button><button onclick="su()">সংরক্ষণ</button></div></div>
@@ -104,6 +104,7 @@ dialog{width:96vw;max-width:96vw;padding:10px}
 <dialog id="vd"><div id="vf"></div><div class="bar"><button onclick="svd()">সংরক্ষণ</button><button class="s" onclick="$('vd').close()">বাতিল</button></div></dialog><dialog id="pd"><h3>প্রিন্ট</h3><label>কী প্রিন্ট করবেন<select id="pk"><option value="s">ভোটার স্লিপ</option><option value="l">ভোটার তালিকা</option></select></label>
 <label>ধরণ<select id="pt"><option value="h">বাড়ি ভিত্তিক (ইউনিয়ন ও ওয়ার্ড)</option><option value="w">ওয়ার্ড ভিত্তিক (ইউনিয়ন ও ওয়ার্ড)</option></select></label>
 <label>ইউনিয়ন<select id="pu2"></select></label><label id="l1">ওয়ার্ড<select id="pw2"></select></label><label id="l2">বাড়ি<input id="ph2" list="hl" placeholder="সব বাড়ি (লিখুন বা বাছুন)" autocomplete="off"><datalist id="hl"></datalist></label><label>লিঙ্গ<select id="pg2"><option value="">সব</option><option>পুরুষ</option><option>মহিলা</option><option>তৃতীয় লিঙ্গ</option></select></label>
+<div id="pcn" style="margin:8px 0;font-weight:700;color:#0b6b4f"></div>
 <div class="bar"><button onclick="pvw()">প্রিভিউ</button><button class="s" onclick="$('pd').close()">বন্ধ</button></div></dialog>
 <dialog id="pv" class="wide"><div class="bar"><button onclick="doPrint()">প্রিন্ট</button><button id="pvs" class="s" onclick="shareCur()" hidden>শেয়ার</button><button class="s" onclick="$('pv').close()">বন্ধ</button></div><div id="pvb"></div></dialog><div id="pa"></div>
 <dialog id="ld"><h3>লগইন</h3><label>ইউজার<input id="lgu" autocomplete="username"></label><label>পাসওয়ার্ড<input id="lgp" type="password" autocomplete="current-password" onkeydown="if(event.key=='Enter')dl()"></label><div class="bar"><button onclick="dl()">লগইন</button><button class="s" onclick="$('ld').close()">বাতিল</button></div></dialog>
@@ -111,7 +112,7 @@ dialog{width:96vw;max-width:96vw;padding:10px}
 let V=[],C=[],W=[],WI=[],U=[],UL=[],FL=[],cur=null,photo='',eU=null,eC='',eV=null,stop=0,symImg='';const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const API='https://script.google.com/macros/s/AKfycbyN3DvnryB-_7tNcIUl3zg5YV7Q1UBEhQdLTX_yzIUsUQaqYulsH90O1GI1h6W7OBw/exec',TOKEN='';
 let S=sessionStorage.getItem('S')||'',R=sessionStorage.getItem('R')||'';
-const run=(f,...a)=>fetch(API,{method:'POST',body:JSON.stringify({f,a,t:TOKEN,s:S})}).then(r=>r.json()).then(j=>{if(j.error)throw new Error(j.error);return j.data}).catch(e=>{if(/সেশন/.test(e.message))setAdmin(0);if(f!='getSettings')alert('ত্রুটি: '+e.message);throw e});
+const run=(f,...a)=>fetch(API,{method:'POST',body:JSON.stringify({f,a,t:TOKEN,s:S})}).then(r=>r.json()).then(j=>{if(j.error)throw new Error(j.error);return j.data}).catch(e=>{if(/সেশন/.test(e.message))setAdmin(0);if(f!='getSettings'&&f!='getWardNames')alert('ত্রুটি: '+e.message);throw e});
 const PN=['uf','cpn','ipn','avp'];function closeAll(){PN.forEach(p=>$(p).hidden=true);eU=null;eC='';photo='';symImg='';['fu','cn','cm','cs','cf','sf'].forEach(i=>$(i).value='');$('fwf').innerHTML='';VF.forEach(f=>$('av_'+f[0]).value='');$('avs').textContent='';cu='';pvc()}
 function tg(p){const o=$(p).hidden;closeAll();$(p).hidden=!o;if(p=='uf'&&o)gw();if(p=='cpn'&&o&&cur)cform(cur.u,cur.w)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{closeAll();document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b));['h','v','u','c','i','m'].forEach(t=>$(t).hidden=t!=b.dataset.t);$('ws').hidden=!S||b.dataset.t=='h'||b.dataset.t=='m';if(b.dataset.t=='m')mfill()});
@@ -122,7 +123,7 @@ WI=W.filter(x=>x.n>0);$('it').innerHTML='<tr><th>ক্রম<th>ইউনিয
 async function ew(i){const x=WI[i],nu=prompt('ইউনিয়ন',x.u),nw=prompt('ওয়ার্ড',x.w);if(nu&&nw){await run('renameWard',x.u,x.w,nu.trim(),nw.trim());await lu();init()}}
 async function dwr(i){const x=WI[i];if(confirm(x.u+' - ওয়ার্ড '+x.w+' এর সব ভোটার ও মেম্বার প্রার্থী মুছে যাবে। নিশ্চিত?')){await run('delWard',x.u,x.w);init()}}
 async function load(){const k=$('ws').value.split('|');if(!k[0]){V=[];C=[];draw();return}cur={u:k[0],w:k[1]};[V,C]=await Promise.all([run('getVoters',cur.u,cur.w),run('getCands',cur.u,cur.w)]);draw()}
-$('ws').onchange=()=>{closeAll();load()};$('q').oninput=draw;$('pt').onchange=()=>{pf();pfill(0)};$('pu2').onchange=()=>pfill(0);$('pw2').onchange=()=>pfill(1);
+$('ws').onchange=()=>{closeAll();load()};$('q').oninput=draw;$('pt').onchange=()=>{pf();pfill(0)};$('pu2').onchange=()=>pfill(0);$('pw2').onchange=()=>pfill(1);$('ph2').oninput=pcnt;$('pg2').onchange=pcnt;
 const LC=[['ক্রমিক',2],['নাম',3],['ভোটার নং',4],['পিতা',5],['মাতা',6],['পেশা',7],['জন্ম তারিখ',8],['ঠিকানা',9],['লিঙ্গ',12]];
 const th=()=>'<tr>'+LC.map(c=>`<th>${c[0]}`).join('')+'</tr>',tr=r=>'<tr>'+LC.map(c=>`<td>${E(r[c[1]])}`).join('')+'</tr>';
 const F=()=>{const q=$('q').value.trim();return q?V.filter(r=>r.slice(2,10).join(' ').includes(q)):V};
@@ -215,12 +216,16 @@ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.n
 catch(e){if(e&&e.name=='AbortError')return}
 try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);alert('তথ্য কপি হয়েছে, কোথাও পেস্ট করে পাঠান')}}catch(e){}}
 const shr=j=>shareRow(FL[j],C),shareCur=()=>CUR&&shareRow(CUR.r,CUR.c);
+let PVC={},pcs=0;
+const pgv=(u,w)=>{const k=u+'|'+w;return PVC[k]||(PVC[k]=run('getVoters',u,w).catch(e=>{delete PVC[k];throw e}))};
+function pflt(vs,h){let v=vs;const hq2=hk($('ph2').value);if(h&&hq2){const ex=v.filter(r=>hk(r[10])==hq2);v=ex.length?ex:v.filter(r=>hk(r[10]).includes(hq2))}const pg=$('pg2').value;if(pg)v=v.filter(r=>String(r[12]||'')==pg);return v}
+async function pcnt(){const id=++pcs,u=$('pu2').value,h=$('pt').value=='h',w=$('pw2').value,el=$('pcn');if(!u||(h&&!w)){el.textContent='';return}el.textContent='গণনা হচ্ছে…';let vs;try{vs=await pgv(u,w)}catch(e){if(id==pcs)el.textContent='';return}if(id!=pcs)return;const v=pflt(vs,h),pg=$('pg2').value;el.textContent=(h?($('ph2').value.trim()?'এই বাড়ির':'ওয়ার্ডের সব বাড়ির'):(w?'ওয়ার্ড '+w+'-এর':'ইউনিয়নের সব ওয়ার্ডের'))+(pg?' '+pg:'')+' ভোটার: '+v.length+' জন'}
 function pf(){$('l1').hidden=false;$('l2').hidden=$('pt').value!='h'}
 async function pfill(l){const u=$('pu2').value;if(l<1)$('pw2').innerHTML=W.filter(x=>x.u==u&&x.n>0).map(x=>`<option>${E(x.w)}</option>`).join('')+($('pt').value=='w'?'<option value="">সব ওয়ার্ড</option>':'');const w=$('pw2').value;
-if($('pt').value=='h'&&w){const v=await run('getVoters',u,w);$('ph2').value='';$('hl').innerHTML=[...new Map(v.map(r=>norm(r[10])).filter(Boolean).map(x=>[hk(x),x]))].map(a=>a[1]).sort().map(x=>`<option value="${E(x)}">`).join('')}}
-function op(){$('pu2').innerHTML=[...new Set(W.map(x=>x.u))].map(u=>`<option>${E(u)}</option>`).join('');if(cur)$('pu2').value=cur.u;pf();$('pd').showModal();pfill(0)}
+if($('pt').value=='h'&&w){const v=await pgv(u,w);$('ph2').value='';$('hl').innerHTML=[...new Map(v.map(r=>norm(r[10])).filter(Boolean).map(x=>[hk(x),x]))].map(a=>a[1]).sort().map(x=>`<option value="${E(x)}">`).join('')}pcnt()}
+function op(){$('pu2').innerHTML=[...new Set(W.map(x=>x.u))].map(u=>`<option>${E(u)}</option>`).join('');if(cur)$('pu2').value=cur.u;PVC={};pf();$('pd').showModal();pfill(0)}
 async function pvw(){const u=$('pu2').value,h=$('pt').value=='h',w=$('pw2').value;if(!u||(h&&!w))return alert('ইউনিয়ন ও ওয়ার্ড বাছুন');
-const [vs,cs]=await Promise.all([run('getVoters',u,w),run('getCands',u,w)]);let v=vs;const hq2=hk($('ph2').value);if(h&&hq2){const ex=v.filter(r=>hk(r[10])==hq2);v=ex.length?ex:v.filter(r=>hk(r[10]).includes(hq2))}const pg=$('pg2').value;if(pg)v=v.filter(r=>String(r[12]||'')==pg);if(!v.length)return alert('কোনো ভোটার নেই');
+const [vs,cs]=await Promise.all([pgv(u,w),run('getCands',u,w)]);const v=pflt(vs,h),pg=$('pg2').value;if(!v.length)return alert('কোনো ভোটার নেই');
 const t=u+(w?' - ওয়ার্ড '+w:'')+(pg?' - '+pg:'')+' ('+v.length+' জন)';$('pvs').hidden=true;PR=$('pk').value=='s'?()=>slips(v,cs):null;$('pvb').innerHTML=$('pk').value=='s'?(v.length>20?`<div style="text-align:center;margin:6px 0;color:#5b6b65">মোট ${v.length}টি স্লিপের প্রথম ২০টি প্রিভিউতে দেখানো হচ্ছে। প্রিন্টে সবগুলো আসবে।</div>`:'')+slips(v.slice(0,20),cs):`<h2>${E(t)}</h2>`+grp(v,h?10:1,h?'বাড়ি':'ওয়ার্ড');$('pd').close();$('pv').showModal()}
 let PR=null;const imgsReady=el=>Promise.all([...el.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0));
 const doPrint=async()=>{$('pa').innerHTML=PR?PR():$('pvb').innerHTML;await imgsReady($('pa'));window.print()};
@@ -292,9 +297,10 @@ const pvz=()=>{const z=Math.min(1,(innerWidth-36)/390);document.querySelectorAll
 new MutationObserver(pvz).observe($('pvb'),{childList:true});addEventListener('resize',pvz);
 // ---------- হোম: সার্চ ----------
 let HR=[],HC={},hseq=0,ht;
+$('hw').onchange=()=>{clearTimeout(ht);hs()};run('getWardNames').then(a=>{$('hw').innerHTML='<option value="">সব ওয়ার্ড</option>'+a.map(w=>`<option value="${E(w)}">ওয়ার্ড ${E(w)}</option>`).join('')}).catch(()=>{});
 const hq=$('hq');hq.oninput=()=>{clearTimeout(ht);ht=setTimeout(hs,450)};hq.onkeydown=e=>{if(e.key=='Enter'){clearTimeout(ht);hs()}};
 async function hs(){const q=hq.value.trim(),id=++hseq;if(q.length<2){HR=[];$('hres').innerHTML='';$('hmsg').textContent=q?'কমপক্ষে ২টি অক্ষর লিখুন':'';return}
-$('hmsg').textContent='খোঁজা হচ্ছে…';let r;try{r=await run('searchVoters',q)}catch(e){$('hmsg').textContent='';return}if(id!=hseq)return;
+$('hmsg').textContent='খোঁজা হচ্ছে…';let r;try{r=await run('searchVoters',q,$('hw').value)}catch(e){$('hmsg').textContent='';return}if(id!=hseq)return;
 HR=r.slice(0,20);$('hmsg').textContent=!HR.length?'কোনো ভোটার পাওয়া যায়নি':r.length>20?'আরও নির্দিষ্ট করে লিখুন (প্রথম ২০ জন দেখানো হচ্ছে)':HR.length+' জন পাওয়া গেছে';
 $('hres').innerHTML=HR.map((r,j)=>`<div class="rc"><div class="rt"><b>${E(r[3])}</b><span>ক্রমিক ${E(r[2])}</span></div><div>ভোটার নং: ${E(r[4])}</div><div>পিতা: ${E(r[5])}</div><div>মাতা: ${E(r[6])}</div><div>ঠিকানা: ${E(r[9])}</div><div>${E(r[0])}, ওয়ার্ড ${E(r[1])}</div><div class="bar"><button onclick="bz(this,()=>hv(${j}))">স্লিপ দেখুন</button><button class="s" onclick="bz(this,()=>hp(${j}))">প্রিন্ট</button><button class="s" onclick="bz(this,()=>hsh(${j}))">শেয়ার</button></div></div>`).join('');
 HR.forEach(r=>{hc(r).catch(()=>{})})}
