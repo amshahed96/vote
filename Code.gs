@@ -37,6 +37,7 @@ function changePassword(oldP,newP){oldP=String(oldP||'');newP=String(newP||'');i
   if(newP.length<6)throw new Error('নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন');
   const lock=LockService.getScriptLock();lock.waitLock(20000);try{putKV({pw:hashPw(newP)},k=>k=='pw');}finally{lock.releaseLock();}return true;}
 const BD='০১২৩৪৫৬৭৮৯';
+function cad(a){return String(a||'').replace(/^\s*ঠিকানা\s*[:：ঃ]*\s*/,'');}
 function bnd(s){return String(s).replace(/[0-9]/g,d=>BD[d]);}
 function getWardNames(){const m={};
   rows(sh('Unions',UH)).forEach(r=>{if(r[1])m[r[1]]=1;});
@@ -60,7 +61,7 @@ function getVoters(u,w){return vrows().filter(r=>r[0]==u&&(w===''||r[1]==w));}
 function importVoters(u,w,list,mode){const s=sh('Voters',VH),all0=vrows(),keepOld=mode=='keep';
   const seen={};if(keepOld)all0.forEach(r=>{if(r[0]==u&&r[1]==w&&r[4])seen[r[4]]=1;});
   const keep=all0.filter(r=>keepOld||!(r[0]==u&&r[1]==w));
-  const add=list.filter(x=>{const k=String(x.vn||'');if(!k)return true;if(seen[k])return false;seen[k]=1;return true;}).map(x=>{const p=String(x.addr||'').split(',').map(t=>t.trim());
+  const add=list.filter(x=>{const k=String(x.vn||'');if(!k)return true;if(seen[k])return false;seen[k]=1;return true;}).map(x=>{x.addr=cad(x.addr);const p=String(x.addr||'').split(',').map(t=>t.trim());
     return [u,w,x.ser,x.name,x.vn,x.father,x.mother,x.job,x.dob,x.addr,p[0]||'',p.slice(1,-3).join(', '),String(x.gender||'')];});
   const all=keep.concat(add);s.clearContents();s.getRange(1,1,1,VH.length).setValues([VH]);
   if(all.length)s.getRange(2,1,all.length,VH.length).setNumberFormat('@').setValues(all);return add.length;}
@@ -81,11 +82,11 @@ function delUnionWard(u,w){const s=sh('Unions',UH);const v=s.getDataRange().getV
 function renameWard(u,w,nu,nw){[['Voters',VH,0],['Unions',UH,0],['Candidates',CH,1]].forEach(a=>{const s=sh(a[0],a[1]);const n=s.getLastRow();if(n<2)return;
   const g=s.getRange(2,a[2]+1,n-1,2),v=g.getValues();let ch=0;v.forEach(r=>{if(String(r[0])==u&&String(r[1])==w){r[0]=nu;r[1]=nw;ch=1;}});if(ch)g.setNumberFormat('@').setValues(v);});}
 function updateVoter(u,w,vn,o){const s=sh('Voters',VH),v=s.getDataRange().getValues();
-  for(let i=1;i<v.length;i++)if(v[i][0]==u&&v[i][1]==w&&v[i][4]==vn){const p=String(o.addr||'').split(',').map(t=>t.trim());
+  for(let i=1;i<v.length;i++)if(v[i][0]==u&&v[i][1]==w&&v[i][4]==vn){o.addr=cad(o.addr);const p=String(o.addr||'').split(',').map(t=>t.trim());
     s.getRange(i+1,1,1,VH.length).setNumberFormat('@').setValues([[u,w,o.ser,o.name,o.vn,o.father,o.mother,o.job,o.dob,o.addr,p[0]||'',p.slice(1,-3).join(', '),String(o.gender||'')]]);return true;}return false;}
 function addVoter(u,w,o){const lock=LockService.getScriptLock();lock.waitLock(20000);
   try{const s=sh('Voters',VH);if(rows(s).some(r=>r[0]==u&&r[1]==w&&r[4]==o.vn))return false;
-    const p=String(o.addr||'').split(',').map(t=>t.trim());
+    o.addr=cad(o.addr);const p=String(o.addr||'').split(',').map(t=>t.trim());
     s.getRange(s.getLastRow()+1,1,1,VH.length).setNumberFormat('@').setValues([[u,w,o.ser,o.name,o.vn,o.father,o.mother,o.job,o.dob,o.addr,p[0]||'',p.slice(1,-3).join(', '),String(o.gender||'')]]);return true;}
   finally{lock.releaseLock();}}
 function delVoter(u,w,vn){const s=sh('Voters',VH),v=s.getDataRange().getValues();

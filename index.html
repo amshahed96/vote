@@ -113,7 +113,9 @@ dialog{width:96vw;max-width:96vw;padding:10px}
 let V=[],C=[],W=[],WI=[],U=[],UL=[],FL=[],cur=null,photo='',eU=null,eC='',eV=null,stop=0,symImg='';const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const API='https://script.google.com/macros/s/AKfycbyN3DvnryB-_7tNcIUl3zg5YV7Q1UBEhQdLTX_yzIUsUQaqYulsH90O1GI1h6W7OBw/exec',TOKEN='';
 let S=sessionStorage.getItem('S')||'',R=sessionStorage.getItem('R')||'';
-const run=(f,...a)=>fetch(API,{method:'POST',body:JSON.stringify({f,a,t:TOKEN,s:S})}).then(r=>r.json()).then(j=>{if(j.error)throw new Error(j.error);return j.data}).catch(e=>{if(/সেশন/.test(e.message))setAdmin(0);if(f!='getSettings'&&f!='getWardNames')alert('ত্রুটি: '+e.message);throw e});
+const ad=x=>String(x||'').replace(/^\s*ঠিকানা\s*[:：ঃ]*\s*/,'');
+const fixV=(f,d)=>(f=='getVoters'||f=='searchVoters')&&Array.isArray(d)?d.map(r=>{r=r.slice();r[9]=ad(r[9]);r[10]=ad(r[10]);return r}):d;
+const run=(f,...a)=>fetch(API,{method:'POST',body:JSON.stringify({f,a,t:TOKEN,s:S})}).then(r=>r.json()).then(j=>{if(j.error)throw new Error(j.error);return fixV(f,j.data)}).catch(e=>{if(/সেশন/.test(e.message))setAdmin(0);if(f!='getSettings'&&f!='getWardNames')alert('ত্রুটি: '+e.message);throw e});
 const PN=['uf','cpn','ipn','avp'];function closeAll(){PN.forEach(p=>$(p).hidden=true);eU=null;eC='';photo='';symImg='';['fu','cn','cm','cs','cf','sf'].forEach(i=>$(i).value='');$('fwf').innerHTML='';VF.forEach(f=>$('av_'+f[0]).value='');$('avs').textContent='';cu='';pvc()}
 function tg(p){const o=$(p).hidden;closeAll();$(p).hidden=!o;if(p=='uf'&&o)gw();if(p=='cpn'&&o&&cur)cform(cur.u,cur.w)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{closeAll();document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b));['h','v','u','c','i','m'].forEach(t=>$(t).hidden=t!=b.dataset.t);$('ws').hidden=!S||b.dataset.t=='h'||b.dataset.t=='m';if(b.dataset.t=='m')mfill()});
@@ -179,7 +181,7 @@ await run('saveUnion',eU||'',u,w);closeAll();await lu();init()}
 async function du(i){if(confirm(UL[i]+' ইউনিয়নের সব ওয়ার্ডের নাম মুছবেন? (ভোটার ডেটা থাকবে)')){await run('delUnionWard',UL[i],'');await lu();init()}}
 function csv(t){const o=[];let r=[],c='',q=0;for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x=='"'){if(t[i+1]=='"'){c+='"';i++}else q=0}else c+=x}else if(x=='"')q=1;else if(x==','){r.push(c);c=''}else if(x=='\n'){r.push(c);o.push(r);r=[];c=''}else if(x!='\r')c+=x}if(c||r.length){r.push(c);o.push(r)}return o}
 async function im(){const f=$('ifl').files[0],u=$('iu').value.trim(),w=$('iw').value.trim();if(!f||!u||!w)return alert('ইউনিয়ন, ওয়ার্ড ও ফাইল দিন');const t=csv((await f.text()).replace(/^\uFEFF/,'')).slice(1).filter(r=>r.length>=8);
-const l=t.map(r=>({ser:r[0],name:r[1],vn:r[2],father:r[3],mother:r[4],job:r[5],dob:r[6],addr:r[7],gender:String(r[8]||'').trim()||$('ign').value}));$('ims').textContent='আমদানি হচ্ছে…';const n=await run('importVoters',u,w,l);$('ims').textContent=n+' জন ভোটার যোগ হয়েছে';init()}
+const l=t.map(r=>({ser:r[0],name:r[1],vn:r[2],father:r[3],mother:r[4],job:r[5],dob:r[6],addr:ad(r[7]),gender:String(r[8]||'').trim()||$('ign').value}));$('ims').textContent='আমদানি হচ্ছে…';const n=await run('importVoters',u,w,l);$('ims').textContent=n+' জন ভোটার যোগ হয়েছে';init()}
 
 
 const _cx=document.createElement('canvas').getContext('2d');
@@ -291,7 +293,7 @@ await sc.terminate();sc=null;if(stop)return say('থামানো হয়ে
 if(!out.length){$('praw').hidden=false;$('praw').textContent=raw||'(কোনো লেখা পড়া যায়নি)';return say('কোনো ভোটার পাওয়া যায়নি, তাই কিছু সংরক্ষণ বা মোছা হয়নি। নিচে OCR যা পড়েছে তা দেখানো হলো।')}
 const miss=out.filter(x=>!x.vn||!x.ser).length,noA=out.filter(x=>!x.addr).length;
 const md=await choose(out.length+' জন ভোটার পড়া হয়েছে'+(miss?' ('+miss+' জনের ক্রমিক বা ভোটার নং অসম্পূর্ণ)':'')+(noA?' ('+noA+' জনের ঠিকানা পাওয়া যায়নি)':'')+'।');if(!md)return say('সংরক্ষণ করা হয়নি।');
-say('সংরক্ষণ হচ্ছে…');const gv=$('pgn').value;out.forEach(x=>x.gender=gv);const n=await run('importVoters',u,w,out,md);say('শেষ: '+n+' জন নতুন ভোটার সংরক্ষিত'+(md=='keep'?' (আগের তালিকা রাখা হয়েছে, একই ভোটার নং থাকলে বাদ দেওয়া হয়েছে)':' (আগের তালিকা মুছে ফেলা হয়েছে)')+'।'+(miss?' '+miss+' জনের তথ্য যাচাই করে নিন।':''));init()}
+say('সংরক্ষণ হচ্ছে…');const gv=$('pgn').value;out.forEach(x=>{x.gender=gv;x.addr=ad(x.addr)});const n=await run('importVoters',u,w,out,md);say('শেষ: '+n+' জন নতুন ভোটার সংরক্ষিত'+(md=='keep'?' (আগের তালিকা রাখা হয়েছে, একই ভোটার নং থাকলে বাদ দেওয়া হয়েছে)':' (আগের তালিকা মুছে ফেলা হয়েছে)')+'।'+(miss?' '+miss+' জনের তথ্য যাচাই করে নিন।':''));init()}
 catch(e){say('ত্রুটি: '+(e.message||e));if(sc)sc.terminate()}}
 
 let sdr=null;const choose=m=>new Promise(r=>{$('sdm').textContent=m;sdr=r;$('sd').showModal()}),sdc=v=>{$('sd').close();if(sdr){const r=sdr;sdr=null;r(v)}};$('sd').onclose=()=>{if(sdr){const r=sdr;sdr=null;r(null)}};
