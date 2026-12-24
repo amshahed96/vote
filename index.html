@@ -37,7 +37,7 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid
 .sl-vh{flex:none;background:var(--c1);color:#fff;font-weight:700;font-size:9px;text-align:center;border-radius:4px;padding:1mm 1.6mm .4mm;margin:.7mm .6mm 1mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sl-r{display:grid;grid-template-columns:5.2em .45em minmax(0,1fr);font-size:8.4px;text-align:left;line-height:1.25;margin-bottom:.3mm}
 .sl-r>span:first-child{font-weight:700;font-size:8.6px}.sl-r>span:last-child{min-width:0;overflow-wrap:anywhere}.sl-r.j>span:last-child{text-align:justify}
-.sl-r.one>span:last-child{white-space:nowrap;overflow:hidden}
+.sl-r.one{align-items:baseline}.sl-r.j>span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.sl-r.one>span:last-child{white-space:nowrap;overflow:hidden}
 .sl-dv{flex:none;border-top:1px solid var(--c1);margin:auto -1.2mm .4mm}
 .sl-vd{flex:none;text-align:center;line-height:1.25;padding-bottom:.4mm}
 .sl-vl{display:inline-block;background:var(--c1);color:#fff;font-weight:700;font-size:8.4px;border-radius:4px;padding:.8mm 2.8mm .3mm;margin-bottom:.3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -115,7 +115,7 @@ dialog{width:96vw;max-width:96vw;padding:10px}
 let V=[],C=[],W=[],WI=[],U=[],UL=[],FL=[],cur=null,photo='',eU=null,eC='',eV=null,stop=0,symImg='';const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const API='https://script.google.com/macros/s/AKfycbyN3DvnryB-_7tNcIUl3zg5YV7Q1UBEhQdLTX_yzIUsUQaqYulsH90O1GI1h6W7OBw/exec',TOKEN='';
 let S=sessionStorage.getItem('S')||'',R=sessionStorage.getItem('R')||'';
-const ad=x=>String(x||'').replace(/^\s*ঠিকানা\s*[:：ঃ]*\s*/,'');
+const ad=x=>String(x||'').replace(/^\s*[^\s:：ঃ,।\d০-৯\-]{2,9}\s*[:：ঃ]\s*/,'');
 const fixV=(f,d)=>(f=='getVoters'||f=='searchVoters')&&Array.isArray(d)?d.map(r=>{r=r.slice();r[9]=ad(r[9]);r[10]=ad(r[10]);return r}):d;
 const run=(f,...a)=>fetch(API,{method:'POST',body:JSON.stringify({f,a,t:TOKEN,s:S})}).then(r=>r.json()).then(j=>{if(j.error)throw new Error(j.error);return fixV(f,j.data)}).catch(e=>{if(/সেশন/.test(e.message))setAdmin(0);if(f!='getSettings'&&f!='getWardNames')alert('ত্রুটি: '+e.message);throw e});
 const PN=['uf','cpn','ipn','avp'];function closeAll(){PN.forEach(p=>$(p).hidden=true);eU=null;eC='';photo='';symImg='';['fu','cn','cm','cs','cv','cf','sf'].forEach(i=>$(i).value='');$('fwf').innerHTML='';VF.forEach(f=>$('av_'+f[0]).value='');$('avs').textContent='';cu='';pvc()}
@@ -204,7 +204,7 @@ b='দুর্নীতিমুক্ত, ন্যায় ও ইনসা�
 f='ভোট কেন্দ্রে আসার সময় ভোটার স্লিপটি সাথে রাখুন।',
 col=(c,t)=>`<div class="sl-c"><div class="sl-t">${t} প্রার্থী</div><div class="sl-ph">${c&&c[7]?`<img src="${E(bu(c[7]))}">`:''}</div><div class="sl-nr">${nmh(c?c[5]:'')}<span class="sl-ke">কে</span></div><div class="sl-sy">${c?(c[8]?`<img src="${E(bu(c[8]))}">`:E(c[6])):''}</div>${c&&c[6]?cap(c[6]):''}</div>`,
 rw=(a,v,k,st)=>`<div class="sl-r${k?' '+k:''}"><span>${a}</span><span>:</span><span${st?` style="${st}"`:''}>${E(v)}</span></div>`;
-return `<div class="slip">${bgimg()}<div class="sl-in"><div class="sl-h" style="font-size:${fitW(h,362,13.6,4.2)}px">${E(h)}</div><div class="sl-b" style="font-size:${fitW(b,362,10,4.2,600)}px">${E(b)}</div><div class="sl-g">${col(ch,'চেয়ারম্যান')}<div class="sl-v"><div class="sl-vh">ভোটার তথ্য</div>${rw(E(r[2])+'. নাম',r[3],'','font-size:'+(String(r[3]).length<=26?8.4:7.4)+'px')}${rw('ভোটার নং',r[4])}${rw('পিতা',r[5])}${rw('মাতা',r[6])}${rw('পেশা',r[7])}${rw('জন্মতারিখ',r[8])}${rw('ঠিকানা',r[9],'j','font-size:'+(String(r[9]).length<=70?8.4:String(r[9]).length<=110?7.6:6.6)+'px')}${vc?rw('ভোট কেন্দ্র',vc,'one','font-size:'+fitW(vc,104,8.4,4.2)+'px'):''}${vdRows()}</div>${col(mb,'মেম্বার')}</div><div class="sl-f" style="font-size:${fitW(f,362,10,4.2,600)}px">${E(f)}</div></div></div>`};
+return `<div class="slip">${bgimg()}<div class="sl-in"><div class="sl-h" style="font-size:${fitW(h,362,13.6,4.2)}px">${E(h)}</div><div class="sl-b" style="font-size:${fitW(b,362,10,4.2,600)}px">${E(b)}</div><div class="sl-g">${col(ch,'চেয়ারম্যান')}<div class="sl-v"><div class="sl-vh">ভোটার তথ্য</div>${rw(E(r[2])+'. নাম',r[3],'','font-size:'+(String(r[3]).length<=26?8.4:7.4)+'px')}${rw('ভোটার নং',r[4])}${rw('পিতা',r[5])}${rw('মাতা',r[6])}${rw('পেশা',r[7])}${rw('জন্মতারিখ',r[8])}${rw('ঠিকানা',r[9],'j','font-size:'+fitW(String(r[9]),214,8.4,4.2)+'px')}${vc?rw('ভোট কেন্দ্র',vc,'one','font-size:'+fitW(vc,118,8.4,4.2)+'px'):''}${vdRows()}</div>${col(mb,'মেম্বার')}</div><div class="sl-f" style="font-size:${fitW(f,362,10,4.2,600)}px">${E(f)}</div></div></div>`};
 const slips=(v,cs)=>`<div class="slips">${v.map(r=>slip(r,cs)).join('')}</div>`;
 const norm=x=>String(x||'').normalize('NFC').replace(/[\u200b-\u200d\ufeff]/g,'').replace(/\s+/g,' ').replace(/[,،।.:;]+$/,'').trim();
 const hk=x=>{let k=bd(String(x||'').normalize('NFC')).toLowerCase().replace(/[\u200b-\u200d\ufeff]/g,'').replace(/[ীি]/g,'ি').replace(/[ুূ]/g,'ু').replace(/[\s\-–—.,:;'"()]/g,'');const k2=k.replace(/বাড়ি|বাড়/g,'');return k2||k};

@@ -37,7 +37,7 @@ function changePassword(oldP,newP){oldP=String(oldP||'');newP=String(newP||'');i
   if(newP.length<6)throw new Error('নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন');
   const lock=LockService.getScriptLock();lock.waitLock(20000);try{putKV({pw:hashPw(newP)},k=>k=='pw');}finally{lock.releaseLock();}return true;}
 const BD='০১২৩৪৫৬৭৮৯';
-function cad(a){return String(a||'').replace(/^\s*ঠিকানা\s*[:：ঃ]*\s*/,'');}
+function cad(a){return String(a||'').replace(/^\s*[^\s:：ঃ,।\d০-৯\-]{2,9}\s*[:：ঃ]\s*/,'');}
 function bnd(s){return String(s).replace(/[0-9]/g,d=>BD[d]);}
 function getWardNames(){const m={};
   rows(sh('Unions',UH)).forEach(r=>{if(r[1])m[r[1]]=1;});
