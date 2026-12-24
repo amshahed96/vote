@@ -50,7 +50,7 @@ function searchVoters(q,w){q=String(q||'').normalize('NFC').trim();w=String(w||'
     if(ks.every(k=>h.indexOf(k)>=0)){out.push(r);if(out.length>=21)break;}}
   return out;}
 const VH=['ইউনিয়ন','ওয়ার্ড','ক্রমিক','নাম','ভোটার নং','পিতা','মাতা','পেশা','জন্ম তারিখ','ঠিকানা','বাড়ি','এলাকা','লিঙ্গ'];
-const CH=['id','ইউনিয়ন','ওয়ার্ড','পদ','ক্রমিক','নাম','প্রতীক','ছবি','প্রতীক ছবি'];
+const CH=['id','ইউনিয়ন','ওয়ার্ড','পদ','ক্রমিক','নাম','প্রতীক','ছবি','প্রতীক ছবি','ভোট কেন্দ্র'];
 function sh(n,h){const ss=SpreadsheetApp.getActiveSpreadsheet();let s=ss.getSheetByName(n);if(!s){s=ss.insertSheet(n);s.getRange(1,1,1,h.length).setValues([h]);}else if(s.getLastColumn()<h.length){s.getRange(1,1,1,h.length).setValues([h]);}return s;}
 function vrows(){const n=VH.length;return rows(sh('Voters',VH)).map(r=>{while(r.length<n)r.push('');return r;});}
 function rows(s){const v=s.getDataRange().getValues();return v.slice(1).map(r=>r.map(String));}
@@ -65,9 +65,9 @@ function importVoters(u,w,list,mode){const s=sh('Voters',VH),all0=vrows(),keepOl
     return [u,w,x.ser,x.name,x.vn,x.father,x.mother,x.job,x.dob,x.addr,p[0]||'',p.slice(1,-3).join(', '),String(x.gender||'')];});
   const all=keep.concat(add);s.clearContents();s.getRange(1,1,1,VH.length).setValues([VH]);
   if(all.length)s.getRange(2,1,all.length,VH.length).setNumberFormat('@').setValues(all);return add.length;}
-function getCands(u,w){return rows(sh('Candidates',CH)).filter(r=>r[1]==u&&(w===''||r[3]=='চেয়ারম্যান'||r[2]==w));}
+function getCands(u,w){return rows(sh('Candidates',CH)).map(r=>{while(r.length<CH.length)r.push('');return r;}).filter(r=>r[1]==u&&(w===''||r[3]=='চেয়ারম্যান'||r[2]==w));}
 function saveCand(o){const s=sh('Candidates',CH);if(s.getLastColumn()<CH.length)s.getRange(1,1,1,CH.length).setValues([CH]);
-  const row=[o.id||Utilities.getUuid(),o.u,o.w,o.post,o.no,o.name,o.symbol,o.photo||'',o.symImg||''];
+  const row=[o.id||Utilities.getUuid(),o.u,o.w,o.post,o.no,o.name,o.symbol,o.photo||'',o.symImg||'',String(o.center||'')];
   const v=s.getDataRange().getValues();const i=v.findIndex((r,k)=>k>0&&r[0]==o.id);
   if(i>0)s.getRange(i+1,1,1,CH.length).setValues([row]);else s.appendRow(row);return row[0];}
 function delCand(id){const s=sh('Candidates',CH);const v=s.getDataRange().getValues();const i=v.findIndex((r,k)=>k>0&&r[0]==id);if(i>0)s.deleteRow(i+1);}
