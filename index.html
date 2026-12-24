@@ -69,11 +69,19 @@ dialog{width:96vw;max-width:96vw;padding:10px}
 }
 .vc{border:1px solid #014501;border-radius:14px;overflow:hidden;margin:12px 0;background:#fff}.vh{background:#014501;color:#fff;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 14px;font-size:14px}.vg{background:rgba(255,255,255,.2);border-radius:14px;padding:1px 16px;font-weight:400}.vb{display:flex;gap:10px;justify-content:space-between;padding:10px 14px 4px}.va{padding:0 14px 10px;line-height:1.6;font-size:15px}.vf>span{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden}.vi{flex:1;min-width:0;line-height:1.7;font-size:15px}.vi b{display:block;font-size:17px}.vm{flex:none;width:100px;height:84px;border:1px solid #e3e8e5;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;padding:4px;color:#33423c}.vm img{max-width:100%;max-height:100%}.vf{background:#c5e0b4;border-top:1px solid #014501;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 14px;font-weight:700;color:#014501;min-height:20px}.vf button{background:none;border:0;color:#014501;font-weight:700;padding:0;cursor:pointer;white-space:nowrap;margin-left:auto}@media(max-width:520px){.vm{width:78px;height:68px;font-size:11px}.vh{font-size:12.5px;padding:6px 10px}.vi{font-size:14px}.vi b{font-size:16px}.vb{padding:8px 10px 2px}.va{padding:0 10px 8px;font-size:14px}}
 .sx{position:relative;display:block}.sx>input{padding-right:34px!important}.sxb{display:none;position:absolute;right:6px;top:50%;transform:translateY(-50%);width:24px;height:24px;padding:0;border:0;border-radius:50%;background:#d9e2de;color:#33423c;font-size:13px;line-height:24px;text-align:center;cursor:pointer}.sx.has:hover .sxb,.sx.has:focus-within .sxb{display:block}
+#ft{width:310px;max-width:calc(100% - 24px);margin:28px auto 16px}
+.ft-top{display:flex;gap:14px;align-items:center}
+#ftph{width:100px;height:100px;flex:none;border:1.5px solid #375623;border-radius:16px;object-fit:cover;background:#fff}
+.ft-i{flex:1;min-width:0;text-align:center;line-height:1.35}
+.ft-p{display:block;border:1.5px solid #375623;border-radius:20px;padding:2px 8px;margin-bottom:6px;font-weight:700;color:#0c3b0c;background:#fff}
+#ftn{display:block;font-weight:700;font-size:17px;color:#375623}#ftt{display:block;font-size:14px}
+#ftw{display:block;margin-top:3px;padding:4px;border:1.5px solid #375623;border-radius:6px;background:#c5e0b3;color:#375623;font-weight:700;text-align:center;text-decoration:none}
+@media print{#ft{display:none!important}}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js"></script></head><body>
 <header><h1>ভোটার তালিকা ও স্লিপ</h1><select id="ws" hidden></select><button id="adm" class="s" onclick="adm()">লগইন</button></header>
 <nav><button class="on" data-t="h">হোম</button><button class="ad" data-t="v" hidden>ভোটার</button><button class="ad" data-t="u" hidden>ইউনিয়ন</button><button class="ad" data-t="c" hidden>প্রার্থী</button><button class="ad" data-t="i" hidden>ভোটার যুক্ত</button><button class="ad" data-t="m" hidden>ব্যবস্থাপনা</button></nav>
 <main>
-<section id="h"><div class="hm"><h2>ভোটার খুঁজুন</h2><select id="hw"><option value="">সব ওয়ার্ড</option></select><input id="hq" placeholder="নাম / ভোটার নং / পিতার নাম দিয়ে খুঁজুন" autocomplete="off"><div id="hmsg"></div><div id="hres"></div><div id="hcon" style="text-align:center;color:#5b6b65;margin-top:14px"></div></div></section>
+<section id="h"><div class="hm"><h2>ভোটার খুঁজুন</h2><select id="hw"><option value="">সব ওয়ার্ড</option></select><input id="hq" placeholder="নাম / ভোটার নং / পিতার নাম দিয়ে খুঁজুন" autocomplete="off"><div id="hmsg"></div><div id="hres"></div></div></section>
 <section id="v" hidden><div class="bar"><input id="q" placeholder="নাম / ভোটার নং / ঠিকানা দিয়ে খুঁজুন" size="34"><button onclick="op()">প্রিন্ট</button></div><div id="cnt"></div><div class="tw"><table id="vt"></table></div></section>
 <section id="u" hidden><div class="bar"><button onclick="tg('uf')">ফরম</button></div>
 <div class="pn" id="uf" hidden><div class="bar"><input id="fu" list="un" placeholder="ইউনিয়নের নাম"></div><div class="bar" id="fwf"></div><div class="bar"><button class="s" onclick="addW()">+ ওয়ার্ড বাড়ান</button><button onclick="su()">সংরক্ষণ</button></div></div>
@@ -88,12 +96,18 @@ dialog{width:96vw;max-width:96vw;padding:10px}
 <h3>CSV আমদানি</h3><p>কলাম: ক্রমিক, নাম, ভোটার নং, পিতা, মাতা, পেশা, জন্ম তারিখ, ঠিকানা, লিঙ্গ (ঐচ্ছিক ৯ম কলাম)</p>
 <div class="bar"><input id="iu" list="un" placeholder="ইউনিয়ন"><input id="iw" list="wn" placeholder="ওয়ার্ড"><select id="ign"><option value="">লিঙ্গ (CSV-তে না থাকলে)</option><option>পুরুষ</option><option>মহিলা</option><option>তৃতীয় লিঙ্গ</option></select><input id="ifl" type="file" accept=".csv,.txt"><button onclick="im()">আমদানি</button></div><div id="ims"></div></div>
 <div class="tw"><table id="it"></table></div></section>
-<section id="m" hidden><div class="pn"><h3>স্লিপ ও যোগাযোগ</h3>
+<section id="m" hidden><div class="pn"><h3>স্লিপ সেটিংস</h3>
 <label>ভোটার স্লিপ ডিজাইন ছবি (ব্যাকগ্রাউন্ড, ৪ × ২.৫ ইঞ্চি মাপের) <input id="mbg" type="file" accept="image/*"></label>
 <div class="bar"><img id="mbgi" alt="স্লিপ ডিজাইন" hidden style="width:3.2in;height:2in;border:1px solid #999"><button class="s" onclick="mbgx()">ডিজাইন ছবি মুছুন</button></div>
 <label>ভোটের তারিখ <input id="mvd" type="date" onchange="mvdw()"></label><div id="mvdd" style="margin:-4px 0 8px;color:#5b6b65"></div>
-<label>মোবাইল নং <input id="mmo" placeholder="01XXXXXXXXX" inputmode="tel"></label>
 <div class="bar"><button onclick="msv()">সংরক্ষণ</button></div><div id="mst"></div></div>
+<div class="pn"><h3>ডেভেলপার তথ্য (ফুটার)</h3>
+<label>ছবি <input id="dph" type="file" accept="image/*"></label>
+<div class="bar"><img id="dphi" alt="ছবি" hidden style="width:90px;height:90px;object-fit:cover;border-radius:14px;border:1px solid #999"><button class="s" onclick="dphx()">ছবি মুছুন</button></div>
+<label>নাম <input id="dnm"></label>
+<label>পরিচয় <input id="dtt"></label>
+<label>WhatsApp নম্বর <input id="dmo" placeholder="01XXXXXXXXX" inputmode="tel"></label>
+<div class="bar"><button onclick="dsv()">সংরক্ষণ</button></div><div id="dst"></div></div>
 <div class="pn"><h3>ইউজার পাসওয়ার্ড</h3><p>ইউজার নাম: <b>user</b> — এই পাসওয়ার্ডে লগইন করলে শুধু হোম ও ভোটার মেনু দেখা যাবে।</p>
 <label>নতুন ইউজার পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর) <input id="mu1" type="password" autocomplete="new-password"></label>
 <div class="bar"><button onclick="mup()">ইউজার পাসওয়ার্ড সেট করুন</button><button class="s" onclick="mup(1)">ইউজার লগইন বন্ধ করুন</button></div><div id="mus"></div></div>
@@ -102,7 +116,8 @@ dialog{width:96vw;max-width:96vw;padding:10px}
 <label>নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর) <input id="mp1" type="password" autocomplete="new-password"></label>
 <label>নতুন পাসওয়ার্ড আবার <input id="mp2" type="password" autocomplete="new-password"></label>
 <div class="bar"><button onclick="mpw()">পাসওয়ার্ড পরিবর্তন</button></div><div id="mps"></div></div></section>
-</main><datalist id="un"></datalist><datalist id="wn"></datalist>
+</main>
+<footer id="ft" hidden><div class="ft-top"><img id="ftph" alt="ডেভেলপারের ছবি" hidden><div class="ft-i"><span class="ft-p">ব্যবস্থাপনায়</span><span id="ftn"></span><span id="ftt"></span></div></div><a id="ftw" target="_blank" rel="noopener" hidden>যোগাযোগ</a></footer><datalist id="un"></datalist><datalist id="wn"></datalist>
 <dialog id="sd"><h3>সংরক্ষণ</h3><p id="sdm"></p><p>এই ওয়ার্ডে আগের তালিকা থাকলে কী করবেন?</p><div class="bar"><button onclick="sdc('keep')">আগের তালিকা রেখে সংরক্ষণ</button><button class="s" onclick="sdc('replace')">আগের তালিকা মুছে সংরক্ষণ</button><button class="s" onclick="sdc(null)">বাতিল</button></div></dialog>
 <dialog id="vd"><div id="vf"></div><div class="bar"><button onclick="svd()">সংরক্ষণ</button><button class="s" onclick="$('vd').close()">বাতিল</button></div></dialog><dialog id="pd"><h3>প্রিন্ট</h3><label>কী প্রিন্ট করবেন<select id="pk"><option value="s">ভোটার স্লিপ</option><option value="l">ভোটার তালিকা</option></select></label>
 <label>ধরণ<select id="pt"><option value="h">বাড়ি ভিত্তিক (ইউনিয়ন ও ওয়ার্ড)</option><option value="w">ওয়ার্ড ভিত্তিক (ইউনিয়ন ও ওয়ার্ড)</option></select></label>
@@ -327,18 +342,27 @@ async function hv(j){const r=HR[j],cs=await hc(r);PR=null;CUR={r,c:cs};$('pvs').
 async function hp(j){const r=HR[j],cs=await hc(r);$('pa').innerHTML=slips([r],cs);await imgsReady($('pa'));window.print()}
 async function hsh(j){const r=HR[j];shareRow(r,await hc(r))}
 // ---------- ব্যবস্থাপনা / সেটিংস ----------
-let BG='',MOB='',VD='',mbgv;
+let BG='',VD='',mbgv,DEV={name:'',title:'',phone:'',photo:''},dphv;
+function waNo(p){let n=String(p||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/\D/g,'').replace(/^00/,'');return /^01\d{9}$/.test(n)?'88'+n:n}
+function applyDev(){const n=waNo(DEV.phone);$('ft').hidden=!(DEV.name||DEV.title||DEV.photo||n);$('ftn').textContent=DEV.name;$('ftt').textContent=DEV.title;
+$('ftph').hidden=!DEV.photo;if(DEV.photo)$('ftph').src=DEV.photo;$('ftw').hidden=!n;if(n)$('ftw').href='https://wa.me/'+n}
+function dprev(d){$('dphi').hidden=!d;if(d)$('dphi').src=d;else $('dphi').removeAttribute('src')}
+function dfill(){dphv=undefined;$('dnm').value=DEV.name;$('dtt').value=DEV.title;$('dmo').value=DEV.phone;$('dph').value='';$('dst').textContent='';dprev(DEV.photo)}
+$('dph').onchange=e=>{const f=e.target.files[0];if(f)imgFit(f,320,44000,d=>{dphv=d;dprev(d);$('dst').textContent='ছবি বাছাই হয়েছে, সংরক্ষণ চাপুন।'})};
+function dphx(){dphv='';$('dph').value='';dprev('');$('dst').textContent='সংরক্ষণ চাপলে ছবি মুছে যাবে।'}
+async function dsv(){const o={name:$('dnm').value.trim(),title:$('dtt').value.trim(),phone:$('dmo').value.trim()};$('dst').textContent='সংরক্ষণ হচ্ছে…';
+try{await run('saveSettings',{devName:o.name,devTitle:o.title,devPhone:o.phone,devPhoto:dphv===undefined?null:dphv})}catch(e){$('dst').textContent='';return}
+o.photo=dphv===undefined?DEV.photo:dphv;DEV=o;dphv=undefined;applyDev();$('dst').textContent='সংরক্ষিত হয়েছে।'}
 const BU=new Map(),bu=d=>{if(!d||String(d).slice(0,5)!='data:')return d;let u=BU.get(d);if(!u){try{const i=d.indexOf(','),m=/data:([^;,]+)/.exec(d.slice(0,i)),b=atob(d.slice(i+1)),a=new Uint8Array(b.length);for(let k=0;k<b.length;k++)a[k]=b.charCodeAt(k);u=URL.createObjectURL(new Blob([a],{type:m?m[1]:'image/jpeg'}))}catch(e){u=d}BU.set(d,u)}return u};
 const bgimg=()=>BG?`<img class="sl-bg" src="${E(bu(BG))}" alt="">`:'';
-function applyMob(){$('hcon').textContent=MOB?'যোগাযোগ: '+MOB:''}
-async function ls(){try{const o=await run('getSettings');BG=o.bg||'';MOB=o.mobile||'';VD=o.voteDate||'';applyMob()}catch(e){}}
+async function ls(){try{const o=await run('getSettings');BG=o.bg||'';VD=o.voteDate||'';DEV={name:o.devName||'',title:o.devTitle||'',phone:o.devPhone||'',photo:o.devPhoto||''};applyDev()}catch(e){}}
 function mvdw(){const v=vdInfo($('mvd').value);$('mvdd').textContent=v?v.dt+' ('+v.day+')':''}
-function mfill(){mbgv=undefined;$('mmo').value=MOB;$('mvd').value=VD;mvdw();$('mst').textContent='';$('mps').textContent='';$('mus').textContent='';$('mu1').value='';$('mbg').value='';mprev(BG)}
+function mfill(){mbgv=undefined;dfill();$('mvd').value=VD;mvdw();$('mst').textContent='';$('mps').textContent='';$('mus').textContent='';$('mu1').value='';$('mbg').value='';mprev(BG)}
 function mprev(d){$('mbgi').hidden=!d;if(d)$('mbgi').src=d;else $('mbgi').removeAttribute('src')}
 $('mbg').onchange=e=>{const f=e.target.files[0];if(f)imgFit(f,900,260000,d=>{mbgv=d;mprev(d);$('mst').textContent='ছবি বাছাই হয়েছে, সংরক্ষণ চাপুন।'})};
 function mbgx(){mbgv='';mprev('');$('mst').textContent='সংরক্ষণ চাপলে ডিজাইন ছবি মুছে যাবে।'}
-async function msv(){$('mst').textContent='সংরক্ষণ হচ্ছে…';try{await run('saveSettings',{mobile:$('mmo').value.trim(),voteDate:$('mvd').value,bg:mbgv===undefined?null:mbgv})}catch(e){$('mst').textContent='';return}
-if(mbgv!==undefined)BG=mbgv;MOB=$('mmo').value.trim();VD=$('mvd').value;mbgv=undefined;applyMob();$('mst').textContent='সংরক্ষিত হয়েছে।'}
+async function msv(){$('mst').textContent='সংরক্ষণ হচ্ছে…';try{await run('saveSettings',{voteDate:$('mvd').value,bg:mbgv===undefined?null:mbgv})}catch(e){$('mst').textContent='';return}
+if(mbgv!==undefined)BG=mbgv;VD=$('mvd').value;mbgv=undefined;$('mst').textContent='সংরক্ষিত হয়েছে।'}
 async function mpw(){const a=$('mp0').value,b=$('mp1').value,c=$('mp2').value;if(!a||!b)return alert('বর্তমান ও নতুন পাসওয়ার্ড দিন');if(b.length<6)return alert('নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন');if(b!=c)return alert('নতুন পাসওয়ার্ড দুইবার একই হয়নি');
 try{await run('changePassword',a,b)}catch(e){return}$('mp0').value=$('mp1').value=$('mp2').value='';$('mps').textContent='পাসওয়ার্ড পরিবর্তন হয়েছে। পরের বার নতুন পাসওয়ার্ড দিয়ে লগইন করুন।'}
 async function mup(c){const p=$('mu1').value;if(c){if(!confirm('ইউজার লগইন বন্ধ করবেন?'))return}else if(p.length<6)return alert('ইউজার পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন');

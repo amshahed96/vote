@@ -23,12 +23,12 @@ function login(u,p){const m=kvAll();u=String(u);p=String(p);if(!m.pw&&!ADMIN_PAS
   const t=Utilities.getUuid()+Utilities.getUuid();CacheService.getScriptCache().put('S_'+t,role,21600);return {t:t,r:role};}
 function setUserPassword(p){p=String(p||'');if(p&&p.length<6)throw new Error('ইউজার পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন');
   const lock=LockService.getScriptLock();lock.waitLock(20000);try{putKV(p?{upw:hashPw(p)}:{},k=>k=='upw');}finally{lock.releaseLock();}return true;}
-function getSettings(){const m=kvAll();let bg='';for(let i=0;m['bg_'+i]!==undefined;i++)bg+=m['bg_'+i];return {bg:bg,mobile:m.mobile||'',voteDate:m.voteDate||''};}
+function getSettings(){const m=kvAll();let bg='';for(let i=0;m['bg_'+i]!==undefined;i++)bg+=m['bg_'+i];return {bg:bg,voteDate:m.voteDate||'',devName:m.devName||'',devTitle:m.devTitle||'',devPhone:m.devPhone||'',devPhoto:m.devPhoto||''};}
 function putKV(m,del){const s=sh('Settings',SETH);const keep=rows(s).filter(r=>!del(r[0]));const add=Object.keys(m).map(k=>[k,m[k]]);const all=keep.concat(add);
   s.clearContents();s.getRange(1,1,1,2).setValues([SETH]);if(all.length)s.getRange(2,1,all.length,2).setNumberFormat('@').setValues(all);}
 function saveSettings(o){const lock=LockService.getScriptLock();lock.waitLock(20000);
   try{const m={},del=k=>false;let dk=[];
-    if(o.mobile!==undefined&&o.mobile!==null){m.mobile=String(o.mobile);dk.push('mobile');}
+    ['devName','devTitle','devPhone','devPhoto'].forEach(k=>{if(o[k]!==undefined&&o[k]!==null){if(String(o[k]).length>45000)throw new Error('ডেভেলপারের ছবি বা তথ্য অনেক বড়');m[k]=String(o[k]);dk.push(k);}});
     if(o.voteDate!==undefined&&o.voteDate!==null){m.voteDate=String(o.voteDate);dk.push('voteDate');}
     if(o.bg!==undefined&&o.bg!==null){dk.push('BG');const b=String(o.bg);for(let i=0;i*45000<b.length;i++)m['bg_'+i]=b.slice(i*45000,(i+1)*45000);}
     putKV(m,k=>dk.indexOf(k)>=0||(dk.indexOf('BG')>=0&&/^bg_\d+$/.test(k)));return true;}
