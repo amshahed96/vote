@@ -3,10 +3,12 @@ function doGet(){return ContentService.createTextOutput('OK');}
 const ADMIN_USER='admin'; // এডমিনের ইউজার নাম
 const USER_NAME='user'; // সাধারণ ইউজারের ইউজার নাম (পাসওয়ার্ড ব্যবস্থাপনা ফরম থেকে সেট হয়)
 const ADMIN_PASS='12345'; // এখানে এডমিনের পাসওয়ার্ড দিন (খালি থাকলে এডমিন লগইন বন্ধ থাকবে)
+const DEV_PASS='dev12345'; // ডেভেলপার তথ্য ফরমের পাসওয়ার্ড (নিজের মতো বদলে নিন)
+function devAuth(p){if(!DEV_PASS||String(p)!==DEV_PASS){Utilities.sleep(1000);throw new Error('ডেভেলপার পাসওয়ার্ড ভুল');}return true;}
 function doPost(e){let o;try{const q=JSON.parse(e.postData.contents);if(TOKEN&&q.t!==TOKEN)throw new Error('অনুমতি নেই');
   const P={searchVoters,getCands,login,getSettings,getWardNames};
   const UA={getWards,getVoters};
-  const A={saveSettings,changePassword,setUserPassword,importVoters,saveCand,delCand,delWard,getUnions,addUnion,delUnionWard,saveUnion,renameWard,updateVoter,delVoter,addVoter};
+  const A={devAuth,saveSettings,changePassword,setUserPassword,importVoters,saveCand,delCand,delWard,getUnions,addUnion,delUnionWard,saveUnion,renameWard,updateVoter,delVoter,addVoter};
   let fn=P[q.f];
   if(!fn){fn=UA[q.f]||A[q.f];if(!fn)throw new Error('অজানা অনুরোধ');const role=q.s?CacheService.getScriptCache().get('S_'+q.s):null;if(!role)throw new Error('সেশন শেষ, আবার লগইন করুন');if(!UA[q.f]&&role!=='admin')throw new Error('অনুমতি নেই');}
   o={data:fn.apply(null,q.a)};}catch(err){o={error:String(err.message||err)};}
@@ -28,6 +30,7 @@ function putKV(m,del){const s=sh('Settings',SETH);const keep=rows(s).filter(r=>!
   s.clearContents();s.getRange(1,1,1,2).setValues([SETH]);if(all.length)s.getRange(2,1,all.length,2).setNumberFormat('@').setValues(all);}
 function saveSettings(o){const lock=LockService.getScriptLock();lock.waitLock(20000);
   try{const m={},del=k=>false;let dk=[];
+    if(['devName','devTitle','devPhone','devPhoto'].some(k=>o[k]!==undefined&&o[k]!==null))devAuth(o.devPass);
     ['devName','devTitle','devPhone','devPhoto'].forEach(k=>{if(o[k]!==undefined&&o[k]!==null){if(String(o[k]).length>45000)throw new Error('ডেভেলপারের ছবি বা তথ্য অনেক বড়');m[k]=String(o[k]);dk.push(k);}});
     if(o.voteDate!==undefined&&o.voteDate!==null){m.voteDate=String(o.voteDate);dk.push('voteDate');}
     if(o.bg!==undefined&&o.bg!==null){dk.push('BG');const b=String(o.bg);for(let i=0;i*45000<b.length;i++)m['bg_'+i]=b.slice(i*45000,(i+1)*45000);}
