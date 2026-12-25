@@ -68,11 +68,14 @@ function importVoters(u,w,list,mode){const s=sh('Voters',VH),all0=vrows(),keepOl
     return [u,w,x.ser,x.name,x.vn,x.father,x.mother,x.job,x.dob,x.addr,p[0]||'',p.slice(1,-3).join(', '),String(x.gender||'')];});
   const all=keep.concat(add);s.clearContents();s.getRange(1,1,1,VH.length).setValues([VH]);
   if(all.length)s.getRange(2,1,all.length,VH.length).setNumberFormat('@').setValues(all);return add.length;}
-function getCands(u,w){return rows(sh('Candidates',CH)).map(r=>{while(r.length<CH.length)r.push('');return r;}).filter(r=>r[1]==u&&(w===''||r[3]=='চেয়ারম্যান'||r[2]==w));}
-function saveCand(o){const s=sh('Candidates',CH);if(s.getLastColumn()<CH.length)s.getRange(1,1,1,CH.length).setValues([CH]);
+const FEM='মহিলা মেম্বার'; // মহিলা মেম্বারের ৩টি ওয়ার্ড '|' দিয়ে একসাথে রাখা হয়
+function wl(x){return String(x||'').split('|');}
+function getCands(u,w){return rows(sh('Candidates',CH)).map(r=>{while(r.length<CH.length)r.push('');return r;}).filter(r=>r[1]==u&&(w===''||r[3]=='চেয়ারম্যান'||wl(r[2]).indexOf(String(w))>=0));}
+function saveCand(o){if(o.post===FEM){const ws=wl(o.w).filter((x,i,a)=>x&&a.indexOf(x)==i);if(ws.length!==3)throw new Error('মহিলা মেম্বারের জন্য ঠিক ৩টি ওয়ার্ড বাছুন');o.w=ws.join('|');}
+  const s=sh('Candidates',CH);if(s.getLastColumn()<CH.length)s.getRange(1,1,1,CH.length).setValues([CH]);
   const row=[o.id||Utilities.getUuid(),o.u,o.w,o.post,o.no,o.name,o.symbol,o.photo||'',o.symImg||'',String(o.center||'')];
   const v=s.getDataRange().getValues();const i=v.findIndex((r,k)=>k>0&&r[0]==o.id);
-  if(i>0)s.getRange(i+1,1,1,CH.length).setValues([row]);else s.appendRow(row);return row[0];}
+  const n=i>0?i+1:s.getLastRow()+1;s.getRange(n,1,1,CH.length).setNumberFormat('@').setValues([row]);return row[0];}
 function delCand(id){const s=sh('Candidates',CH);const v=s.getDataRange().getValues();const i=v.findIndex((r,k)=>k>0&&r[0]==id);if(i>0)s.deleteRow(i+1);}
 function delWard(u,w){const s=sh('Voters',VH);const keep=vrows().filter(r=>!(r[0]==u&&r[1]==w));
   s.clearContents();s.getRange(1,1,1,VH.length).setValues([VH]);if(keep.length)s.getRange(2,1,keep.length,VH.length).setNumberFormat('@').setValues(keep);
@@ -82,7 +85,17 @@ function getUnions(){return rows(sh('Unions',UH));}
 function addUnion(u,ws){const s=sh('Unions',UH);const ex=rows(s).map(r=>r[0]+'|'+r[1]);const add=ws.filter((w,i)=>w&&ws.indexOf(w)==i&&!ex.includes(u+'|'+w)).map(w=>[u,w]);
   if(add.length)s.getRange(s.getLastRow()+1,1,add.length,2).setNumberFormat('@').setValues(add);return add.length;}
 function delUnionWard(u,w){const s=sh('Unions',UH);const v=s.getDataRange().getValues();for(let i=v.length-1;i>0;i--)if(v[i][0]==u&&(w===''||v[i][1]==w))s.deleteRow(i+1);}
-function renameWard(u,w,nu,nw){[['Voters',VH,0],['Unions',UH,0],['Candidates',CH,1]].forEach(a=>{const s=sh(a[0],a[1]);const n=s.getLastRow();if(n<2)return;
+// প্রার্থীদের ইউনিয়ন ও ওয়ার্ডের নাম একবারে বদলানো
+function renameCands(u,nu,map){const s=sh('Candidates',CH),n=s.getLastRow();if(n<2)return;
+  const g=s.getRange(2,2,n-1,3),v=g.getValues();let ch=0;
+  v.forEach(r=>{if(String(r[0])!=u)return;const old=String(r[1]),nx=wl(old).map(x=>map.hasOwnProperty(x)?map[x]:x).join('|');
+    if(nx!==old||u!==nu){r[0]=nu;r[1]=nx;ch=1;}});
+  if(ch)g.setNumberFormat('@').setValues(v);}
+function renameWard(u,w,nu,nw,noCand){if(!noCand){
+    if(u===nu){const m={};m[w]=nw;renameCands(u,nu,m);}
+    else{const s=sh('Candidates',CH),n=s.getLastRow();if(n>1){const g=s.getRange(2,2,n-1,2),v=g.getValues();let ch=0;
+      v.forEach(r=>{if(String(r[0])==u&&String(r[1])==w){r[0]=nu;r[1]=nw;ch=1;}});if(ch)g.setNumberFormat('@').setValues(v);}}}
+  [['Voters',VH,0],['Unions',UH,0]].forEach(a=>{const s=sh(a[0],a[1]);const n=s.getLastRow();if(n<2)return;
   const g=s.getRange(2,a[2]+1,n-1,2),v=g.getValues();let ch=0;v.forEach(r=>{if(String(r[0])==u&&String(r[1])==w){r[0]=nu;r[1]=nw;ch=1;}});if(ch)g.setNumberFormat('@').setValues(v);});}
 function updateVoter(u,w,vn,o){const s=sh('Voters',VH),v=s.getDataRange().getValues();
   for(let i=1;i<v.length;i++)if(v[i][0]==u&&v[i][1]==w&&v[i][4]==vn){o.addr=cad(o.addr);const p=String(o.addr||'').split(',').map(t=>t.trim());
@@ -96,7 +109,8 @@ function delVoter(u,w,vn){const s=sh('Voters',VH),v=s.getDataRange().getValues()
   for(let i=v.length-1;i>0;i--)if(v[i][0]==u&&v[i][1]==w&&v[i][4]==vn){s.deleteRow(i+1);return true;}return false;}
 function saveUnion(old,nu,ws){if(!old){addUnion(nu,ws);return true;}
   const olds=getUnions().filter(r=>r[0]==old).map(r=>r[1]),m=Math.min(olds.length,ws.length),ch=i=>olds[i]!=ws[i]||old!=nu;
-  for(let i=0;i<m;i++)if(ch(i))renameWard(old,olds[i],nu,'§'+i);
-  for(let i=0;i<m;i++)if(ch(i))renameWard(nu,'§'+i,nu,ws[i]);
+  for(let i=0;i<m;i++)if(ch(i))renameWard(old,olds[i],nu,'§'+i,true);
+  for(let i=0;i<m;i++)if(ch(i))renameWard(nu,'§'+i,nu,ws[i],true);
+  const map={};for(let i=0;i<m;i++)map[olds[i]]=ws[i];renameCands(old,nu,map);
   for(let i=m;i<olds.length;i++)delUnionWard(old,olds[i]);
   if(ws.length>m)addUnion(nu,ws.slice(m));return true;}
