@@ -23,13 +23,12 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid
 .lg-b .lg-sh{flex-direction:row;align-items:center;gap:8px;font-weight:400;font-size:13px}.lg-sh input{width:auto;margin:0}
 .lg-b button{width:100%;padding:10px;font-weight:700}
 .sl-vh img,.sl-vl img,.sl-cap img{display:block;margin:auto}
-#m:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px;align-items:start}
+#m{max-width:400px;margin:auto}#mtabs{display:grid;grid-template-columns:repeat(2,minmax(0,150px));justify-content:center;gap:8px;margin-bottom:12px}#mtabs button{padding:7px 6px;font-size:13px;font-weight:700}
 #m .pn{margin:0;padding:0 14px 14px;border-radius:12px;box-shadow:0 2px 10px #0001;overflow:hidden}
 #m .pn h3{margin:0 -14px 12px;padding:9px 14px;background:var(--g);color:#fff;font-size:16px}
-#m label,#dvd label{display:flex;flex-direction:column;gap:4px;margin:0 0 10px;font-weight:600}
-#m input,#dvd input{width:100%;min-width:0;padding:9px 11px}
+#m label{display:flex;flex-direction:column;gap:4px;margin:0 0 10px;font-weight:600}
+#m input{width:100%;min-width:0;padding:9px 11px}
 #m .bar button{flex:1 1 130px}#m img{max-width:100%}
-#dvd{width:min(380px,92vw);border:1px solid var(--line);border-radius:14px;padding:16px}#dvd h3{margin:0 0 12px;color:var(--g)}#dvd button{width:100%}#dvd .bar button{width:auto;flex:1}
 .slips{display:grid;grid-template-columns:4in;gap:.14in .1in;justify-content:center}
 .slip{position:relative;box-sizing:border-box;margin:0;width:4in;height:2.5in;border:2px solid var(--c1);--c1:#014501;padding:1px;background:#fff;overflow:hidden;break-inside:avoid;line-height:1.25;color:#000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .slip *{box-sizing:border-box}.sl-bg{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
@@ -113,16 +112,21 @@ dialog{width:96vw;max-width:96vw;padding:10px}
 <h3>CSV আমদানি</h3><p>কলাম: ক্রমিক, নাম, ভোটার নং, পিতা, মাতা, পেশা, জন্ম তারিখ, ঠিকানা, লিঙ্গ (ঐচ্ছিক ৯ম কলাম)</p>
 <div class="bar"><input id="iu" list="un" placeholder="ইউনিয়ন"><input id="iw" list="wn" placeholder="ওয়ার্ড"><select id="ign"><option value="">লিঙ্গ (CSV-তে না থাকলে)</option><option>পুরুষ</option><option>মহিলা</option><option>তৃতীয় লিঙ্গ</option></select><input id="ifl" type="file" accept=".csv,.txt"><button onclick="im()">আমদানি</button></div><div id="ims"></div></div>
 <div class="tw"><table id="it"></table></div></section>
-<section id="m" hidden><div class="pn"><h3>স্লিপ সেটিংস</h3>
+<section id="m" hidden><div id="mtabs"><button class="s" onclick="mtog(0)">স্লিপ সেটিংস</button><button class="s" onclick="mtog(1)">🔒 ডেভেলপার তথ্য</button><button class="s" onclick="mtog(2)">ইউজার পাসওয়ার্ড</button><button class="s" onclick="mtog(3)">এডমিন পাসওয়ার্ড</button></div><div class="pn" id="mf0" hidden><h3>স্লিপ সেটিংস</h3>
 <label>ভোটার স্লিপ ডিজাইন ছবি (ব্যাকগ্রাউন্ড, ৪ × ২.৫ ইঞ্চি মাপের) <input id="mbg" type="file" accept="image/*"></label>
 <div class="bar"><img id="mbgi" alt="স্লিপ ডিজাইন" hidden style="width:3.2in;height:2in;border:1px solid #999"><button class="s" onclick="mbgx()">ডিজাইন ছবি মুছুন</button></div>
 <label>ভোটের তারিখ <input id="mvd" type="date" onchange="mvdw()"></label><div id="mvdd" style="margin:-4px 0 8px;color:#5b6b65"></div>
 <div class="bar"><button onclick="msv()">সংরক্ষণ</button></div><div id="mst"></div></div>
-<div class="pn"><h3>ডেভেলপার তথ্য (ফুটার)</h3><p>পাসওয়ার্ড দিয়ে খুলতে হবে।</p><div class="bar"><button onclick="dopen()">🔒 ডেভেলপার তথ্য খুলুন</button></div></div>
-<div class="pn"><h3>ইউজার পাসওয়ার্ড</h3><p>ইউজার নাম: <b>user</b> — এই পাসওয়ার্ডে লগইন করলে শুধু হোম ও ভোটার মেনু দেখা যাবে।</p>
+<div class="pn" id="mf1" hidden><h3>ডেভেলপার তথ্য (ফুটার)</h3><div id="dvl"><label>পাসওয়ার্ড<input id="dvp" type="password" autocomplete="off" onkeydown="if(event.key=='Enter')dauth()"></label><div class="bar"><button onclick="dauth()">খুলুন</button></div><div id="dvm"></div></div><div id="dvf" hidden><label>ছবি <input id="dph" type="file" accept="image/*"></label>
+<div class="bar"><img id="dphi" alt="ছবি" hidden style="width:90px;height:90px;object-fit:cover;border-radius:14px;border:1px solid #999"><button class="s" onclick="dphx()">ছবি মুছুন</button></div>
+<label>নাম <input id="dnm"></label>
+<label>পরিচয় <input id="dtt"></label>
+<label>WhatsApp নম্বর <input id="dmo" placeholder="01XXXXXXXXX" inputmode="tel"></label>
+<div class="bar"><button onclick="dsv()">সংরক্ষণ</button></div><div id="dst"></div></div></div>
+<div class="pn" id="mf2" hidden><h3>ইউজার পাসওয়ার্ড</h3><p>ইউজার নাম: <b>user</b> — এই পাসওয়ার্ডে লগইন করলে শুধু হোম ও ভোটার মেনু দেখা যাবে।</p>
 <label>নতুন ইউজার পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর) <input id="mu1" type="password" autocomplete="new-password"></label>
 <div class="bar"><button onclick="mup()">ইউজার পাসওয়ার্ড সেট করুন</button><button class="s" onclick="mup(1)">ইউজার লগইন বন্ধ করুন</button></div><div id="mus"></div></div>
-<div class="pn"><h3>এডমিন পাসওয়ার্ড পরিবর্তন</h3>
+<div class="pn" id="mf3" hidden><h3>এডমিন পাসওয়ার্ড পরিবর্তন</h3>
 <label>বর্তমান পাসওয়ার্ড <input id="mp0" type="password" autocomplete="current-password"></label>
 <label>নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর) <input id="mp1" type="password" autocomplete="new-password"></label>
 <label>নতুন পাসওয়ার্ড আবার <input id="mp2" type="password" autocomplete="new-password"></label>
@@ -136,12 +140,6 @@ dialog{width:96vw;max-width:96vw;padding:10px}
 <div id="pcn" style="margin:8px 0;font-weight:700;color:#014501"></div>
 <div class="bar"><button onclick="pvw()">প্রিভিউ</button><button class="s" onclick="$('pd').close()">বন্ধ</button></div></dialog>
 <dialog id="pv" class="wide"><div class="bar"><button onclick="doPrint()">প্রিন্ট</button><button id="pvd" onclick="bz(this,saveCur)" hidden>সেভ করুন</button><button id="pvs" class="s" onclick="shareCur()" hidden>শেয়ার</button><button class="s" onclick="$('pv').close()">বন্ধ</button></div><div id="pvb"></div></dialog><div id="pa"></div>
-<dialog id="dvd"><h3>ডেভেলপার তথ্য</h3><div id="dvl"><label>পাসওয়ার্ড<input id="dvp" type="password" autocomplete="off" onkeydown="if(event.key=='Enter')dauth()"></label><div class="bar"><button onclick="dauth()">খুলুন</button></div><div id="dvm"></div></div><div id="dvf" hidden><label>ছবি <input id="dph" type="file" accept="image/*"></label>
-<div class="bar"><img id="dphi" alt="ছবি" hidden style="width:90px;height:90px;object-fit:cover;border-radius:14px;border:1px solid #999"><button class="s" onclick="dphx()">ছবি মুছুন</button></div>
-<label>নাম <input id="dnm"></label>
-<label>পরিচয় <input id="dtt"></label>
-<label>WhatsApp নম্বর <input id="dmo" placeholder="01XXXXXXXXX" inputmode="tel"></label>
-<div class="bar"><button onclick="dsv()">সংরক্ষণ</button></div><div id="dst"></div></div><button class="s" onclick="$('dvd').close()">বন্ধ</button></dialog>
 <dialog id="ld"><div class="lg-h"><div class="lg-ic">🔒</div><h3>লগইন</h3><p>ভোটার তালিকা ও স্লিপ</p></div><div class="lg-b"><label>ইউজার নাম<input id="lgu" autocomplete="username" placeholder="ইউজার নাম লিখুন"></label><label>পাসওয়ার্ড<input id="lgp" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড লিখুন" onkeydown="if(event.key=='Enter')dl()"></label><label class="lg-sh"><input type="checkbox" onchange="$('lgp').type=this.checked?'text':'password'"> পাসওয়ার্ড দেখুন</label><button onclick="dl()">লগইন</button><button class="s" onclick="$('ld').close()">বাতিল</button></div></dialog>
 <script>
 document.fonts.load("700 16px 'Hind Siliguri'",'ভোটার');
@@ -368,8 +366,11 @@ function waNo(p){let n=String(p||'').replace(/[০-৯]/g,d=>'০১২৩৪৫
 function applyDev(){const n=waNo(DEV.phone);$('ft').hidden=!(DEV.name||DEV.title||DEV.photo||n);$('ftn').textContent=DEV.name;$('ftt').textContent=DEV.title;
 $('ftph').hidden=!DEV.photo;if(DEV.photo)$('ftph').src=DEV.photo;$('ftw').hidden=!n;if(n)$('ftw').href='https://wa.me/'+n}
 let dpw='';
-function dopen(){dpw='';$('dvp').value='';$('dvm').textContent='';$('dvl').hidden=false;$('dvf').hidden=true;$('dvd').showModal()}
+function dopen(){dpw='';if(!$('dvp'))return;$('dvp').value='';$('dvm').textContent='';$('dvl').hidden=false;$('dvf').hidden=true}
 async function dauth(){const p=$('dvp').value;if(!p)return;$('dvm').textContent='যাচাই হচ্ছে…';try{await run('devAuth',p)}catch(e){$('dvm').textContent=String(e.message||e);return}dpw=p;dfill();$('dvl').hidden=true;$('dvf').hidden=false}
+function mclose(){for(let i=0;i<4;i++){$('mf'+i).hidden=true;$('mtabs').children[i].className='s'}dopen();['mp0','mp1','mp2','mu1'].forEach(k=>$(k).value='')}
+function mtog(i){const show=$('mf'+i).hidden;mclose();if(show){$('mf'+i).hidden=false;$('mtabs').children[i].className=''}}
+document.querySelector('nav').addEventListener('click',e=>{if(e.target.closest('button'))mclose()});
 function dprev(d){$('dphi').hidden=!d;if(d)$('dphi').src=d;else $('dphi').removeAttribute('src')}
 function dfill(){dphv=undefined;$('dnm').value=DEV.name;$('dtt').value=DEV.title;$('dmo').value=DEV.phone;$('dph').value='';$('dst').textContent='';dprev(DEV.photo)}
 $('dph').onchange=e=>{const f=e.target.files[0];if(f)imgFit(f,320,44000,d=>{dphv=d;dprev(d);$('dst').textContent='ছবি বাছাই হয়েছে, সংরক্ষণ চাপুন।'})};
