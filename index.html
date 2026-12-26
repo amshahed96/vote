@@ -82,6 +82,7 @@ nav{justify-content:flex-start;overflow-x:auto;white-space:nowrap;-webkit-overfl
 #hmsg{font-size:13px;margin:8px 0}
 dialog{width:96vw;max-width:96vw;padding:10px}
 }
+.hg{margin:16px 2px 6px;font-size:15px;color:#014501;border-bottom:2px solid #014501;padding-bottom:3px}
 .vc{border:1px solid #014501;border-radius:14px;overflow:hidden;margin:12px 0;background:#fff}.vh{background:#014501;color:#fff;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 14px;font-size:14px}.vg{background:rgba(255,255,255,.2);border-radius:14px;padding:1px 16px;font-weight:400}.vb{display:flex;gap:10px;justify-content:space-between;padding:10px 14px 4px}.va{padding:0 14px 10px;line-height:1.6;font-size:15px}.vf>span{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden}.vi{flex:1;min-width:0;line-height:1.7;font-size:15px}.vi b{display:block;font-size:17px}.vm{flex:none;flex-direction:column;width:100px;height:84px;border:1px solid #e3e8e5;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;padding:4px;color:#33423c}.vm img{max-width:100%;max-height:calc(100% - 18px)}.vm b{display:block;font-weight:700;line-height:1.3;color:var(--ink)}.vf{background:#c5e0b4;border-top:1px solid #014501;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 14px;font-weight:700;color:#014501;min-height:20px}.vf button{background:none;border:0;color:#014501;font-weight:700;padding:0;cursor:pointer;white-space:nowrap;margin-left:auto}@media(max-width:520px){.vm{width:78px;height:68px;font-size:11px}.vh{font-size:12.5px;padding:6px 10px}.vi{font-size:14px}.vi b{font-size:16px}.vb{padding:8px 10px 2px}.va{padding:0 10px 8px;font-size:14px}}
 .sx{position:relative;display:block}.sx>input{padding-right:34px!important}.sxb{display:none;position:absolute;right:6px;top:50%;transform:translateY(-50%);width:24px;height:24px;padding:0;border:0;border-radius:50%;background:#d9e2de;color:#33423c;font-size:13px;line-height:24px;text-align:center;cursor:pointer}.sx.has:hover .sxb,.sx.has:focus-within .sxb{display:block}
 #ft{background:var(--g);color:#fff;margin-top:28px;padding:12px;display:flex;flex-direction:column;align-items:center}
@@ -120,7 +121,7 @@ dialog{width:96vw;max-width:96vw;padding:10px}
 <header><h1>ভোটার তালিকা ও স্লিপ</h1><select id="ws" hidden></select><button id="adm" class="s" onclick="adm()">লগইন</button></header>
 <nav><button class="on" data-t="h">হোম</button><button class="ad" data-t="v" hidden>ভোটার</button><button class="ad" data-t="u" hidden>ইউনিয়ন</button><button class="ad" data-t="c" hidden>প্রার্থী</button><button class="ad" data-t="i" hidden>ভোটার যুক্ত</button><button class="ad" data-t="m" hidden>ব্যবস্থাপনা</button></nav>
 <main>
-<section id="h"><div class="hm"><h2>ভোটার খুঁজুন</h2><select id="hw"><option value="">সব ওয়ার্ড</option></select><input id="hq" placeholder="নাম / ভোটার নং / পিতার নাম দিয়ে খুঁজুন" autocomplete="off"><div id="hmsg"></div><div id="hres"></div></div></section>
+<section id="h"><div class="hm"><h2>ভোটার খুঁজুন</h2><select id="hun"><option value="">সব ইউনিয়ন</option></select><select id="hw"><option value="">সব ওয়ার্ড</option></select><input id="hq" placeholder="নাম / ভোটার নং / পিতার নাম দিয়ে খুঁজুন" autocomplete="off"><div id="hmsg"></div><div id="hres"></div></div></section>
 <section id="v" hidden><div class="bar"><input id="q" placeholder="নাম / ভোটার নং / ঠিকানা দিয়ে খুঁজুন" size="34"><button onclick="op()">প্রিন্ট</button></div><div id="cnt"></div><div class="tw"><table id="vt"></table></div></section>
 <section id="u" hidden><div class="bar"><button onclick="tg('uf')">ইউনিয়ন যোগ করুন</button></div>
 <div class="fm" id="uf" hidden><h3>ইউনিয়ন ও ওয়ার্ড</h3><div class="fb"><div class="gr"><label>ইউনিয়নের নাম<input id="fu" list="un" placeholder="ইউনিয়নের নাম লিখুন"></label></div>
@@ -184,7 +185,7 @@ const API='https://script.google.com/macros/s/AKfycbyN3DvnryB-_7tNcIUl3zg5YV7Q1U
 let S=sessionStorage.getItem('S')||'',R=sessionStorage.getItem('R')||'';
 const ad=x=>String(x||'').replace(/^\s*[^\s:：ঃ,।\d০-৯\-]{2,9}\s*[:：ঃ]\s*/,'');
 const fixV=(f,d)=>(f=='getVoters'||f=='searchVoters')&&Array.isArray(d)?d.map(r=>{r=r.slice();r[9]=ad(r[9]);r[10]=ad(r[10]);return r}):d;
-const run=(f,...a)=>fetch(API,{method:'POST',body:JSON.stringify({f,a,t:TOKEN,s:S})}).then(r=>r.json()).then(j=>{if(j.error)throw new Error(j.error);return fixV(f,j.data)}).catch(e=>{if(/সেশন/.test(e.message))setAdmin(0);if(f!='getSettings'&&f!='getWardNames')alert('ত্রুটি: '+e.message);throw e});
+const run=(f,...a)=>fetch(API,{method:'POST',body:JSON.stringify({f,a,t:TOKEN,s:S})}).then(r=>r.json()).then(j=>{if(j.error)throw new Error(j.error);return fixV(f,j.data)}).catch(e=>{if(/সেশন/.test(e.message))setAdmin(0);if(f!='getSettings'&&f!='getWardNames'&&f!='getPlaces')alert('ত্রুটি: '+e.message);throw e});
 const PN=['uf','cpn','ipn','avp'];function closeAll(){PN.forEach(p=>$(p).hidden=true);eU=null;eC='';photo='';symImg='';['fu','cn','cm','cs','cv','cf','sf'].forEach(i=>$(i).value='');$('fwf').innerHTML='';VF.forEach(f=>$('av_'+f[0]).value='');$('avs').textContent='';cu='';pvc()}
 function tg(p){const o=$(p).hidden;closeAll();$(p).hidden=!o;if(p=='uf'&&o)gw();if(p=='cpn'&&o&&cur)cform(cur.u,cur.w)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{closeAll();document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b));['h','v','u','c','i','m'].forEach(t=>$(t).hidden=t!=b.dataset.t);$('ws').hidden=!S||b.dataset.t=='h'||b.dataset.t=='m';if(b.dataset.t=='m')mfill()});
@@ -403,17 +404,29 @@ const pvz=()=>{document.querySelectorAll('#pvb .slips').forEach(e=>{const z=Math
 new MutationObserver(pvz).observe($('pvb'),{childList:true});addEventListener('resize',pvz);
 // ---------- হোম: সার্চ ----------
 let HR=[],HC={},hseq=0,ht;
-$('hw').onchange=()=>{clearTimeout(ht);hs()};run('getWardNames').then(a=>{$('hw').innerHTML='<option value="">সব ওয়ার্ড</option>'+a.map(w=>`<option value="${E(w)}">ওয়ার্ড ${E(w)}</option>`).join('')}).catch(()=>{});
+let PL=[];
+const hwf=()=>{const u=$('hun').value,old=$('hw').value,num=s=>parseFloat(String(s).replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d))),
+a=[...new Set(PL.filter(p=>!u||p[0]==u).map(p=>p[1]))].sort((x,y)=>num(x)-num(y)||String(x).localeCompare(String(y)));
+$('hw').innerHTML='<option value="">সব ওয়ার্ড</option>'+a.map(w=>`<option value="${E(w)}">ওয়ার্ড ${E(w)}</option>`).join('');$('hw').value=a.includes(old)?old:''};
+$('hun').onchange=()=>{hwf();clearTimeout(ht);hs()};$('hw').onchange=()=>{clearTimeout(ht);hs()};
+run('getPlaces').then(a=>{PL=a;$('hun').innerHTML='<option value="">সব ইউনিয়ন</option>'+[...new Set(a.map(p=>p[0]))].sort((x,y)=>x.localeCompare(y,'bn')).map(u=>`<option value="${E(u)}">${E(u)}</option>`).join('');hwf()}).catch(()=>{});
 function addX(inp){const w=document.createElement('span');w.className='sx';inp.parentNode.insertBefore(w,inp);w.appendChild(inp);const b=document.createElement('button');b.type='button';b.className='sxb';b.textContent='✕';b.title='মুছুন';w.appendChild(b);
 const up=()=>w.classList.toggle('has',!!inp.value);inp.addEventListener('input',up);b.onmousedown=e=>e.preventDefault();b.onclick=()=>{inp.value='';up();inp.dispatchEvent(new Event('input'));inp.focus()};up()}
 function clrH(){clearTimeout(ht);hseq++;hq.value='';HR=[];$('hres').innerHTML='';$('hmsg').textContent='';hq.dispatchEvent(new Event('input'))}
 const hq=$('hq');hq.oninput=()=>{clearTimeout(ht);ht=setTimeout(hs,450)};hq.onkeydown=e=>{if(e.key=='Enter'){clearTimeout(ht);hs()}};
 [hq,$('q')].forEach(addX);
 async function hs(){const q=hq.value.trim(),id=++hseq;if(q.length<2){HR=[];$('hres').innerHTML='';$('hmsg').textContent=q?'কমপক্ষে ২টি অক্ষর লিখুন':'';return}
-$('hmsg').textContent='খোঁজা হচ্ছে…';let r;try{r=await run('searchVoters',q,$('hw').value)}catch(e){$('hmsg').textContent='';return}if(id!=hseq)return;
-HR=r.slice(0,20);$('hmsg').textContent=!HR.length?'কোনো ভোটার পাওয়া যায়নি':r.length>20?'আরও নির্দিষ্ট করে লিখুন (প্রথম ২০ জন দেখানো হচ্ছে)':HR.length+' জন পাওয়া গেছে';
-$('hres').innerHTML=HR.map((r,j)=>`<div class="vc"><div class="vh"><span>ক্রমিক: ${E(r[2])}</span>${r[12]?`<span class="vg">${E(r[12])}</span>`:'<span></span>'}<span>ভোটার নং: ${E(r[4])}</span></div><div class="vb"><div class="vi"><b>${E(r[3])}</b><div>পিতা/স্বামী: ${E(r[5])}</div><div>মাতা: ${E(r[6])}</div><div>পেশা: ${E(r[7])} জন্ম তারিখ : ${E(r[8])}</div></div><div class="vm" id="vm${j}">সংশ্লিষ্ট ওয়ার্ডের মেম্বার প্রতীক</div></div><div class="va">ঠিকানা: ${E(r[9])}</div><div class="vf"><span id="vk${j}"></span><button onclick="bz(this,()=>hv(${j}))">স্লিপ দেখুন</button></div></div>`).join('');
-HR.forEach((r,j)=>{hc(r).then(cs=>{if(id!=hseq)return;const m=cg(cs,r[1],'মেম্বার'),c=cg(cs,r[1],'চেয়ারম্যান'),vc=String((m&&m[9])||(c&&c[9])||'').trim(),a=$('vm'+j),k=$('vk'+j);if(a&&m&&(m[8]||m[6]))a.innerHTML=(m[8]?`<img src="${E(bu(m[8]))}">`:'')+(m[6]?`<b>${E(m[6])}</b>`:'');if(k){k.textContent=vc?'ভোট কেন্দ্র: '+vc:'';if(vc){let f=15;k.style.fontSize=f+'px';while(k.scrollWidth>k.clientWidth&&f>7){f-=.5;k.style.fontSize=f+'px'}}}}).catch(()=>{})})}
+$('hmsg').textContent='খোঁজা হচ্ছে…';let r;try{r=await run('searchVoters',q,$('hw').value,$('hun').value)}catch(e){$('hmsg').textContent='';return}if(id!=hseq)return;
+HR=r;HN=0;$('hres').innerHTML='';$('hmsg').textContent=HR.length?'মোট '+HR.length.toLocaleString('bn-BD')+' জন পাওয়া গেছে':'কোনো ভোটার পাওয়া যায়নি';more(id)}
+// সব ফলাফল আসে; ফোন যাতে আটকে না যায় সে জন্য স্ক্রল করার সাথে সাথে ৫০টি করে দেখানো হয়
+const HG=['নামে মিল','পিতার নামে মিল','বাড়ির নামে মিল','অন্যান্য মিল'];
+let HN=0;const hend=document.createElement('div');hend.style.height='1px';$('hres').after(hend);
+const near=()=>hend.getClientRects().length&&hend.getBoundingClientRect().top<innerHeight+600;
+function more(id){if(id!=hseq||HN>=HR.length)return;const from=HN;HN=Math.min(HR.length,from+50);
+$('hres').insertAdjacentHTML('beforeend',HR.slice(from,HN).map((r,n)=>{const j=from+n,k=r[13];return (k!==undefined&&(!j||HR[j-1][13]!==k)?`<h3 class="hg">${HG[k]} (${HR.filter(x=>x[13]===k).length.toLocaleString('bn-BD')} জন)</h3>`:'')+`<div class="vc"><div class="vh"><span>ক্রমিক: ${E(r[2])}</span>${r[12]?`<span class="vg">${E(r[12])}</span>`:'<span></span>'}<span>ভোটার নং: ${E(r[4])}</span></div><div class="vb"><div class="vi"><b>${E(r[3])}</b><div>পিতা/স্বামী: ${E(r[5])}</div><div>মাতা: ${E(r[6])}</div><div>পেশা: ${E(r[7])} জন্ম তারিখ : ${E(r[8])}</div></div><div class="vm" id="vm${j}">সংশ্লিষ্ট ওয়ার্ডের মেম্বার প্রতীক</div></div><div class="va">ঠিকানা: ${E(r[9])}</div><div class="vf"><span id="vk${j}"></span><button onclick="bz(this,()=>hv(${j}))">স্লিপ দেখুন</button></div></div>`}).join(''));
+HR.slice(from,HN).forEach((r,n)=>{const j=from+n;hc(r).then(cs=>{if(id!=hseq)return;const m=cg(cs,r[1],'মেম্বার'),c=cg(cs,r[1],'চেয়ারম্যান'),vc=String((m&&m[9])||(c&&c[9])||'').trim(),a=$('vm'+j),k=$('vk'+j);if(a&&m&&(m[8]||m[6]))a.innerHTML=(m[8]?`<img src="${E(bu(m[8]))}">`:'')+(m[6]?`<b>${E(m[6])}</b>`:'');if(k){k.textContent=vc?'ভোট কেন্দ্র: '+vc:'';if(vc){let f=15;k.style.fontSize=f+'px';while(k.scrollWidth>k.clientWidth&&f>7){f-=.5;k.style.fontSize=f+'px'}}}}).catch(()=>{})});
+requestAnimationFrame(()=>{if(near())more(id)})}
+addEventListener('scroll',()=>{if(near())more(hseq)},{passive:true});
 const hc=r=>{const k=r[0]+'|'+r[1];return HC[k]||(HC[k]=run('getCands',r[0],r[1]).catch(e=>{delete HC[k];throw e}))};
 async function bz(b,f){const t=b.textContent;b.disabled=true;b.textContent='অপেক্ষা করুন…';try{await f()}finally{b.disabled=false;b.textContent=t}}
 async function hv(j){const r=HR[j],cs=await hc(r);CUR={r,c:cs};showPv();$('pv').showModal()}

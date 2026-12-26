@@ -6,7 +6,7 @@ const ADMIN_PASS='12345'; // এখানে এডমিনের পাসও�
 const DEV_PASS='dev12345'; // ডেভেলপার তথ্য ফরমের পাসওয়ার্ড (নিজের মতো বদলে নিন)
 function devAuth(p){if(!DEV_PASS||String(p)!==DEV_PASS){Utilities.sleep(1000);throw new Error('ডেভেলপার পাসওয়ার্ড ভুল');}return true;}
 function doPost(e){let o;try{const q=JSON.parse(e.postData.contents);if(TOKEN&&q.t!==TOKEN)throw new Error('অনুমতি নেই');
-  const P={searchVoters,getCands,login,getSettings,getWardNames};
+  const P={searchVoters,getCands,login,getSettings,getWardNames,getPlaces};
   const UA={getWards,getVoters};
   const A={devAuth,saveSettings,changePassword,setUserPassword,importVoters,saveCand,delCand,delWard,getUnions,addUnion,delUnionWard,saveUnion,renameWard,updateVoter,delVoter,addVoter};
   let fn=P[q.f];
@@ -47,11 +47,16 @@ function getWardNames(){const m={};
   const num=s=>parseFloat(String(s).replace(/[০-৯]/g,d=>BD.indexOf(d)));
   const a=Object.keys(m).sort((x,y)=>{const p=num(x),q=num(y);return (isNaN(p)||isNaN(q))?String(x).localeCompare(String(y)):p-q;});
   return a;}
-function searchVoters(q,w){q=String(q||'').normalize('NFC').trim();w=String(w||'');if(q.length<2)return [];
-  const ks=q.split(/\s+/).filter(Boolean).map(bnd),out=[];
-  for(const r of vrows()){if(w&&r[1]!=w)continue;const h=bnd([r[3],r[4],r[5],r[6],r[9]].join(' ').normalize('NFC'));
-    if(ks.every(k=>h.indexOf(k)>=0)){out.push(r);if(out.length>=21)break;}}
-  return out;}
+// সব মিল দেখায়; সাজানো: ০=নাম, ১=পিতার নাম, ২=বাড়ির নাম, ৩=অন্যান্য (প্রতিটি ভাগে ইউনিয়ন, ওয়ার্ড, ক্রমিক অনুযায়ী)
+function searchVoters(q,w,u){q=String(q||'').normalize('NFC').trim();w=String(w||'');u=String(u||'');if(q.length<2)return [];
+  const norm=s=>bnd(String(s||'').normalize('NFC')),ks=q.split(/\s+/).filter(Boolean).map(norm),has=t=>{const h=norm(t);return ks.every(k=>h.indexOf(k)>=0);},out=[];
+  for(const r of vrows()){if(u&&r[0]!=u)continue;if(w&&r[1]!=w)continue;
+    if(!has([r[3],r[4],r[5],r[6],r[9]].join(' ')))continue;
+    const k=has(r[3])?0:has(r[5])?1:has(r[10]||cad(r[9]).split(',')[0])?2:3;out.push(r.slice(0,13).concat(String(k)));}
+  const en=s=>String(s).replace(/[০-৯]/g,d=>BD.indexOf(d)),cmp=(a,b)=>{const x=parseFloat(en(a)),y=parseFloat(en(b));return (isNaN(x)||isNaN(y)||x===y)?String(a).localeCompare(String(b)):x-y;};
+  return out.sort((a,b)=>cmp(a[13],b[13])||cmp(a[0],b[0])||cmp(a[1],b[1])||cmp(a[2],b[2]));}
+// হোমের ইউনিয়ন ও ওয়ার্ড বাছাইয়ের তালিকা
+function getPlaces(){return rows(sh('Unions',UH)).filter(r=>r[0]&&r[1]).map(r=>[r[0],r[1]]);}
 const VH=['ইউনিয়ন','ওয়ার্ড','ক্রমিক','নাম','ভোটার নং','পিতা','মাতা','পেশা','জন্ম তারিখ','ঠিকানা','বাড়ি','এলাকা','লিঙ্গ'];
 const CH=['id','ইউনিয়ন','ওয়ার্ড','পদ','ক্রমিক','নাম','প্রতীক','ছবি','প্রতীক ছবি','ভোট কেন্দ্র'];
 function sh(n,h){const ss=SpreadsheetApp.getActiveSpreadsheet();let s=ss.getSheetByName(n);if(!s){s=ss.insertSheet(n);s.getRange(1,1,1,h.length).setValues([h]);}else if(s.getLastColumn()<h.length){s.getRange(1,1,1,h.length).setValues([h]);}return s;}
