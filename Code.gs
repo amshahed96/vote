@@ -40,7 +40,13 @@ function changePassword(oldP,newP){oldP=String(oldP||'');newP=String(newP||'');i
   if(newP.length<6)throw new Error('নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন');
   const lock=LockService.getScriptLock();lock.waitLock(20000);try{putKV({pw:hashPw(newP)},k=>k=='pw');}finally{lock.releaseLock();}return true;}
 const BD='০১২৩৪৫৬৭৮৯';
-function cad(a){return String(a||'').replace(/^\s*[^\s:：ঃ,।\d০-৯\-]{2,9}\s*[:：ঃ]\s*/,'');}
+// ঠিকানার শুরুতে থাকা "ঠিকানা:" লেবেল বা তার ভাঙা অংশ কোলন চিহ্নসহ বাদ
+function cad(a){let s=String(a||'').trim(),p;do{p=s;s=s
+.replace(/^[^,।:：\d০-৯]{0,14}?(?:ান|াণ|না|ঠ)[^\s,।:：ঃ;\d০-৯]{0,2}\s*[:：ঃ;]+/,'')
+.replace(/^\s*[^\s:：,।\d০-৯\-]{0,9}\s*[:：]/,'')
+.replace(/^[\u09BE-\u09CD][^\s,:：ঃ;]{0,4}\s*[:：ঃ;]+/,'')
+.replace(/^[\s:：ঃ;।.\-–|]+/,'')
+.replace(/^(?:[^\s,]{0,2}ঠ[^\s,]{0,2}কানা|িকানা|ানা)(?=\s)/,'').trim();}while(s!==p);return s;}
 function bnd(s){return String(s).replace(/[0-9]/g,d=>BD[d]);}
 function getWardNames(){const m={};
   rows(sh('Unions',UH)).forEach(r=>{if(r[1])m[r[1]]=1;});
