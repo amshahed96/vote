@@ -153,6 +153,8 @@ nav #sub button{text-align:left;white-space:nowrap;border-bottom:1px solid var(-
 .ofu{border:1px solid var(--line);border-radius:8px;margin-bottom:10px;overflow:hidden}
 .ofr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border-top:1px solid var(--line)}.ofh{background:#e4ece8;border-top:0}
 .ofr em{color:#b00020;font-style:normal;font-size:13px}#mf4 .ofr button{flex:none;padding:5px 10px;font-size:13px}
+#slp .sw{flex:none;min-width:64px;padding:5px 12px;border-radius:20px;background:#999;border:1px solid #999;color:#fff;font-weight:700}
+#slp .sw.on{background:var(--g);border-color:var(--g)}#slp .ofr:first-child{border-top:0}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.1.1/tesseract.min.js"></script></head><body>
 <div id="top"><header><button type="button" id="mb" aria-label="মেনু" aria-expanded="false"><span></span><span></span><span></span></button><h1>ভোটার অ্যাপস</h1><button id="adm" class="s" onclick="adm()">লগইন</button></header>
 <nav><button class="on" data-t="h">হোম</button><button class="ad" data-t="v" hidden>ভোটার</button><button class="ad" data-t="u" hidden>ইউনিয়ন</button><button class="ad" data-t="c" hidden>প্রার্থী</button><button class="ad" data-t="i" hidden>ভোটার যুক্ত</button><div class="dd"><button class="ad" data-t="m" aria-expanded="false" hidden>ব্যবস্থাপনা ▾</button><div id="sub" hidden><button data-s="0">স্লিপ সেটিংস</button><button data-s="1">🔒 ডেভেলপার তথ্য</button><button data-s="4">🔒 ইউনিয়ন/ওয়ার্ড বন্ধ-চালু</button><button data-s="2">ইউজার পাসওয়ার্ড</button><button data-s="3">এডমিন পাসওয়ার্ড</button></div></div></nav></div>
@@ -194,7 +196,7 @@ nav #sub button{text-align:left;white-space:nowrap;border-bottom:1px solid var(-
 <label>নাম <input id="dnm"></label>
 <label>পরিচয় <input id="dtt"></label>
 <label>WhatsApp নম্বর <input id="dmo" placeholder="01XXXXXXXXX" inputmode="tel"></label>
-<div class="bar"><button onclick="dsv()">সংরক্ষণ</button></div><div id="dst"></div></div></div>
+<div class="bar"><button onclick="dsv()">সংরক্ষণ</button></div><div id="dst"></div><h3 style="margin-top:16px">স্লিপ অনুমোদন</h3><div id="slp" class="ofu"></div></div></div>
 <div class="pn" id="mf4" hidden><h3>ইউনিয়ন/ওয়ার্ড বন্ধ-চালু</h3><div id="ofl"><p>শুধু ডেভেলপারের জন্য। বন্ধ করলে তথ্য মোছা হয় না, শুধু কোথাও দেখানো ও প্রিন্ট হয় না।</p><label>ডেভেলপার পাসওয়ার্ড<input id="ofp" type="password" autocomplete="off" onkeydown="if(event.key=='Enter')ofo()"></label><div class="bar"><button onclick="ofo()">খুলুন</button></div></div><div id="ofv"></div></div>
 <div class="pn" id="mf2" hidden><h3>ইউজার পাসওয়ার্ড</h3><p>ইউজার নাম: <b>user</b> — এই পাসওয়ার্ডে লগইন করলে শুধু হোম ও ভোটার মেনু দেখা যাবে।</p>
 <label>নতুন ইউজার পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর) <input id="mu1" type="password" autocomplete="new-password"></label>
@@ -352,7 +354,8 @@ const hk=x=>{let k=bd(String(x||'').normalize('NFC')).toLowerCase().replace(/[\u
 const grp=(v,i,lab)=>{const g={};v.forEach(r=>{const k=norm(r[i])||'—';(g[k]=g[k]||[]).push(r)});return Object.keys(g).sort().map(k=>`<div class="grp"><h3>${lab?lab+': ':''}${E(k)} (${g[k].length} জন)</h3><table>${th()}${g[k].map(tr).join('')}</table></div>`).join('')};
 const note=t=>`<div style="text-align:center;margin:6px 0;color:#5b6b65">${t}</div>`;
 // প্রিভিউ: একজন ভোটার (CUR) বা অনেক ভোটার (BK), বাছাই করা স্লিপের ধরন অনুযায়ী
-function showPv(){$('pvtl').hidden=false;$('pvt').value=ST;let ok=true;
+function showPv(){applySlip();if(!ST){PR=null;$('pvtl').hidden=$('pvs').hidden=$('pvd').hidden=$('pvp').hidden=true;$('pvb').innerHTML=note(noSlip);return}
+$('pvtl').hidden=false;let ok=true;
 if(CUR){PR=null;ok=has(CUR.r,CUR.c,ST);$('pvb').innerHTML=ok?slips([CUR.r],CUR.c):note('এই ভোটারের ওয়ার্ডে '+E(ST)+' প্রার্থী যোগ করা হয়নি।');$('pvs').hidden=$('pvd').hidden=!ok}
 else{const{cs}=BK,t=ST,v=BK.v.filter(r=>has(r,cs,t)),miss=BK.v.length-v.length;ok=v.length>0;PR=()=>slips(v,cs,t);$('pvs').hidden=$('pvd').hidden=true;
 $('pvb').innerHTML=(miss?note(miss+' জন ভোটারের ওয়ার্ডে '+E(t)+' প্রার্থী নেই, তাই তাদের স্লিপ হবে না।'):'')+(v.length>20?note('মোট '+v.length+'টি স্লিপের প্রথম ২০টি প্রিভিউতে দেখানো হচ্ছে। প্রিন্টে সবগুলো আসবে।'):'')+slips(v.slice(0,20),cs)}
@@ -362,15 +365,15 @@ let CUR=null;
 const gray=src=>new Promise(r=>{const i=new Image();i.onload=()=>{try{const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const x=c.getContext('2d');x.drawImage(i,0,0);const d=x.getImageData(0,0,c.width,c.height),a=d.data;let ta=0;for(let k=0;k<a.length;k+=4){const g=.299*a[k]+.587*a[k+1]+.114*a[k+2];a[k]=a[k+1]=a[k+2]=g;if(a[k+3]<250)ta=1}x.putImageData(d,0,0);r(ta?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.92))}catch(e){r(src)}};i.onerror=()=>r(src);i.src=src});
 const stxt=(r,cs)=>{const nm=p=>cs.filter(x=>x[3]==p&&(p=='চেয়ারম্যান'||inW(x,r[1]))).map(x=>x[4]+'. '+x[5]+(x[6]?' ('+x[6]+')':'')).join(', ');
 return `ভোটার স্লিপ\nনাম: ${r[3]}\nক্রমিক: ${r[2]}\nভোটার নং: ${r[4]}\nপিতা: ${r[5]}\nমাতা: ${r[6]}\nঠিকানা: ${r[9]}\n${r[0]}, ${r[1]}\n${(ST=='j'?['চেয়ারম্যান','মেম্বার']:ST=='t'?['চেয়ারম্যান','মেম্বার','মহিলা মেম্বার']:[ST]).map(p=>p+': '+nm(p)).join('\n')}`};
-async function slipBlob(r,cs){if(!has(r,cs,ST))throw new Error('প্রার্থী নেই');const h=document.createElement('div');h.style.cssText='position:fixed;left:-9999px;top:0;background:#fff;padding:10px';h.innerHTML=slips([r],cs);document.body.appendChild(h);
+async function slipBlob(r,cs){if(!ST||SOFF.includes(ST))throw new Error(noSlip);if(!has(r,cs,ST))throw new Error('প্রার্থী নেই');const h=document.createElement('div');h.style.cssText='position:fixed;left:-9999px;top:0;background:#fff;padding:10px';h.innerHTML=slips([r],cs);document.body.appendChild(h);
 const el=h.querySelector('.slip');el.style.margin='0';let cv;try{cv=await html2canvas(el,{scale:4,backgroundColor:'#fff',useCORS:true})}finally{h.remove()}
 return new Promise(z=>cv.toBlob(z,'image/png'))}
 function showImg(u){const d=document.createElement('dialog');d.innerHTML=`<p>ছবিতে চেপে ধরে “Save Image / Add to Photos” বাছুন</p><img src="${u}" style="max-width:100%"><div class="bar"><button class="s" onclick="this.closest('dialog').remove()">বন্ধ</button></div>`;document.body.appendChild(d);d.showModal()}
-async function saveSlip(r,cs){try{const b=await slipBlob(r,cs),f=new File([b],'voter-slip-'+r[4]+'.png',{type:'image/png'}),ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+async function saveSlip(r,cs){applySlip();if(!ST)return alert(noSlip);try{const b=await slipBlob(r,cs),f=new File([b],'voter-slip-'+r[4]+'.png',{type:'image/png'}),ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
 if(ios&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e&&e.name=='AbortError')return}}
 const u=URL.createObjectURL(b);if(ios){showImg(u);return}const a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}catch(e){alert(has(r,cs,ST)?'ছবি সেভ করা যায়নি':'এই ওয়ার্ডে '+ST+' প্রার্থী যোগ করা হয়নি')}}
 const saveCur=()=>CUR?saveSlip(CUR.r,CUR.c):0;
-async function shareRow(r,cs){if(!has(r,cs,ST))return alert('এই ওয়ার্ডে '+ST+' প্রার্থী যোগ করা হয়নি');const t=stxt(r,cs);
+async function shareRow(r,cs){applySlip();if(!ST)return alert(noSlip);if(!has(r,cs,ST))return alert('এই ওয়ার্ডে '+ST+' প্রার্থী যোগ করা হয়নি');const t=stxt(r,cs);
 try{const b=await slipBlob(r,cs),f=new File([b],'voter-slip-'+r[4]+'.png',{type:'image/png'});
 if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:t});return}
 const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();return}
@@ -507,7 +510,7 @@ for(const k in HC)delete HC[k];HR=[];$('hq').value='';$('hres').innerHTML='';$('
 PL=await run('getPlaces');$('hun').innerHTML='<option value="">সব ইউনিয়ন</option>'+[...new Set(PL.map(p=>p[0]))].sort((x,y)=>x.localeCompare(y,'bn')).map(x=>`<option value="${E(x)}">${E(x)}</option>`).join('');hwf();
 V=[];C=[];await lu();await init()}
 function dopen(){dpw='';if(!$('dvp'))return;$('dvp').value='';$('dvm').textContent='';$('dvl').hidden=false;$('dvf').hidden=true}
-async function dauth(){const p=$('dvp').value;if(!p)return;$('dvm').textContent='যাচাই হচ্ছে…';try{await run('devAuth',p)}catch(e){$('dvm').textContent=String(e.message||e);return}dpw=p;dfill();$('dvl').hidden=true;$('dvf').hidden=false}
+async function dauth(){const p=$('dvp').value;if(!p)return;$('dvm').textContent='যাচাই হচ্ছে…';try{await run('devAuth',p)}catch(e){$('dvm').textContent=String(e.message||e);return}dpw=p;dfill();sfill();$('dvl').hidden=true;$('dvf').hidden=false}
 function mclose(){for(let i=0;i<5;i++)$('mf'+i).hidden=true;ofc();document.querySelectorAll('#sub button').forEach(b=>b.className='');dopen();['mp0','mp1','mp2','mu1'].forEach(k=>$(k).value='')}
 function mtog(i){mclose();$('mf'+i).hidden=false;document.querySelector(`#sub [data-s="${i}"]`).className='on'}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b&&b.dataset.t!='m')mclose()});
@@ -520,7 +523,18 @@ try{await run('saveSettings',{devPass:dpw,devName:o.name,devTitle:o.title,devPho
 o.photo=dphv===undefined?DEV.photo:dphv;DEV=o;dphv=undefined;applyDev();$('dst').textContent='সংরক্ষিত হয়েছে।'}
 const BU=new Map(),bu=d=>{if(!d||String(d).slice(0,5)!='data:')return d;let u=BU.get(d);if(!u){try{const i=d.indexOf(','),m=/data:([^;,]+)/.exec(d.slice(0,i)),b=atob(d.slice(i+1)),a=new Uint8Array(b.length);for(let k=0;k<b.length;k++)a[k]=b.charCodeAt(k);u=URL.createObjectURL(new Blob([a],{type:m?m[1]:'image/jpeg'}))}catch(e){u=d}BU.set(d,u)}return u};
 const bgimg=()=>BG?`<img class="sl-bg" src="${E(bu(BG))}" alt="">`:'';
-async function ls(){try{const o=await run('getSettings');BG=o.bg||'';VD=o.voteDate||'';DEV={name:o.devName||'',title:o.devTitle||'',phone:o.devPhone||'',photo:o.devPhoto||''};applyDev()}catch(e){}}
+let SOFF=[];
+const SL=[...$('pty').options].map(o=>[o.value,o.text]); // সব স্লিপের ধরন
+// অফ করা স্লিপ বাছাই তালিকা থেকে বাদ; কোনোটিই অন না থাকলে ST ফাঁকা
+function applySlip(){const on=SL.filter(x=>!SOFF.includes(x[0])),has=v=>on.some(x=>x[0]==v),h=on.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join(''),cur=$('pty').value;
+if(!has(ST))ST=on.length?on[0][0]:'';
+$('pty').innerHTML=$('pvt').innerHTML=h;$('pty').value=has(cur)?cur:ST;$('pvt').value=ST;
+const o=$('pk').querySelector('[value=s]');o.disabled=o.hidden=!on.length;if(!on.length)$('pk').value='l';$('ptyl').hidden=$('pk').value!='s'}
+const noSlip='কোনো স্লিপ অনুমোদিত নেই';
+function sfill(){$('slp').innerHTML=[['চেয়ারম্যান','চেয়ারম্যান'],['মেম্বার','মেম্বার'],['মহিলা মেম্বার','মহিলা মেম্বার'],['j','চেয়ারম্যান ও মেম্বার'],['t','চেয়ারম্যান, মেম্বার ও মহিলা মেম্বার']].map(([k,n])=>{const on=!SOFF.includes(k);
+return `<div class="ofr"><span>${n}</span><button type="button" class="sw${on?' on':''}" role="switch" aria-checked="${on}" onclick="stg('${k}',${!on})">${on?'অন':'অফ'}</button></div>`}).join('')}
+async function stg(k,on){const v=await run('setSlip',dpw,k,on);SOFF=String(v||'').split(',').filter(Boolean);applySlip();sfill()}
+async function ls(){try{const o=await run('getSettings');BG=o.bg||'';VD=o.voteDate||'';DEV={name:o.devName||'',title:o.devTitle||'',phone:o.devPhone||'',photo:o.devPhoto||''};SOFF=String(o.slipOff||'').split(',').filter(Boolean);applyDev();applySlip()}catch(e){}}
 function mvdw(){const v=vdInfo($('mvd').value);$('mvdd').textContent=v?v.dt+' ('+v.day+')':''}
 function mfill(){mbgv=undefined;dfill();$('mvd').value=VD;mvdw();$('mst').textContent='';$('mps').textContent='';$('mus').textContent='';$('mu1').value='';$('mbg').value='';mprev(BG)}
 function mprev(d){$('mbgi').hidden=!d;if(d)$('mbgi').src=d;else $('mbgi').removeAttribute('src')}

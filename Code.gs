@@ -8,12 +8,16 @@ function devAuth(p){if(!DEV_PASS||String(p)!==DEV_PASS){Utilities.sleep(1000);th
 function doPost(e){let o;try{const q=JSON.parse(e.postData.contents);if(TOKEN&&q.t!==TOKEN)throw new Error('অনুমতি নেই');
   const P={searchVoters,getCands,login,getSettings,getWardNames,getPlaces};
   const UA={getWards,getVoters};
-  const A={devPlaces,setOff,devAuth,saveSettings,changePassword,setUserPassword,importVoters,saveCand,delCand,delWard,getUnions,addUnion,delUnionWard,saveUnion,renameWard,updateVoter,delVoter,addVoter};
+  const A={setSlip,devPlaces,setOff,devAuth,saveSettings,changePassword,setUserPassword,importVoters,saveCand,delCand,delWard,getUnions,addUnion,delUnionWard,saveUnion,renameWard,updateVoter,delVoter,addVoter};
   let fn=P[q.f];
   if(!fn){fn=UA[q.f]||A[q.f];if(!fn)throw new Error('অজানা অনুরোধ');const role=q.s?CacheService.getScriptCache().get('S_'+q.s):null;if(!role)throw new Error('সেশন শেষ, আবার লগইন করুন');if(!UA[q.f]&&role!=='admin')throw new Error('অনুমতি নেই');}
   o={data:fn.apply(null,q.a)};}catch(err){o={error:String(err.message||err)};}
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);}
 const SETH=['key','value'];
+// স্লিপ অনুমোদন (শুধু ডেভেলপার): অফ করা স্লিপের ধরন slipOff-এ থাকে
+const SLIPS=['চেয়ারম্যান','মেম্বার','মহিলা মেম্বার','j','t'];
+function setSlip(pass,k,on){devAuth(pass);if(SLIPS.indexOf(k)<0)throw new Error('অজানা স্লিপ');const lock=LockService.getScriptLock();lock.waitLock(20000);
+  try{const a=String(kvAll().slipOff||'').split(',').filter(x=>x&&x!==k);if(!on)a.push(k);const v=a.join(',');putKV({slipOff:v},x=>x=='slipOff');return v;}finally{lock.releaseLock();}}
 // বন্ধ করা ইউনিয়ন (ইউনিয়ন|*) ও ওয়ার্ড (ইউনিয়ন|ওয়ার্ড) এর তালিকা; তথ্য মোছা হয় না, শুধু লুকানো থাকে
 function offList(){try{return JSON.parse(kvAll().off||'[]');}catch(e){return [];}}
 function offFn(){const m={};offList().forEach(k=>{m[k]=1;});return (u,w)=>!!(m[u+'|*']||(w!==undefined&&m[u+'|'+w]));}
@@ -35,7 +39,7 @@ function login(u,p){const m=kvAll();u=String(u);p=String(p);if(!m.pw&&!ADMIN_PAS
   const t=Utilities.getUuid()+Utilities.getUuid();CacheService.getScriptCache().put('S_'+t,role,21600);return {t:t,r:role};}
 function setUserPassword(p){p=String(p||'');if(p&&p.length<6)throw new Error('ইউজার পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন');
   const lock=LockService.getScriptLock();lock.waitLock(20000);try{putKV(p?{upw:hashPw(p)}:{},k=>k=='upw');}finally{lock.releaseLock();}return true;}
-function getSettings(){const m=kvAll();let bg='';for(let i=0;m['bg_'+i]!==undefined;i++)bg+=m['bg_'+i];return {bg:bg,voteDate:m.voteDate||'',devName:m.devName||'',devTitle:m.devTitle||'',devPhone:m.devPhone||'',devPhoto:m.devPhoto||''};}
+function getSettings(){const m=kvAll();let bg='';for(let i=0;m['bg_'+i]!==undefined;i++)bg+=m['bg_'+i];return {bg:bg,voteDate:m.voteDate||'',devName:m.devName||'',devTitle:m.devTitle||'',devPhone:m.devPhone||'',devPhoto:m.devPhoto||'',slipOff:m.slipOff||''};}
 function putKV(m,del){const s=sh('Settings',SETH);const keep=rows(s).filter(r=>!del(r[0]));const add=Object.keys(m).map(k=>[k,m[k]]);const all=keep.concat(add);
   s.clearContents();s.getRange(1,1,1,2).setValues([SETH]);if(all.length)s.getRange(2,1,all.length,2).setNumberFormat('@').setValues(all);}
 function saveSettings(o){const lock=LockService.getScriptLock();lock.waitLock(20000);
