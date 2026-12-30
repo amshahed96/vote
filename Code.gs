@@ -72,12 +72,12 @@ function searchVoters(q,w,u){q=String(q||'').normalize('NFC').trim();w=String(w|
   const norm=s=>bnd(String(s||'').normalize('NFC')),ks=q.split(/\s+/).filter(Boolean).map(norm),has=t=>{const h=norm(t);return ks.every(k=>h.indexOf(k)>=0);},out=[],off=offFn();
   for(const r of vrows()){if(off(r[0],r[1]))continue;if(u&&r[0]!=u)continue;if(w&&r[1]!=w)continue;
     if(!has([r[3],r[4],r[5],r[6],r[9]].join(' ')))continue;
-    const k=has(r[3])?0:has(r[5])?1:has(r[10]||cad(r[9]).split(',')[0])?2:3;out.push(r.slice(0,13).concat(String(k)));}
+    const k=has(r[3])?0:has(r[5])?1:has(r[10]||cad(r[9]).split(',')[0])?2:3;out.push(r.slice(0,14).concat(String(k)));}
   const en=s=>String(s).replace(/[০-৯]/g,d=>BD.indexOf(d)),cmp=(a,b)=>{const x=parseFloat(en(a)),y=parseFloat(en(b));return (isNaN(x)||isNaN(y)||x===y)?String(a).localeCompare(String(b)):x-y;};
-  return out.sort((a,b)=>cmp(a[13],b[13])||cmp(a[0],b[0])||cmp(a[1],b[1])||cmp(a[2],b[2]));}
+  return out.sort((a,b)=>cmp(a[14],b[14])||cmp(a[0],b[0])||cmp(a[1],b[1])||cmp(a[2],b[2]));}
 // হোমের ইউনিয়ন ও ওয়ার্ড বাছাইয়ের তালিকা
 function getPlaces(){const off=offFn();return rows(sh('Unions',UH)).filter(r=>r[0]&&r[1]&&!off(r[0],r[1])).map(r=>[r[0],r[1]]);}
-const VH=['ইউনিয়ন','ওয়ার্ড','ক্রমিক','নাম','ভোটার নং','পিতা','মাতা','পেশা','জন্ম তারিখ','ঠিকানা','বাড়ি','এলাকা','লিঙ্গ'];
+const VH=['ইউনিয়ন','ওয়ার্ড','ক্রমিক','নাম','ভোটার নং','পিতা','মাতা','পেশা','জন্ম তারিখ','ঠিকানা','বাড়ি','এলাকা','লিঙ্গ','ভোটার এলাকা'];
 const CH=['id','ইউনিয়ন','ওয়ার্ড','পদ','ক্রমিক','নাম','প্রতীক','ছবি','প্রতীক ছবি','ভোট কেন্দ্র'];
 function sh(n,h){const ss=SpreadsheetApp.getActiveSpreadsheet();let s=ss.getSheetByName(n);if(!s){s=ss.insertSheet(n);s.getRange(1,1,1,h.length).setValues([h]);}else if(s.getLastColumn()<h.length){s.getRange(1,1,1,h.length).setValues([h]);}return s;}
 function vrows(){const n=VH.length;return rows(sh('Voters',VH)).map(r=>{while(r.length<n)r.push('');return r;});}
@@ -91,7 +91,7 @@ function importVoters(u,w,list,mode){mustOn(u,w);const s=sh('Voters',VH),all0=vr
   const seen={};if(keepOld)all0.forEach(r=>{if(r[0]==u&&r[1]==w&&r[4])seen[r[4]]=1;});
   const keep=all0.filter(r=>keepOld||!(r[0]==u&&r[1]==w));
   const add=list.filter(x=>{const k=String(x.vn||'');if(!k)return true;if(seen[k])return false;seen[k]=1;return true;}).map(x=>{x.addr=cad(x.addr);const p=String(x.addr||'').split(',').map(t=>t.trim());
-    return [u,w,x.ser,x.name,x.vn,x.father,x.mother,x.job,x.dob,x.addr,p[0]||'',p.slice(1,-3).join(', '),String(x.gender||'')];});
+    return [u,w,x.ser,x.name,x.vn,x.father,x.mother,x.job,x.dob,x.addr,p[0]||'',p.slice(1,-3).join(', '),String(x.gender||''),String(x.area||'')];});
   const all=keep.concat(add);s.clearContents();s.getRange(1,1,1,VH.length).setValues([VH]);
   if(all.length)s.getRange(2,1,all.length,VH.length).setNumberFormat('@').setValues(all);return add.length;}
 const FEM='মহিলা মেম্বার'; // মহিলা মেম্বারের ৩টি ওয়ার্ড '|' দিয়ে একসাথে রাখা হয়
@@ -129,11 +129,11 @@ function renameWard(u,w,nu,nw,noCand){mustOn(u,w);mustOn(nu,nw);
   const g=s.getRange(2,a[2]+1,n-1,2),v=g.getValues();let ch=0;v.forEach(r=>{if(String(r[0])==u&&String(r[1])==w){r[0]=nu;r[1]=nw;ch=1;}});if(ch)g.setNumberFormat('@').setValues(v);});}
 function updateVoter(u,w,vn,o){mustOn(u,w);const s=sh('Voters',VH),v=s.getDataRange().getValues();
   for(let i=1;i<v.length;i++)if(v[i][0]==u&&v[i][1]==w&&v[i][4]==vn){o.addr=cad(o.addr);const p=String(o.addr||'').split(',').map(t=>t.trim());
-    s.getRange(i+1,1,1,VH.length).setNumberFormat('@').setValues([[u,w,o.ser,o.name,o.vn,o.father,o.mother,o.job,o.dob,o.addr,p[0]||'',p.slice(1,-3).join(', '),String(o.gender||'')]]);return true;}return false;}
+    s.getRange(i+1,1,1,VH.length).setNumberFormat('@').setValues([[u,w,o.ser,o.name,o.vn,o.father,o.mother,o.job,o.dob,o.addr,p[0]||'',p.slice(1,-3).join(', '),String(o.gender||''),String(o.area||'')]]);return true;}return false;}
 function addVoter(u,w,o){mustOn(u,w);const lock=LockService.getScriptLock();lock.waitLock(20000);
   try{const s=sh('Voters',VH);if(rows(s).some(r=>r[0]==u&&r[1]==w&&r[4]==o.vn))return false;
     o.addr=cad(o.addr);const p=String(o.addr||'').split(',').map(t=>t.trim());
-    s.getRange(s.getLastRow()+1,1,1,VH.length).setNumberFormat('@').setValues([[u,w,o.ser,o.name,o.vn,o.father,o.mother,o.job,o.dob,o.addr,p[0]||'',p.slice(1,-3).join(', '),String(o.gender||'')]]);return true;}
+    s.getRange(s.getLastRow()+1,1,1,VH.length).setNumberFormat('@').setValues([[u,w,o.ser,o.name,o.vn,o.father,o.mother,o.job,o.dob,o.addr,p[0]||'',p.slice(1,-3).join(', '),String(o.gender||''),String(o.area||'')]]);return true;}
   finally{lock.releaseLock();}}
 function delVoter(u,w,vn){mustOn(u,w);const s=sh('Voters',VH),v=s.getDataRange().getValues();
   for(let i=v.length-1;i>0;i--)if(v[i][0]==u&&v[i][1]==w&&v[i][4]==vn){s.deleteRow(i+1);return true;}return false;}

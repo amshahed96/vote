@@ -53,6 +53,7 @@ table{border-collapse:collapse;width:100%;background:#fff}th,td{border:1px solid
 .sl-r{display:grid;grid-template-columns:5.2em .45em minmax(0,1fr);font-size:8.4px;text-align:left;line-height:1.25;margin-bottom:.3mm}
 .sl-r>span:first-child{font-weight:700;font-size:8.6px}.sl-r>span:last-child{min-width:0;overflow-wrap:anywhere}.sl-r.j>span:last-child{text-align:justify}
 .sl-r.one{align-items:baseline}.sl-r.j>span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.sl-r.one>span:last-child{white-space:nowrap;overflow:hidden}
+.sl-v .sl-r{margin:auto 0 0}
 .sl-dv{flex:none;border-top:1px solid var(--c1);margin:auto -1.2mm .4mm}
 .sl-vd{flex:none;text-align:center;line-height:1.25;padding-bottom:.4mm}
 .sl-vl{display:block;width:fit-content;background:var(--c1);color:#fff;font-weight:700;font-size:8.4px;border-radius:4px;padding:0 2.8mm;line-height:0;margin:0 auto .3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -95,6 +96,9 @@ dialog{width:96vw;max-width:96vw;padding:10px}
 .gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:10px}
 .fm label{display:flex;flex-direction:column;gap:4px;margin:0;font-weight:600;font-size:14px;min-width:0}
 .fm .gr input,.fm .gr select{width:100%;min-width:0;font-weight:400}
+.fm .gr.gp{grid-template-columns:105px minmax(0,1fr);align-items:stretch}
+.fm .gr.gp .up,.fm .gr.gp .up label{min-width:0;margin:0}
+.fm .gr.gp input{box-sizing:border-box;max-width:100%}
 .fm fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;padding:8px 10px}.fm legend{font-weight:600;font-size:14px;padding:0 5px}
 .cks{display:flex;flex-wrap:wrap;gap:6px}.fm .cks label{flex-direction:row;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-weight:400;cursor:pointer}
 .fm .cks label:has(:checked){border-color:var(--g);background:#e4ece8;font-weight:700}.fm .cks label:has(:disabled){opacity:.45}
@@ -176,14 +180,14 @@ nav #sub button{text-align:left;white-space:nowrap;border-bottom:1px solid var(-
 <div class="act"><button onclick="sc()">সংরক্ষণ</button><button class="s" onclick="closeAll()">বাতিল</button></div></div></div>
 <div class="tw"><table id="ct"></table></div></section>
 <section id="i" hidden><div class="bar"><button onclick="tg('avp')">ভোটার এন্ট্রি</button><button class="s" onclick="tg('ipn')">PDF আপলোড</button><button class="s" onclick="tg('icn')">CSV আমদানি</button></div>
-<div class="fm" id="avp" hidden><h3>নতুন ভোটার যোগ</h3><div class="fb"><div class="gr"><label>ইউনিয়ন<input id="au" list="un" placeholder="ইউনিয়ন"></label><label>ওয়ার্ড<input id="aw" list="wn" placeholder="ওয়ার্ড"></label></div>
+<div class="fm" id="avp" hidden><h3>নতুন ভোটার যোগ</h3><div class="fb"><div class="gr"><label>ইউনিয়ন<input id="au" list="un" placeholder="ইউনিয়ন"></label><label>ওয়ার্ড<input id="aw" list="wn" placeholder="ওয়ার্ড"></label><label>ভোটার এলাকা<input id="av_area" placeholder="ভোটার এলাকা"></label></div>
 <fieldset><legend>ভোটারের তথ্য</legend><div class="gr" id="avf"></div></fieldset><div class="act"><button id="avb" onclick="av()">সংরক্ষণ</button><button class="s" onclick="closeAll()">বাতিল</button></div><div id="avs"></div></div></div>
 <div class="fm" id="ipn" hidden><h3>ভোটার তালিকার PDF আপলোড</h3><div class="fb"><p>PDF থেকে ছবি পড়ে (OCR) ভোটার তথ্য সংরক্ষণ হবে। একসাথে একাধিক PDF বাছাই করা যায়। শেষ না হওয়া পর্যন্ত পাতা খোলা রাখুন। সংরক্ষণের সময় আগের তালিকা রাখা বা মুছে ফেলার অপশন পাবেন।</p>
-<div class="gr"><label>ইউনিয়ন<input id="pu" list="un" placeholder="ইউনিয়ন"></label><label>ওয়ার্ড<input id="pw" list="wn" placeholder="ওয়ার্ড"></label><label>লিঙ্গ (সব ভোটারের জন্য)<select id="pgn"><option value="">বাছুন</option><option>পুরুষ</option><option>মহিলা</option><option>তৃতীয় লিঙ্গ</option></select></label></div>
-<div class="gr"><div class="up"><label>PDF ফাইল<input id="pf" type="file" accept=".pdf" multiple></label></div></div>
+<div class="gr"><label>ইউনিয়ন<input id="pu" list="un" placeholder="ইউনিয়ন"></label><label>ওয়ার্ড<input id="pw" list="wn" placeholder="ওয়ার্ড"></label><label>ভোটার এলাকা<input id="pea" placeholder="ভোটার এলাকা"></label></div>
+<div class="gr gp"><label>লিঙ্গ<select id="pgn"><option value="">বাছুন</option><option>পুরুষ</option><option>মহিলা</option><option>তৃতীয় লিঙ্গ</option></select></label><div class="up"><label>PDF ফাইল<input id="pf" type="file" accept=".pdf" multiple></label></div></div>
 <div class="act"><button onclick="pi()">PDF থেকে আমদানি</button><button class="s" onclick="stop=1">থামান</button></div><div id="pst"></div><pre id="praw" hidden style="white-space:pre-wrap;max-height:240px;overflow:auto"></pre></div></div>
 <div class="fm" id="icn" hidden><h3>CSV আমদানি</h3><div class="fb"><p>কলাম: ক্রমিক, নাম, ভোটার নং, পিতা, মাতা, পেশা, জন্ম তারিখ, ঠিকানা, লিঙ্গ (ঐচ্ছিক ৯ম কলাম)</p>
-<div class="gr"><label>ইউনিয়ন<input id="iu" list="un" placeholder="ইউনিয়ন"></label><label>ওয়ার্ড<input id="iw" list="wn" placeholder="ওয়ার্ড"></label><label>লিঙ্গ (CSV-তে না থাকলে)<select id="ign"><option value="">বাছুন</option><option>পুরুষ</option><option>মহিলা</option><option>তৃতীয় লিঙ্গ</option></select></label></div>
+<div class="gr"><label>ইউনিয়ন<input id="iu" list="un" placeholder="ইউনিয়ন"></label><label>ওয়ার্ড<input id="iw" list="wn" placeholder="ওয়ার্ড"></label><label>ভোটার এলাকা<input id="iea" placeholder="ভোটার এলাকা"></label><label>লিঙ্গ (CSV-তে না থাকলে)<select id="ign"><option value="">বাছুন</option><option>পুরুষ</option><option>মহিলা</option><option>তৃতীয় লিঙ্গ</option></select></label></div>
 <div class="gr"><div class="up"><label>CSV ফাইল<input id="ifl" type="file" accept=".csv,.txt"></label></div></div>
 <div class="act"><button onclick="im()">আমদানি</button></div><div id="ims"></div></div></div>
 <div class="tw"><table id="it"></table></div></section>
@@ -232,7 +236,7 @@ function ad(a){let s=String(a||'').trim(),p;do{p=s;s=s
 .replace(/^(?:[^\s,]{0,2}ঠ[^\s,]{0,2}কানা|িকানা|ানা)(?=\s)/,'').trim();}while(s!==p);return s;}
 const fixV=(f,d)=>(f=='getVoters'||f=='searchVoters')&&Array.isArray(d)?d.map(r=>{r=r.slice();r[9]=ad(r[9]);r[10]=ad(r[10]);return r}):d;
 const run=(f,...a)=>fetch(API,{method:'POST',body:JSON.stringify({f,a,t:TOKEN,s:S})}).then(r=>r.json()).then(j=>{if(j.error)throw new Error(j.error);return fixV(f,j.data)}).catch(e=>{if(/সেশন/.test(e.message))setAdmin(0);if(f!='getSettings'&&f!='getWardNames'&&f!='getPlaces')alert('ত্রুটি: '+e.message);throw e});
-const PN=['uf','cpn','ipn','icn','avp'];function closeAll(){PN.forEach(p=>$(p).hidden=true);eU=null;eC='';photo='';symImg='';['fu','cn','cm','cs','cv','cf','sf'].forEach(i=>$(i).value='');$('fwf').innerHTML='';VF.forEach(f=>$('av_'+f[0]).value='');$('avs').textContent='';['au','aw','pu','pw','pgn','pf','iu','iw','ign','ifl'].forEach(i=>$(i).value='');['pst','praw','ims'].forEach(i=>$(i).textContent='');$('praw').hidden=true;cu='';pvc()}
+const PN=['uf','cpn','ipn','icn','avp'];function closeAll(){PN.forEach(p=>$(p).hidden=true);eU=null;eC='';photo='';symImg='';['fu','cn','cm','cs','cv','cf','sf'].forEach(i=>$(i).value='');$('fwf').innerHTML='';VF.forEach(f=>$('av_'+f[0]).value='');$('avs').textContent='';['au','aw','pea','iea','pu','pw','pgn','pf','iu','iw','ign','ifl'].forEach(i=>$(i).value='');['pst','praw','ims'].forEach(i=>$(i).textContent='');$('praw').hidden=true;cu='';pvc()}
 function tg(p){const o=$(p).hidden;closeAll();$(p).hidden=!o;if(p=='uf'&&o)gw();if(p=='cpn'&&o&&$('cun').value)cform($('cun').value,'')}
 const sub=o=>{$('sub').hidden=!o;document.querySelector('nav [data-t=m]').setAttribute('aria-expanded',o)};
 const menu=o=>{if(!o)sub(false);document.querySelector('nav').classList.toggle('open',o);$('mb').setAttribute('aria-expanded',o)};
@@ -262,15 +266,17 @@ function draw(){const f=F();FL=f.slice(0,300);$('cnt').textContent=f.length+' �
 $('vt').innerHTML='<tr>'+LC.map(c=>`<th>${c[0]}`).join('')+'<th>ওয়ার্ড<th></tr>'+FL.map((r,j)=>'<tr>'+LC.map(c=>`<td data-label="${c[0]}">${E(r[c[1]])}`).join('')+`<td data-label="ওয়ার্ড">${E(r[1])}<td class="ac">${R=='admin'?`<button onclick="ev(${j})">এডিট</button> <button class="s" onclick="dvr(${j})">ডিলেট</button> `:''}<button onclick="rs(${j})">প্রিন্ট</button> <button class="s" onclick="shr(${j})">শেয়ার</button></tr>`).join('');
 $('ct').innerHTML='<tr><th>ছবি<th>পদ<th>ওয়ার্ড<th>ক্রম<th>নাম<th>প্রতীক<th>প্রতীক ছবি<th>ভোট কেন্দ্র<th></tr>'+(C.map((r,i)=>`<tr><td><img class="ph" src="${E(r[7])}"><td>${E(r[3])}<td>${r[3]=='চেয়ারম্যান'?'সব':E(String(r[2]).split('|').join(', '))}<td>${E(r[4])}<td>${E(r[5])}<td>${E(r[6])}<td>${r[8]?`<img class="ph" src="${E(r[8])}">`:''}<td>${E(r[9]||'')}${AB('ec('+i+')','dc('+i+')')}</tr>`).join('')||'<tr><td colspan="7">কোনো প্রার্থী নেই।</tr>')}
 const GN=['পুরুষ','মহিলা','তৃতীয় লিঙ্গ'];
-const VF=[['ser','ক্রমিক',2],['name','নাম',3],['vn','ভোটার নং',4],['father','পিতা',5],['mother','মাতা',6],['job','পেশা',7],['dob','জন্ম তারিখ',8],['addr','ঠিকানা',9],['gender','লিঙ্গ',12]];
+const VF=[['ser','ক্রমিক',2],['name','নাম',3],['vn','ভোটার নং',4],['father','পিতা',5],['mother','মাতা',6],['job','পেশা',7],['dob','জন্ম তারিখ',8],['addr','ঠিকানা',9],['gender','লিঙ্গ',12],['area','ভোটার এলাকা',13]];
 const vfi=(id,f,val)=>f[0]=='gender'?`<select id="${id}"><option value="">লিঙ্গ বাছুন</option>${GN.map(x=>`<option${x==val?' selected':''}>${x}</option>`).join('')}</select>`:`<input id="${id}" placeholder="${f[1]}" value="${E(val)}">`;
-$('avf').innerHTML=VF.map(f=>`<label>${f[1]}${vfi('av_'+f[0],f,'')}</label>`).join('');
+$('avf').innerHTML=VF.filter(f=>f[0]!='area').map(f=>`<label>${f[1]}${vfi('av_'+f[0],f,'')}</label>`).join('');
+// ওয়ার্ড ঘরে চাপলে পুরো তালিকা দেখাতে ঘর খালি হয়; কিছু না বাছলে আগের নাম ফিরে আসে
+['aw','pw','iw'].forEach(i=>{const x=$(i),c=()=>{if(x.value){x.dataset.o=x.value;x.value=''}};x.addEventListener('focus',c);x.addEventListener('pointerdown',c);x.addEventListener('blur',()=>{if(!x.value)x.value=x.dataset.o||'';x.dataset.o=''})});
 $('pk').onchange=()=>$('ptyl').hidden=$('pk').value!='s';
 async function av(){const u=$('au').value.trim(),w=$('aw').value.trim(),o={};VF.forEach(f=>o[f[0]]=$('av_'+f[0]).value.trim());
 if(!u||!w||!o.name||!o.vn)return alert('ইউনিয়ন, ওয়ার্ড, নাম ও ভোটার নং অবশ্যই দিন');
 $('avb').disabled=true;$('avs').textContent='সংরক্ষণ হচ্ছে…';
 try{if(!await run('addVoter',u,w,o)){$('avs').textContent='এই ভোটার নং এই ওয়ার্ডে আগেই আছে, তাই যোগ হয়নি।';return}
-VF.forEach(f=>$('av_'+f[0]).value='');$('avs').textContent=o.name+' সংরক্ষিত হয়েছে।';init()}
+VF.forEach(f=>{if(f[0]!='area')$('av_'+f[0]).value=''});$('avs').textContent=o.name+' সংরক্ষিত হয়েছে।';init()}
 catch(e){$('avs').textContent='সংরক্ষণ হয়নি।'}finally{$('avb').disabled=false}}
 function ev(j){eV=FL[j];$('vf').innerHTML=VF.map(f=>`<label>${f[1]}${vfi('vf_'+f[0],f,eV[f[2]]||'')}</label>`).join('');$('vd').showModal()}
 async function svd(){const o={};VF.forEach(f=>o[f[0]]=$('vf_'+f[0]).value.trim());await run('updateVoter',eV[0],eV[1],eV[4],o);$('vd').close();load()}
@@ -314,7 +320,7 @@ await run('saveUnion',eU||'',u,w);closeAll();await lu();init()}
 async function du(i){if(confirm(UL[i]+' ইউনিয়নের সব ওয়ার্ডের নাম মুছবেন? (ভোটার ডেটা থাকবে)')){await run('delUnionWard',UL[i],'');await lu();init()}}
 function csv(t){const o=[];let r=[],c='',q=0;for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x=='"'){if(t[i+1]=='"'){c+='"';i++}else q=0}else c+=x}else if(x=='"')q=1;else if(x==','){r.push(c);c=''}else if(x=='\n'){r.push(c);o.push(r);r=[];c=''}else if(x!='\r')c+=x}if(c||r.length){r.push(c);o.push(r)}return o}
 async function im(){const f=$('ifl').files[0],u=$('iu').value.trim(),w=$('iw').value.trim();if(!f||!u||!w)return alert('ইউনিয়ন, ওয়ার্ড ও ফাইল দিন');const gd=$('ign').value,t=csv((await f.text()).replace(/^\uFEFF/,'')).slice(1).filter(r=>r.length>=8);
-const l=t.map(r=>({ser:r[0],name:r[1],vn:r[2],father:r[3],mother:r[4],job:r[5],dob:r[6],addr:ad(r[7]),gender:String(r[8]||'').trim()||gd}));$('ims').textContent='আমদানি হচ্ছে…';const n=await run('importVoters',u,w,l);$('ims').textContent=n+' জন ভোটার যোগ হয়েছে';init()}
+const l=t.map(r=>({ser:r[0],name:r[1],vn:r[2],father:r[3],mother:r[4],job:r[5],dob:r[6],addr:ad(r[7]),gender:String(r[8]||'').trim()||gd,area:$('iea').value.trim()}));$('ims').textContent='আমদানি হচ্ছে…';const n=await run('importVoters',u,w,l);$('ims').textContent=n+' জন ভোটার যোগ হয়েছে';init()}
 
 
 const _cx=document.createElement('canvas').getContext('2d');
@@ -333,21 +339,24 @@ const MN=['জানুয়ারি','ফেব্রুয়ারি','ম
 ord=n=>bdn(n)+(n==1?'লা':n==2||n==3?'রা':n==4?'ঠা':n<=18?'ই':'শে');
 const vdInfo=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');if(!m)return null;const t=new Date(+m[1],+m[2]-1,+m[3]);return{dt:ord(+m[3])+' '+MN[+m[2]-1]+'-'+bdn(m[1]),day:WD[t.getDay()]}};
 const vdRows=()=>{const v=vdInfo(VD);if(!v)return'';const t=v.dt+' ('+v.day+')';return `<div class="sl-dv"></div><div class="sl-vd"><span class="sl-vl">${lbl('ভোটের তারিখ',8.4,140,2.6)}</span><div class="sl-vt" style="font-size:${fitW(t,157,9.2,5,400)}px">${E(t)}</div></div>`};
+const PB='প্রস্তুতকারী: শাহেদ-01605721296';
+const ftr=(f,w,mx)=>`<div class="sl-f" style="font-size:${fitW(f+' | '+PB,w*1.07,mx,4)}px"><span>${E(f)} | <span style="font-size:.82em">${PB}</span></span></div>`;
 const slip=(r,cs,tri)=>{const ch=cg(cs,r[1],'চেয়ারম্যান'),mb=cg(cs,r[1],'মেম্বার'),fm=tri?cg(cs,r[1],'মহিলা মেম্বার'):null,vc=String((mb&&mb[9])||(ch&&ch[9])||(fm&&fm[9])||'').trim(),W=tri?458:362,u=/ইউনিয়ন/.test(r[0])?r[0]:r[0]+' ইউনিয়ন',
 sl=[ch&&ch[6],mb&&mb[6],fm&&fm[6]].filter(Boolean),sy=sl.length>2?sl.slice(0,-1).join(', ')+' ও '+sl[sl.length-1]:sl.join(' ও '),
 h='আসন্ন '+String(u).trim()+' নির্বাচনে '+String(r[1]).trim()+' এ',
 b='দুর্নীতিমুক্ত, ন্যায় ও ইনসাফ প্রতিষ্ঠায় “'+(sy||'প্রতীক')+'” মার্কায় ভোট দিন।',
 f='ভোট কেন্দ্রে আসার সময় ভোটার স্লিপটি সাথে রাখুন।',
+ea=String(r[13]||'').trim(),
 col=(c,t)=>`<div class="sl-c"><div class="sl-t">${t} প্রার্থী</div><div class="sl-ph">${c&&c[7]?`<img src="${E(bu(c[7]))}">`:''}</div><div class="sl-nr">${nmh(c?c[5]:'')}<span class="sl-ke">কে</span></div><div class="sl-sy">${c?(c[8]?`<img src="${E(bu(c[8]))}">`:E(c[6])):''}</div>${c&&c[6]?cap(c[6]):''}</div>`,
 rw=(a,v,k,st)=>`<div class="sl-r${k?' '+k:''}"><span>${a}</span><span>:</span><span${st?` style="${st}"`:''}>${E(v)}</span></div>`;
-return `<div class="slip${tri?' tr':''}">${bgimg()}<div class="sl-in"><div class="sl-h" style="font-size:${fitW(h,W,13.6,4.2)}px">${E(h)}</div><div class="sl-b" style="font-size:${fitW(b,W,10,4.2,600)}px">${E(b)}</div><div class="sl-g">${col(ch,'চেয়ারম্যান')}<div class="sl-v"><div class="sl-vh">${lbl('ভোটার তথ্য',9,150,3.2)}</div>${rw(E(r[2])+'. নাম',r[3],'','font-size:'+(String(r[3]).length<=26?8.4:7.4)+'px')}${rw('ভোটার নং',r[4])}${rw('পিতা',r[5])}${rw('মাতা',r[6])}${rw('পেশা',r[7])}${rw('জন্মতারিখ',r[8])}${rw('ঠিকানা',r[9],'j','font-size:'+fitW(String(r[9]),214,8.4,4.2)+'px')}${vc?rw('ভোট কেন্দ্র',vc,'one','font-size:'+fitW(vc,118,8.4,4.2)+'px'):''}${vdRows()}</div>${col(mb,'মেম্বার')}${tri?col(fm,'মহিলা মেম্বার'):''}</div><div class="sl-f" style="font-size:${fitW(f,W,10,4.2,600)}px">${E(f)}</div></div></div>`};
+return `<div class="slip${tri?' tr':''}">${bgimg()}<div class="sl-in"><div class="sl-h" style="font-size:${fitW(h,W,13.6,4.2)}px">${E(h)}</div><div class="sl-b" style="font-size:${fitW(b,W,10,4.2,600)}px">${E(b)}</div><div class="sl-g">${col(ch,'চেয়ারম্যান')}<div class="sl-v${ea?' ea':''}"><div class="sl-vh">${lbl('ভোটার তথ্য',9,150,3.2)}</div>${rw(E(r[2])+'. নাম',r[3],'','font-size:'+(String(r[3]).length<=26?8.4:7.4)+'px')}${rw('ভোটার নং',r[4])}${rw('পিতা',r[5])}${rw('মাতা',r[6])}${rw('পেশা',r[7])}${rw('জন্মতারিখ',r[8])}${rw('ঠিকানা',r[9],'j','font-size:'+fitW(String(r[9]),214,8.4,4.2)+'px')}${vc?rw('ভোট কেন্দ্র',vc,'one','font-size:'+fitW(vc,118,8.4,4.2)+'px'):''}${ea?rw(`<span style="white-space:nowrap;font-size:${fitW('ভোটার এলাকা',43,8.6,5)}px">ভোটার এলাকা</span>`,ea,'one','font-size:'+fitW(ea,100,8.4,4.2)+'px'):''}${vdRows()}</div>${col(mb,'মেম্বার')}${tri?col(fm,'মহিলা মেম্বার'):''}</div>${ftr(f,W,10)}</div></div>`};
 const bgp=()=>BG?`<div class="sl-bgp" style="background-image:url('${E(bu(BG))}')"></div>`:'';
-const single=(r,cs,p)=>{const c=cg(cs,r[1],p),o=cg(cs,r[1],'মেম্বার')||cg(cs,r[1],'চেয়ারম্যান'),vc=String(c[9]||(o&&o[9])||'').trim(),
+const single=(r,cs,p)=>{const c=cg(cs,r[1],p),o=cg(cs,r[1],'মেম্বার')||cg(cs,r[1],'চেয়ারম্যান'),vc=String(c[9]||(o&&o[9])||'').trim(),ea=String(r[13]||'').trim(),
 h1='আসন্ন '+(/ইউনিয়ন/.test(r[0])?String(r[0]).trim():String(r[0]).trim()+' ইউনিয়ন')+' নির্বাচনে',h2=String(r[1]).trim()+' এ',
 b='“'+(String(c[6]||'').trim()||'প্রতীক')+'” মার্কায় ভোট দিন।',f='ভোট কেন্দ্রে আসার সময় ভোটার স্লিপটি সাথে রাখুন।',
 rw=(a,v,k,st)=>`<div class="sl-r${k?' '+k:''}"><span>${a}</span><span>:</span><span${st?` style="${st}"`:''}>${E(v)}</span></div>`,
 nm=(t,mx,w=96)=>`<div class="sl-cn" style="font-size:${fitW(t,w,mx,5)}px">${E(t)}</div>`;
-return `<div class="slip pt">${bgp()}<div class="sl-in"><div class="sl-h"><div style="font-size:${fitW(h1,222,12,6)}px">${E(h1)}</div><div style="font-size:${fitW(h2,222,11,5)}px">${E(h2)}</div></div><div class="sl-b" style="font-size:${fitW(b,222,13,6)}px">${E(b)}</div><div class="sl-pt">${E(p)} প্রার্থী</div><div class="sl-2"><div><div class="sl-pic ph1">${c[7]?`<img src="${E(bu(c[7]))}">`:''}</div>${nm(c[5],10.5)}</div><div><div class="sl-pic sy1">${c[8]?`<img src="${E(bu(c[8]))}">`:''}</div>${nm('“'+(String(c[6]||'').trim()||'প্রতীক')+'” মার্কায় ভোট দিন',10.5,122)}</div></div><div class="sl-v"><div class="sl-vh">${lbl('ভোটার তথ্য',9.5,150,3.2)}</div>${rw(E(r[2])+'. নাম',r[3],'','font-size:'+(String(r[3]).length<=30?9:8)+'px')}${rw('ভোটার নং',r[4])}${rw('পিতা',r[5])}${rw('মাতা',r[6])}${rw('পেশা',r[7])}${rw('জন্মতারিখ',r[8])}${rw('ঠিকানা',r[9],'j','font-size:'+fitW(String(r[9]),290,9,5)+'px')}${vc?rw('ভোট কেন্দ্র',vc,'one','font-size:'+fitW(vc,150,9,5)+'px'):''}${vdRows()}</div><div class="sl-f" style="font-size:${fitW(f,222,9.5,5,600)}px">${E(f)}</div></div></div>`};
+return `<div class="slip pt">${bgp()}<div class="sl-in"><div class="sl-h"><div style="font-size:${fitW(h1,222,12,6)}px">${E(h1)}</div><div style="font-size:${fitW(h2,222,11,5)}px">${E(h2)}</div></div><div class="sl-b" style="font-size:${fitW(b,222,13,6)}px">${E(b)}</div><div class="sl-pt">${E(p)} প্রার্থী</div><div class="sl-2"><div><div class="sl-pic ph1">${c[7]?`<img src="${E(bu(c[7]))}">`:''}</div>${nm(c[5],10.5)}</div><div><div class="sl-pic sy1">${c[8]?`<img src="${E(bu(c[8]))}">`:''}</div>${nm('“'+(String(c[6]||'').trim()||'প্রতীক')+'” মার্কায় ভোট দিন',10.5,122)}</div></div><div class="sl-v${ea?' ea':''}"><div class="sl-vh">${lbl('ভোটার তথ্য',9.5,150,3.2)}</div>${rw(E(r[2])+'. নাম',r[3],'','font-size:'+(String(r[3]).length<=30?9:8)+'px')}${rw('ভোটার নং',r[4])}${rw('পিতা',r[5])}${rw('মাতা',r[6])}${rw('পেশা',r[7])}${rw('জন্মতারিখ',r[8])}${rw('ঠিকানা',r[9],'j','font-size:'+fitW(String(r[9]),290,9,5)+'px')}${vc?rw('ভোট কেন্দ্র',vc,'one','font-size:'+fitW(vc,150,9,5)+'px'):''}${ea?rw(`<span style="white-space:nowrap;font-size:${fitW('ভোটার এলাকা',48,9.2,5)}px">ভোটার এলাকা</span>`,ea,'one','font-size:'+fitW(ea,135,9,5)+'px'):''}${vdRows()}</div>${ftr(f,222,9.5)}</div></div>`};
 const has=(r,cs,t)=>t=='j'||t=='t'||!!cg(cs,r[1],t);
 const slips=(v,cs,t=ST)=>t=='j'||t=='t'?`<div class="slips${t=='t'?' t':''}">${v.map(r=>slip(r,cs,t=='t')).join('')}</div>`:`<div class="slips p">${v.filter(r=>has(r,cs,t)).map(r=>single(r,cs,t)).join('')}</div>`;
 const norm=x=>String(x||'').normalize('NFC').replace(/[\u200b-\u200d\ufeff]/g,'').replace(/\s+/g,' ').replace(/[,،।.:;]+$/,'').trim();
@@ -455,7 +464,7 @@ await sc.terminate();sc=null;if(stop)return say('থামানো হয়ে
 if(!out.length){$('praw').hidden=false;$('praw').textContent=raw||'(কোনো লেখা পড়া যায়নি)';return say('কোনো ভোটার পাওয়া যায়নি, তাই কিছু সংরক্ষণ বা মোছা হয়নি। নিচে OCR যা পড়েছে তা দেখানো হলো।')}
 const miss=out.filter(x=>!x.vn||!x.ser).length,noA=out.filter(x=>!x.addr).length;
 const md=await choose(out.length+' জন ভোটার পড়া হয়েছে'+(miss?' ('+miss+' জনের ক্রমিক বা ভোটার নং অসম্পূর্ণ)':'')+(noA?' ('+noA+' জনের ঠিকানা পাওয়া যায়নি)':'')+'।');if(!md)return say('সংরক্ষণ করা হয়নি।');
-say('সংরক্ষণ হচ্ছে…');out.forEach(x=>{x.gender=gv;x.addr=ad(x.addr)});const n=await run('importVoters',u,w,out,md);say('শেষ: '+n+' জন নতুন ভোটার সংরক্ষিত'+(md=='keep'?' (আগের তালিকা রাখা হয়েছে, একই ভোটার নং থাকলে বাদ দেওয়া হয়েছে)':' (আগের তালিকা মুছে ফেলা হয়েছে)')+'।'+(miss?' '+miss+' জনের তথ্য যাচাই করে নিন।':''));init()}
+say('সংরক্ষণ হচ্ছে…');out.forEach(x=>{x.gender=gv;x.addr=ad(x.addr);x.area=$('pea').value.trim()});const n=await run('importVoters',u,w,out,md);say('শেষ: '+n+' জন নতুন ভোটার সংরক্ষিত'+(md=='keep'?' (আগের তালিকা রাখা হয়েছে, একই ভোটার নং থাকলে বাদ দেওয়া হয়েছে)':' (আগের তালিকা মুছে ফেলা হয়েছে)')+'।'+(miss?' '+miss+' জনের তথ্য যাচাই করে নিন।':''));init()}
 catch(e){say('ত্রুটি: '+(e.message||e));if(sc)sc.terminate()}}
 
 let sdr=null;const choose=m=>new Promise(r=>{$('sdm').textContent=m;sdr=r;$('sd').showModal()}),sdc=v=>{$('sd').close();if(sdr){const r=sdr;sdr=null;r(v)}};$('sd').onclose=()=>{if(sdr){const r=sdr;sdr=null;r(null)}};
@@ -482,7 +491,7 @@ const HG=['নামে মিল','পিতার নামে মিল','ব
 let HN=0;const hend=document.createElement('div');hend.style.height='1px';$('hres').after(hend);
 const near=()=>hend.getClientRects().length&&hend.getBoundingClientRect().top<innerHeight+600;
 function more(id){if(id!=hseq||HN>=HR.length)return;const from=HN;HN=Math.min(HR.length,from+50);
-$('hres').insertAdjacentHTML('beforeend',HR.slice(from,HN).map((r,n)=>{const j=from+n,k=r[13];return (k!==undefined&&(!j||HR[j-1][13]!==k)?`<h3 class="hg">${HG[k]} (${HR.filter(x=>x[13]===k).length.toLocaleString('bn-BD')} জন)</h3>`:'')+`<div class="vc"><div class="vh"><span>ক্রমিক: ${E(r[2])}</span>${r[12]?`<span class="vg">${E(r[12])}</span>`:'<span></span>'}<span>ভোটার নং: ${E(r[4])}</span></div><div class="vb"><div class="vi"><b>${E(r[3])}</b><div>পিতা/স্বামী: ${E(r[5])}</div><div>মাতা: ${E(r[6])}</div><div>পেশা: ${E(r[7])} জন্ম তারিখ : ${E(r[8])}</div></div><div class="vm" id="vm${j}">সংশ্লিষ্ট ওয়ার্ডের মেম্বার প্রতীক</div></div><div class="va">ঠিকানা: ${E(r[9])}</div><div class="vf"><span id="vk${j}"></span><button onclick="bz(this,()=>hv(${j}))">স্লিপ দেখুন</button></div></div>`}).join(''));
+$('hres').insertAdjacentHTML('beforeend',HR.slice(from,HN).map((r,n)=>{const j=from+n,k=r[14];return (k!==undefined&&(!j||HR[j-1][14]!==k)?`<h3 class="hg">${HG[k]} (${HR.filter(x=>x[14]===k).length.toLocaleString('bn-BD')} জন)</h3>`:'')+`<div class="vc"><div class="vh"><span>ক্রমিক: ${E(r[2])}</span>${r[12]?`<span class="vg">${E(r[12])}</span>`:'<span></span>'}<span>ভোটার নং: ${E(r[4])}</span></div><div class="vb"><div class="vi"><b>${E(r[3])}</b><div>পিতা/স্বামী: ${E(r[5])}</div><div>মাতা: ${E(r[6])}</div><div>পেশা: ${E(r[7])} জন্ম তারিখ : ${E(r[8])}</div></div><div class="vm" id="vm${j}">সংশ্লিষ্ট ওয়ার্ডের মেম্বার প্রতীক</div></div><div class="va">ঠিকানা: ${E(r[9])}</div><div class="vf"><span id="vk${j}"></span><button onclick="bz(this,()=>hv(${j}))">স্লিপ দেখুন</button></div></div>`}).join(''));
 HR.slice(from,HN).forEach((r,n)=>{const j=from+n;hc(r).then(cs=>{if(id!=hseq)return;const m=cg(cs,r[1],'মেম্বার'),c=cg(cs,r[1],'চেয়ারম্যান'),vc=String((m&&m[9])||(c&&c[9])||'').trim(),a=$('vm'+j),k=$('vk'+j);if(a&&m&&(m[8]||m[6]))a.innerHTML=(m[8]?`<img src="${E(bu(m[8]))}">`:'')+(m[6]?`<b>${E(m[6])}</b>`:'');if(k){k.textContent=vc?'ভোট কেন্দ্র: '+vc:'';if(vc){let f=15;k.style.fontSize=f+'px';while(k.scrollWidth>k.clientWidth&&f>7){f-=.5;k.style.fontSize=f+'px'}}}}).catch(()=>{})});
 requestAnimationFrame(()=>{if(near())more(id)})}
 addEventListener('scroll',()=>{if(near())more(hseq)},{passive:true});
