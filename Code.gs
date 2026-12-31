@@ -8,7 +8,7 @@ function devAuth(p){if(!DEV_PASS||String(p)!==DEV_PASS){Utilities.sleep(1000);th
 function doPost(e){let o;try{const q=JSON.parse(e.postData.contents);if(TOKEN&&q.t!==TOKEN)throw new Error('অনুমতি নেই');
   const P={searchVoters,getCands,login,getSettings,getWardNames,getPlaces};
   const UA={getWards,getVoters};
-  const A={setSlip,devPlaces,setOff,devAuth,saveSettings,changePassword,setUserPassword,importVoters,saveCand,delCand,delWard,getUnions,addUnion,delUnionWard,saveUnion,renameWard,updateVoter,delVoter,addVoter};
+  const A={devCands,setCandOff,setSlip,devPlaces,setOff,devAuth,saveSettings,changePassword,setUserPassword,importVoters,saveCand,delCand,delWard,getUnions,addUnion,delUnionWard,saveUnion,renameWard,updateVoter,delVoter,addVoter,setArea};
   let fn=P[q.f];
   if(!fn){fn=UA[q.f]||A[q.f];if(!fn)throw new Error('অজানা অনুরোধ');const role=q.s?CacheService.getScriptCache().get('S_'+q.s):null;if(!role)throw new Error('সেশন শেষ, আবার লগইন করুন');if(!UA[q.f]&&role!=='admin')throw new Error('অনুমতি নেই');}
   o={data:fn.apply(null,q.a)};}catch(err){o={error:String(err.message||err)};}
@@ -82,10 +82,10 @@ const CH=['id','ইউনিয়ন','ওয়ার্ড','পদ','ক্�
 function sh(n,h){const ss=SpreadsheetApp.getActiveSpreadsheet();let s=ss.getSheetByName(n);if(!s){s=ss.insertSheet(n);s.getRange(1,1,1,h.length).setValues([h]);}else if(s.getLastColumn()<h.length){s.getRange(1,1,1,h.length).setValues([h]);}return s;}
 function vrows(){const n=VH.length;return rows(sh('Voters',VH)).map(r=>{while(r.length<n)r.push('');return r;});}
 function rows(s){const v=s.getDataRange().getValues();return v.slice(1).map(r=>r.map(String));}
-function getWards(){const m={};vrows().forEach(r=>{const k=r[0]+'|'+r[1];m[k]=(m[k]||0)+1;});
+function getWards(){const m={},g={};vrows().forEach(r=>{const k=r[0]+'|'+r[1];m[k]=(m[k]||0)+1;const c=g[k]||(g[k]={'পুরুষ':0,'মহিলা':0}),x=r[12];if(x.indexOf('পুরুষ')>=0)c['পুরুষ']++;else if(x.indexOf('মহিলা')>=0||x.indexOf('নারী')>=0)c['মহিলা']++;});
   rows(sh('Unions',UH)).forEach(r=>{const k=r[0]+'|'+r[1];if(!(k in m))m[k]=0;});
   const off=offFn();
-  return Object.keys(m).filter(k=>{const p=k.split('|');return !off(p[0],p[1]);}).sort().map(k=>{const p=k.split('|');return {u:p[0],w:p[1],n:m[k]};});}
+  return Object.keys(m).filter(k=>{const p=k.split('|');return !off(p[0],p[1]);}).sort().map(k=>{const p=k.split('|');const c=g[k]||{};return {u:p[0],w:p[1],n:m[k],male:c['পুরুষ']||0,female:c['মহিলা']||0};});}
 function getVoters(u,w){const off=offFn();return vrows().filter(r=>r[0]==u&&(w===''||r[1]==w)&&!off(r[0],r[1]));}
 function importVoters(u,w,list,mode){mustOn(u,w);const s=sh('Voters',VH),all0=vrows(),keepOld=mode=='keep';
   const seen={};if(keepOld)all0.forEach(r=>{if(r[0]==u&&r[1]==w&&r[4])seen[r[4]]=1;});
@@ -96,8 +96,15 @@ function importVoters(u,w,list,mode){mustOn(u,w);const s=sh('Voters',VH),all0=vr
   if(all.length)s.getRange(2,1,all.length,VH.length).setNumberFormat('@').setValues(all);return add.length;}
 const FEM='মহিলা মেম্বার'; // মহিলা মেম্বারের ৩টি ওয়ার্ড '|' দিয়ে একসাথে রাখা হয়
 function wl(x){return String(x||'').split('|');}
-function getCands(u,w){const off=offFn();if(off(u)||(w!==''&&off(u,w)))return [];
-  return rows(sh('Candidates',CH)).map(r=>{while(r.length<CH.length)r.push('');return r;}).filter(r=>r[1]==u&&(w===''||r[3]=='চেয়ারম্যান'||wl(r[2]).indexOf(String(w))>=0)
+// প্রার্থী অনুমোদন (শুধু ডেভেলপার): অফ করা প্রার্থীর id candOff-এ থাকে
+function candOff(){try{return JSON.parse(kvAll().candOff||'[]').map(String);}catch(e){return [];}}
+function devCands(pass,u){devAuth(pass);const all=rows(sh('Candidates',CH)),off=candOff();
+  return {unions:all.map(r=>r[1]).filter((x,i,a)=>x&&a.indexOf(x)==i).sort(),list:all.filter(r=>r[1]==u).map(r=>({id:r[0],w:r[2],post:r[3],no:r[4],name:r[5],off:off.indexOf(r[0])>=0}))};}
+function setCandOff(pass,u,id,isOff){devAuth(pass);const lock=LockService.getScriptLock();lock.waitLock(20000);
+  try{const a=candOff().filter(x=>x!==String(id));if(isOff)a.push(String(id));putKV({candOff:JSON.stringify(a)},x=>x=='candOff');}finally{lock.releaseLock();}
+  return devCands(pass,u);}
+function getCands(u,w,sid){const hide=sid&&CacheService.getScriptCache().get('S_'+sid)=='admin'?[]:candOff();const off=offFn();if(off(u)||(w!==''&&off(u,w)))return [];
+  return rows(sh('Candidates',CH)).map(r=>{while(r.length<CH.length)r.push('');return r;}).filter(r=>hide.indexOf(r[0])<0&&r[1]==u&&(w===''||r[3]=='চেয়ারম্যান'||wl(r[2]).indexOf(String(w))>=0)
     &&(r[3]=='চেয়ারম্যান'||wl(r[2]).some(x=>!off(u,x))));}
 function saveCand(o){if(o.post===FEM){const ws=wl(o.w).filter((x,i,a)=>x&&a.indexOf(x)==i);if(ws.length!==3)throw new Error('মহিলা মেম্বারের জন্য ঠিক ৩টি ওয়ার্ড বাছুন');o.w=ws.join('|');}
   if(o.post==='মেম্বার')mustOn(o.u,o.w);else mustOn(o.u);
@@ -127,6 +134,12 @@ function renameWard(u,w,nu,nw,noCand){mustOn(u,w);mustOn(nu,nw);
       v.forEach(r=>{if(String(r[0])==u&&String(r[1])==w){r[0]=nu;r[1]=nw;ch=1;}});if(ch)g.setNumberFormat('@').setValues(v);}}}
   [['Voters',VH,0],['Unions',UH,0]].forEach(a=>{const s=sh(a[0],a[1]);const n=s.getLastRow();if(n<2)return;
   const g=s.getRange(2,a[2]+1,n-1,2),v=g.getValues();let ch=0;v.forEach(r=>{if(String(r[0])==u&&String(r[1])==w){r[0]=nu;r[1]=nw;ch=1;}});if(ch)g.setNumberFormat('@').setValues(v);});}
+// তালিকায় দেখানো ভোটারদের ভোটার এলাকা একসাথে বসায়
+function setArea(u,w,area,keys){mustOn(u,w);const lock=LockService.getScriptLock();lock.waitLock(20000);
+  try{const s=sh('Voters',VH),v=s.getDataRange().getValues().map(r=>r.map(String)),set={};keys.forEach(k=>set[k]=1);let n=0;
+    const col=v.map((r,i)=>{if(i&&r[0]==u&&r[1]==w&&set[[r[2],r[3],r[4]].join('|')]){n++;return[area];}return[r[13]||''];});
+    col[0]=['ভোটার এলাকা'];s.getRange(1,14,col.length,1).setValues(col);return n;
+  }finally{lock.releaseLock();}}
 function updateVoter(u,w,vn,o){mustOn(u,w);const s=sh('Voters',VH),v=s.getDataRange().getValues();
   for(let i=1;i<v.length;i++)if(v[i][0]==u&&v[i][1]==w&&v[i][4]==vn){o.addr=cad(o.addr);const p=String(o.addr||'').split(',').map(t=>t.trim());
     s.getRange(i+1,1,1,VH.length).setNumberFormat('@').setValues([[u,w,o.ser,o.name,o.vn,o.father,o.mother,o.job,o.dob,o.addr,p[0]||'',p.slice(1,-3).join(', '),String(o.gender||''),String(o.area||'')]]);return true;}return false;}
