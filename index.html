@@ -385,7 +385,8 @@ if(CUR){PR=null;ok=has(CUR.r,CUR.c,ST);$('pvb').innerHTML=ok?slips([CUR.r],CUR.c
 else{const{cs}=BK,t=ST,v=BK.v.filter(r=>has(r,cs,t)),miss=BK.v.length-v.length;ok=v.length>0;PR=()=>slips(v,cs,t);$('pvs').hidden=$('pvd').hidden=true;
 $('pvb').innerHTML=(miss?note(miss+' জন ভোটারের ওয়ার্ডে '+E(t)+' প্রার্থী নেই, তাই তাদের স্লিপ হবে না।'):'')+(v.length>20?note('মোট '+v.length+'টি স্লিপের প্রথম ২০টি প্রিভিউতে দেখানো হচ্ছে। প্রিন্টে সবগুলো আসবে।'):'')+slips(v.slice(0,20),cs)}
 $('pvp').hidden=!ok}
-function rs(j){CUR={r:FL[j],c:C};showPv();$('pv').showModal()}
+// স্লিপে সব সময় অনুমোদিত প্রার্থীই যাবে (অ্যাডমিন তালিকা C নয়)
+async function rs(j){const r=FL[j],c=await run('getCands',r[0],r[1]);CUR={r,c};showPv();$('pv').showModal()}
 let CUR=null;
 const gray=src=>new Promise(r=>{const i=new Image();i.onload=()=>{try{const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const x=c.getContext('2d');x.drawImage(i,0,0);const d=x.getImageData(0,0,c.width,c.height),a=d.data;let ta=0;for(let k=0;k<a.length;k+=4){const g=.299*a[k]+.587*a[k+1]+.114*a[k+2];a[k]=a[k+1]=a[k+2]=g;if(a[k+3]<250)ta=1}x.putImageData(d,0,0);r(ta?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.92))}catch(e){r(src)}};i.onerror=()=>r(src);i.src=src});
 const stxt=(r,cs)=>{const nm=p=>cs.filter(x=>x[3]==p&&(p=='চেয়ারম্যান'||inW(x,r[1]))).map(x=>x[4]+'. '+x[5]+(x[6]?' ('+x[6]+')':'')).join(', ');
@@ -404,7 +405,7 @@ if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({f
 const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();return}
 catch(e){if(e&&e.name=='AbortError')return}
 try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);alert('তথ্য কপি হয়েছে, কোথাও পেস্ট করে পাঠান')}}catch(e){}}
-const shr=j=>shareRow(FL[j],C),shareCur=()=>CUR&&shareRow(CUR.r,CUR.c);
+const shr=async j=>{const r=FL[j];return shareRow(r,await run('getCands',r[0],r[1]))},shareCur=()=>CUR&&shareRow(CUR.r,CUR.c);
 let PVC={},pcs=0;
 const pgv=(u,w)=>{const k=u+'|'+w;return PVC[k]||(PVC[k]=run('getVoters',u,w).catch(e=>{delete PVC[k];throw e}))};
 function pflt(vs,h){let v=vs;const hq2=hk($('ph2').value);if(h&&hq2){const ex=v.filter(r=>hk(r[10])==hq2);v=ex.length?ex:v.filter(r=>hk(r[10]).includes(hq2))}const pg=$('pg2').value;if(pg)v=v.filter(r=>String(r[12]||'')==pg);return v}
@@ -562,7 +563,7 @@ async function cdl(){const u=$('cdu').value;$('cdv').textContent=u?'তালি
 function cdraw(d){const num=s=>parseFloat(String(s).replace(/[০-৯]/g,x=>'০১২৩৪৫৬৭৮৯'.indexOf(x)))||0;CD=d.list;
 $('cdv').innerHTML=['চেয়ারম্যান','মেম্বার','মহিলা মেম্বার'].map(p=>{const a=CD.map((c,i)=>[c,i]).filter(x=>x[0].post==p).sort((x,y)=>num(x[0].w)-num(y[0].w)||num(x[0].no)-num(y[0].no));
 return a.length?`<h4 style="margin:10px 0 4px">${p}</h4>`+a.map(([c,i])=>`<div class="ofr"><span>${E(c.name)} — ${p=='চেয়ারম্যান'?'সব ওয়ার্ড':E(String(c.w).split('|').join(', '))}</span><button type="button" class="sw${c.off?'':' on'}" role="switch" aria-checked="${!c.off}" onclick="cdt(${i},this)">${c.off?'অফ':'অন'}</button></div>`).join(''):''}).join('')||'<p>কোনো প্রার্থী নেই।</p>'}
-async function cdt(i,b){const u=$('cdu').value,c=CD[i];b.disabled=true;try{const d=await run('setCandOff',dpw,u,c.id,!c.off);if($('cdu').value==u)cdraw(d);for(const k in HC)delete HC[k];loadC()}finally{b.disabled=false}}
+async function cdt(i,b){const u=$('cdu').value,c=CD[i];b.disabled=true;try{const d=await run('setCandOff',dpw,u,c.id,!c.off);if($('cdu').value==u)cdraw(d);for(const k in HC)delete HC[k];HR=[];$('hres').innerHTML='';$('hmsg').textContent='';loadC()}finally{b.disabled=false}}
 function sfill(){$('slp').innerHTML=[['চেয়ারম্যান','চেয়ারম্যান'],['মেম্বার','মেম্বার'],['মহিলা মেম্বার','মহিলা মেম্বার'],['j','চেয়ারম্যান ও মেম্বার'],['t','চেয়ারম্যান, মেম্বার ও মহিলা মেম্বার']].map(([k,n])=>{const on=!SOFF.includes(k);
 return `<div class="ofr"><span>${n}</span><button type="button" class="sw${on?' on':''}" role="switch" aria-checked="${on}" onclick="stg('${k}',${!on})">${on?'অন':'অফ'}</button></div>`}).join('')}
 async function stg(k,on){const v=await run('setSlip',dpw,k,on);SOFF=String(v||'').split(',').filter(Boolean);applySlip();sfill()}
